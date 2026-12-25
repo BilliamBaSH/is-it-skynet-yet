@@ -1,0 +1,31 @@
+{
+ "study": "Initial results of the Digital Consciousness Model",
+ "who": "Rethink Priorities",
+ "date": "2026-01-22",
+ "revised": "2026-09-25",
+ "url": "https://arxiv.org/abs/2601.17060",
+ "about": "2024’s AI",
+ "models": "models like GPT-4 and Claude 3 Opus",
+ "views": [
+  { "key": "complexity", "name": "Cognitive complexity", "push": "yes", "if": "its thinking is rich and tangled enough", "note": "The strongest yes. It ends at 57%" },
+  { "key": "person", "name": "Person-like", "push": "yes", "if": "it acts like a person" },
+  { "key": "loops", "name": "Recurrent processing, pure", "push": "yes", "if": "information keeps looping back through it", "note": "The shaky one. It turns to no if you start from even odds and hold them firmly" },
+  { "key": "valence", "name": "Simple valence", "push": "yes", "if": "it can take things as good or bad" },
+  { "key": "attention", "name": "Attention schema", "push": "no", "if": "it keeps track of its own attention" },
+  { "key": "biology", "name": "Biological analogy", "push": "no", "if": "it’s built like living things", "note": "Tied for the strongest no. It ends at 2%" },
+  { "key": "computation", "name": "Computational analogy", "push": "no", "if": "it handles information the way we do" },
+  { "key": "body", "name": "Embodied agency", "push": "no", "if": "it steers a body by what it senses" },
+  { "key": "fields", "name": "Field mechanisms", "push": "no", "if": "it runs on the right kind of electromagnetic field", "note": "Tied for the strongest no. It ends at 2%" },
+  { "key": "workspace", "name": "Global workspace", "push": "no", "if": "one central stage broadcasts to all its parts" },
+  { "key": "higher", "name": "Higher-order thought", "push": "no", "if": "it has thoughts about its own thoughts" },
+  { "key": "integrated", "name": "Integrated information", "push": "no", "if": "its parts are too bound together to split" },
+  { "key": "perception", "name": "Recurrent processing, perceptual", "push": "no", "if": "it keeps refining what it perceives" }
+ ],
+ "how": "Rethink Priorities took 13 views of what makes something conscious. Experts rated what AI can do and how it works. Every view started from odds of 1 in 6, and the ratings pushed those odds up or down.",
+ "catches": [
+  "It judged 2024’s AI, not today’s. A version for newer models is planned, with no date.",
+  "Only 16 experts rated the AI, and 10 of them filled in part of the survey.",
+  "The authors picked the 1 in 6, and say the 13 views aren’t every view there is.",
+  "All 13 together come out at 8%, about half of where they started. The authors say it would be a mistake to call that an 8% chance."
+ ]
+}

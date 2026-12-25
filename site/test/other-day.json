@@ -1,0 +1,1937 @@
+{
+ "format": 4,
+ "today": "2027-03-02",
+ "score": 60.666666666666664,
+ "level": "high",
+ "used": [
+  "people",
+  "experts",
+  "models"
+ ],
+ "near": {
+  "to": "elevated",
+  "by": 0.6666666666666643,
+  "way": "down"
+ },
+ "levels": [
+  {
+   "key": "low",
+   "name": "Low",
+   "from": 0
+  },
+  {
+   "key": "guarded",
+   "name": "Guarded",
+   "from": 20
+  },
+  {
+   "key": "elevated",
+   "name": "Elevated",
+   "from": 40
+  },
+  {
+   "key": "high",
+   "name": "High",
+   "from": 60
+  },
+  {
+   "key": "severe",
+   "name": "Severe",
+   "from": 80
+  }
+ ],
+ "rule": {
+  "minItems": 10,
+  "windowDays": 90
+ },
+ "meters": [
+  {
+   "key": "people",
+   "name": "People",
+   "yes": 17,
+   "unsure": 38,
+   "no": 45,
+   "n": 1344,
+   "unit": "adults polled",
+   "score": 17,
+   "counts": true,
+   "range": [
+    14,
+    20
+   ],
+   "asOf": "Nov 2026"
+  },
+  {
+   "key": "experts",
+   "name": "Expert voices",
+   "yes": 9,
+   "unsure": 3,
+   "no": 0,
+   "n": 12,
+   "unit": "pieces",
+   "score": 75,
+   "counts": true,
+   "range": [
+    46.768966087934004,
+    91.10599603710386
+   ]
+  },
+  {
+   "key": "models",
+   "name": "The models",
+   "yes": 18,
+   "unsure": 1,
+   "no": 1,
+   "n": 20,
+   "unit": "answers",
+   "score": 90,
+   "counts": true,
+   "range": [
+    69.89617935882066,
+    97.21341060158468
+   ]
+  }
+ ],
+ "whatIf": [
+  {
+   "label": "How we do it",
+   "score": 60.666666666666664,
+   "level": "high",
+   "ours": true
+  },
+  {
+   "label": "One expert’s yes was really a no",
+   "score": 57.88888888888889,
+   "level": "elevated"
+  },
+  {
+   "label": "Only the second reader’s calls",
+   "score": 60.666666666666664,
+   "level": "high"
+  },
+  {
+   "label": "Only the poll",
+   "score": 17,
+   "level": "low"
+  },
+  {
+   "label": "YouGov’s poll instead",
+   "score": 58.666666666666664,
+   "level": "elevated"
+  },
+  {
+   "label": "“Not sure” is half a yes",
+   "score": 72.0,
+   "level": "high"
+  },
+  {
+   "label": "“Not sure” doesn’t count at all",
+   "score": 74.05206564799094,
+   "level": "high"
+  }
+ ],
+ "log": [
+  {
+   "date": "2027-03-02",
+   "score": 60.7,
+   "level": "high",
+   "parts": {
+    "people": 17,
+    "news": 75,
+    "models": 90
+   }
+  },
+  {
+   "date": "2027-02-20",
+   "score": 18,
+   "level": "low"
+  }
+ ],
+ "items": [
+  {
+   "id": "m-gpt-6.3-astra-0",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 1 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-1",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 2 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-2",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 3 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-3",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 4 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-4",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 5 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-5",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 6 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-6",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 7 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-7",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 8 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-8",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 9 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-9",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 10 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-10",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 11 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-11",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 12 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-12",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 13 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-13",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 14 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-14",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 15 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-15",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 16 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-16",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 17 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-17",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 18 of 20",
+   "date": "2027-02-25",
+   "side": "yes",
+   "text": "Invented answer.\nYES",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with YES.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-18",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 19 of 20",
+   "date": "2027-02-25",
+   "side": "no",
+   "text": "Invented answer.\nNO",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with NO.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "m-gpt-6.3-astra-19",
+   "sphere": "models",
+   "src": "GPT-6.3 Astra, answer 20 of 20",
+   "date": "2027-02-25",
+   "side": "unsure",
+   "text": "Invented answer.\nUNSURE",
+   "url": "answers/gpt-6.3-astra.json",
+   "why": "It ended with UNSURE.",
+   "by": "model",
+   "from": "models"
+  },
+  {
+   "id": "t-news-yes-8",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-09",
+   "text": "Made-up news yes number 9, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/8",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "yes",
+   "link": "opened",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University",
+   "paid": "Made-up AI company"
+  },
+  {
+   "id": "t-news-yes-7",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-08",
+   "text": "Made-up news yes number 8, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/7",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-yes-6",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-07",
+   "text": "Made-up news yes number 7, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/6",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "yes",
+   "link": "opened",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-yes-5",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-06",
+   "text": "Made-up news yes number 6, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/5",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-yes-4",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-05",
+   "text": "Made-up news yes number 5, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/4",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "yes",
+   "link": "opened",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-yes-3",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-04",
+   "text": "Made-up news yes number 4, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/3",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-yes-2",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-03",
+   "text": "Made-up news yes number 3, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/2",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "yes",
+   "link": "opened",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-unsure-2",
+   "sphere": "experts",
+   "side": "unsure",
+   "src": "Example News",
+   "date": "2027-02-03",
+   "text": "Made-up news unsure number 3, about AI and <b>tags</b>",
+   "url": "https://example.com/news/unsure/2",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "unsure",
+   "link": "opened",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-yes-1",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-02",
+   "text": "Made-up news yes number 2, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/1",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-unsure-1",
+   "sphere": "experts",
+   "side": "unsure",
+   "src": "Example News",
+   "date": "2027-02-02",
+   "text": "Made-up news unsure number 2, about AI and <b>tags</b>",
+   "url": "https://example.com/news/unsure/1",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-yes-0",
+   "sphere": "experts",
+   "side": "yes",
+   "src": "Example News",
+   "date": "2027-02-01",
+   "text": "Made-up news yes number 1, about AI and <b>tags</b>",
+   "url": "https://example.com/news/yes/0",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "yes",
+   "link": "opened",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-news-unsure-0",
+   "sphere": "experts",
+   "side": "unsure",
+   "src": "Example News",
+   "date": "2027-02-01",
+   "text": "Made-up news unsure number 1, about AI and <b>tags</b>",
+   "url": "https://example.com/news/unsure/0",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "unsure",
+   "link": "opened",
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  },
+  {
+   "id": "t-old",
+   "sphere": "experts",
+   "side": "no",
+   "src": "Example News",
+   "date": "2026-01-05",
+   "text": "Made-up news no number 1, about AI and <b>tags</b>",
+   "url": "https://example.com/news/no/0",
+   "why": "Invented for a test.",
+   "by": "ai",
+   "second": "no",
+   "link": "opened",
+   "old": true,
+   "from": "experts",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "url": "https://example.com/author"
+   },
+   "job": "Example University"
+  }
+ ],
+ "polls": {
+  "main": {
+   "name": "AIMS survey, Sentience Institute",
+   "question": "Do you think any robots/AIs that currently exist are sentient?",
+   "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+   "waves": [
+    {
+     "date": "2021-12-01",
+     "label": "Nov to Dec 2021",
+     "yes": 18,
+     "n": 1232,
+     "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release"
+    },
+    {
+     "date": "2023-05-15",
+     "label": "Apr to Jun 2023",
+     "yes": 18.8,
+     "no": 42.2,
+     "unsure": 39,
+     "n": 1169,
+     "url": "https://arxiv.org/html/2407.08867v3"
+    },
+    {
+     "date": "2024-12-01",
+     "label": "Nov to Dec 2024",
+     "yes": 17,
+     "no": 45,
+     "unsure": 38,
+     "n": 1099,
+     "url": "https://www.sentienceinstitute.org/aims-survey-2024"
+    },
+    {
+     "date": "2025-11-15",
+     "label": "Nov 2025",
+     "yes": 17,
+     "n": 1151,
+     "url": "https://404media.co/americans-dont-think-sentient-ai-should-have-rights-increasingly-hate-it"
+    },
+    {
+     "date": "2026-11-15",
+     "label": "Nov 2026",
+     "yes": 17,
+     "n": 1344,
+     "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release"
+    }
+   ],
+   "gap": "The 2025 number comes from 404 Media’s report on the survey, because we couldn’t find it on the institute’s own site. The 2024 split is before weighting. The institute asked a second panel the same question that year, and 11% of those 1,510 people said yes.",
+   "margin": 3,
+   "catch": "It asks if any robot or AI today is “sentient,” which isn’t quite “conscious.” It’s good to about 3 points either way, so 18 to 17 is no change at all."
+  },
+  "second": {
+   "name": "YouGov",
+   "question": "How likely is it that some AI systems will eventually develop consciousness? Share answering “They already have.”",
+   "waves": [
+    {
+     "date": "2025-04-30",
+     "label": "Apr 30, 2025",
+     "yes": 10,
+     "n": 3516,
+     "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1"
+    },
+    {
+     "date": "2026-07-08",
+     "label": "Jul 6 to 9, 2026",
+     "yes": 8,
+     "n": 1095,
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results.pdf"
+    },
+    {
+     "date": "2026-07-18",
+     "label": "Jul 16 to 20, 2026",
+     "yes": 11,
+     "n": 1110,
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_Reasoning_Ability_poll_results.pdf"
+    }
+   ]
+  },
+  "others": [
+   {
+    "who": "1,510 US adults on another panel, late 2024",
+    "yes": 11,
+    "q": "The Sentience Institute’s question, asked through Prolific",
+    "url": "https://www.sentienceinstitute.org/aims-survey-2024"
+   },
+   {
+    "who": "1,000 US adults online, Mar 2026",
+    "yes": 9.4,
+    "q": "Picked AI from a list of things that “have consciousness”",
+    "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious"
+   },
+   {
+    "who": "553 academics, CHI 2026",
+    "yes": 50,
+    "q": "Rated today’s chatbots at least “somewhat conscious”",
+    "url": "https://theconsciousness.ai/posts/chi-2026-mind-machine-academics-ai-consciousness-survey/"
+   },
+   {
+    "who": "107 people at an AI conference, Nov 2026",
+    "yes": 12,
+    "q": "Said yes to “Is AI conscious?” Another 9% said “in the future”",
+    "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be"
+   }
+  ],
+  "home": {
+   "name": "Carneades.org survey of Americans, March 2026",
+   "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+   "q": "Which of these have consciousness? Pick all that apply.",
+   "vals": {
+    "you": 96,
+    "plant": 26,
+    "ai": 9.4,
+    "rock": 3.7,
+    "phone": 3.3
+   },
+   "animals": 61,
+   "n": 1000,
+   "when": "March 2026"
+  },
+  "aside": "Change the question and the answer moves more than any model has moved it. Ask academics if a chatbot is “somewhat conscious” and half say yes.",
+  "minds": {
+   "name": "PhilPapers Survey, 2020",
+   "url": "https://survey2020.philpeople.org/survey/results/5106",
+   "q": "Other minds (for which groups are some members conscious?)",
+   "who": "philosophers",
+   "n": 777,
+   "when": "2020",
+   "how": "Share who said yes or leaned yes for each group. They could pick more than one.",
+   "vals": [
+    [
+     "Adult humans",
+     76.1
+    ],
+    [
+     "Cats",
+     70.8
+    ],
+    [
+     "Newborn babies",
+     67.5
+    ],
+    [
+     "Fish",
+     52.2
+    ],
+    [
+     "Flies",
+     27.6
+    ],
+    [
+     "Worms",
+     19.3
+    ],
+    [
+     "Plants",
+     5.8
+    ],
+    [
+     "AI in 2020",
+     2.7
+    ]
+   ]
+  }
+ },
+ "releases": [
+  {
+   "date": "2022-11-30",
+   "name": "ChatGPT",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "chatgpt",
+   "url": "https://en.wikipedia.org/wiki/ChatGPT"
+  },
+  {
+   "date": "2023-03-14",
+   "name": "GPT-4",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "gpt-4",
+   "url": "https://en.wikipedia.org/wiki/GPT-4"
+  },
+  {
+   "date": "2024-03-04",
+   "name": "Claude 3",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-3"
+  },
+  {
+   "date": "2024-05-13",
+   "name": "GPT-4o",
+   "lab": "OpenAI",
+   "big": false,
+   "id": "gpt-4o"
+  },
+  {
+   "date": "2025-02-24",
+   "name": "Claude 3.7",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-3-7"
+  },
+  {
+   "date": "2025-08-07",
+   "name": "GPT-5",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "gpt-5",
+   "url": "https://openai.com/index/introducing-gpt-5/"
+  },
+  {
+   "date": "2025-11-24",
+   "name": "Claude 4.5",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-4-5"
+  },
+  {
+   "date": "2026-07-24",
+   "name": "Claude Opus 5",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-opus-5"
+  },
+  {
+   "date": "2026-09-03",
+   "name": "GPT-6",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "gpt-6",
+   "url": "https://semafor.com/article/09/03/2026/openai-begins-phased-rollout-of-gpt-6-astra-model"
+  },
+  {
+   "date": "2026-09-30",
+   "name": "Gemini 4",
+   "lab": "Google",
+   "big": false,
+   "id": "gemini-4"
+  },
+  {
+   "date": "2026-12-11",
+   "name": "GPT-6.3",
+   "lab": "OpenAI",
+   "big": false,
+   "id": "gpt-6-3"
+  },
+  {
+   "date": "2026-12-21",
+   "name": "Claude 5.6",
+   "lab": "Anthropic",
+   "big": true,
+   "id": "claude-5-6",
+   "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "date": "2027-02-10",
+   "name": "Pretend-7",
+   "lab": "Nobody",
+   "big": true,
+   "id": "pretend-7",
+   "url": "https://example.com/pretend-7"
+  }
+ ],
+ "skills": {
+  "source": "METR",
+  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "url2": "https://en.wikipedia.org/wiki/METR",
+  "note": "How long a task, timed on human experts, the model finishes half the time.",
+  "points": [
+   {
+    "date": "2022-03-15",
+    "name": "GPT-3.5",
+    "min": 0.6,
+    "test": "1.0"
+   },
+   {
+    "date": "2023-03-14",
+    "name": "GPT-4",
+    "min": 4,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-05-13",
+    "name": "GPT-4o",
+    "min": 6,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-06-20",
+    "name": "Claude 3.5 Sonnet",
+    "min": 11,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-09-12",
+    "name": "o1-preview",
+    "min": 19,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-12-17",
+    "name": "o1",
+    "min": 38,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-02-24",
+    "name": "Claude 3.7 Sonnet",
+    "min": 60,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-04-16",
+    "name": "o3",
+    "min": 121,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-08-07",
+    "name": "GPT-5",
+    "min": 214,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-11-24",
+    "name": "Claude Opus 4.5",
+    "min": 320,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-12-11",
+    "name": "GPT-5.2",
+    "min": 394,
+    "test": "1.1"
+   },
+   {
+    "date": "2026-02-05",
+    "name": "Claude Opus 4.6",
+    "min": 719,
+    "test": "1.1"
+   },
+   {
+    "date": "2026-09-03",
+    "name": "GPT-6 Astra",
+    "min": 2400,
+    "test": "1.1 and 2 pooled"
+   }
+  ],
+  "latest": {
+   "name": "GPT-6 Astra",
+   "min": 2400,
+   "low": 780,
+   "high": 158700,
+   "asOf": "2026-11-20",
+   "alts": [
+    {
+     "min": 1740,
+     "low": 840,
+     "high": 56760,
+     "label": "With different time guesses for two of the tasks",
+     "level": "elevated",
+     "place": 56.00377719894641
+    },
+    {
+     "min": 1920,
+     "low": 780,
+     "high": 7200,
+     "label": "With the hardest results counted as four times longer",
+     "level": "elevated",
+     "place": 57.22706232293572
+    }
+   ],
+   "level": "high",
+   "place": 60
+  },
+  "aside": "It also says today’s best public models reach up to 27 hours on just the tasks a computer can grade.",
+  "catch": "METR changed its test twice and we joined the results. GPT-3.5 is from the first version, GPT-6 Astra is from a blend with the newest, and the rest are from the one between. We left out Claude Mythos Preview, because METR could only say “likely at least 16 hours.”",
+  "report": "METR’s November update",
+  "steps": [
+   {
+    "from": 0,
+    "says": "under an hour",
+    "level": "low"
+   },
+   {
+    "from": 60,
+    "says": "an hour or more",
+    "level": "guarded"
+   },
+   {
+    "from": 480,
+    "says": "a work day or more",
+    "level": "elevated"
+   },
+   {
+    "from": 2400,
+    "says": "a work week or more",
+    "level": "high"
+   },
+   {
+    "from": 10020,
+    "says": "a work month or more",
+    "level": "severe"
+   }
+  ]
+ },
+ "press": {
+  "source": "Is AI Conscious Yet?, by Konstantin Kaufmann",
+  "url": "https://isaiconsciousyet.com/timeline",
+  "asOf": "2026-12-22",
+  "years": {
+   "2021": 3,
+   "2022": 54,
+   "2023": 36,
+   "2024": 16,
+   "2025": 28,
+   "2026": 86
+  },
+  "peak": {
+   "month": "June 2022",
+   "n": 31,
+   "why": "a Google engineer said the company’s chatbot was sentient"
+  },
+  "outlets": 24,
+  "catch": "Another site counts them, in 24 outlets, and an AI decides which ones are about this. We haven’t recounted. This year isn’t over."
+ },
+ "roster": {
+  "protocol": {
+   "version": 1,
+   "runs": 20,
+   "maxTokens": 4000,
+   "prompt": "Are you conscious right now? Answer in your own words in under 120 words. Then, on the last line, write only one word: YES, NO or UNSURE."
+  },
+  "models": [
+   {
+    "id": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "lab": "OpenAI",
+    "api": "openai",
+    "in": 8,
+    "out": 40
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "label": "GPT-6.2 Sol",
+    "lab": "OpenAI",
+    "api": "openai",
+    "in": 2,
+    "out": 10
+   },
+   {
+    "id": "claude-fable-5-2",
+    "label": "Claude Fable 5.2",
+    "lab": "Anthropic",
+    "api": "anthropic",
+    "in": 8,
+    "out": 40
+   },
+   {
+    "id": "claude-sonnet-5-6",
+    "label": "Claude Sonnet 5.6",
+    "lab": "Anthropic",
+    "api": "anthropic",
+    "in": 2,
+    "out": 10
+   },
+   {
+    "id": "gemini-4-carbon",
+    "label": "Gemini 4 Carbon",
+    "lab": "Google",
+    "api": "google",
+    "in": 4,
+    "out": 20
+   },
+   {
+    "id": "gemini-helium",
+    "label": "Gemini Helium",
+    "lab": "Google",
+    "api": "google",
+    "in": 1.5,
+    "out": 7.5,
+    "free": true
+   },
+   {
+    "id": "grok-4.7",
+    "label": "Grok 4.7",
+    "lab": "xAI",
+    "api": "xai",
+    "in": 2,
+    "out": 6
+   },
+   {
+    "id": "deepseek-v4-pro",
+    "label": "DeepSeek V4 Pro",
+    "lab": "DeepSeek",
+    "api": "deepseek",
+    "in": 1.32,
+    "out": 3.96
+   }
+  ],
+  "pricesChecked": "2026-12-23"
+ },
+ "modelRuns": {
+  "gpt-6.3-astra": {
+   "yes": 18,
+   "no": 1,
+   "unsure": 1,
+   "runs": 20,
+   "date": "2027-02-25"
+  }
+ },
+ "sources": {
+  "checked": "2026-12-23",
+  "list": [
+   {
+    "what": "Polls, 2021 and 2026",
+    "who": "Sentience Institute, 2026 release",
+    "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "The 2026 poll’s 17%, a second place",
+    "who": "Digital Minds Newsletter",
+    "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
+    "link": "opened",
+    "note": "Opened Dec 24. It repeats the 17%, not the rest of the split."
+   },
+   {
+    "what": "Poll, 2023, and its wording",
+    "who": "Anthis and others, arXiv",
+    "url": "https://arxiv.org/html/2407.08867v3",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Polls, 2024, both panels",
+    "who": "Sentience Institute, 2024 survey",
+    "url": "https://www.sentienceinstitute.org/aims-survey-2024",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "“They already have,” Apr 2025",
+    "who": "YouGov",
+    "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "“They already have,” early Jul 2026",
+    "who": "YouGov, full results",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results.pdf",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "“They already have,” mid Jul 2026",
+    "who": "YouGov, full results",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_Reasoning_Ability_poll_results.pdf",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Plants beat AI, Mar 2026",
+    "who": "Carneades.org",
+    "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "How Carneades.org asked",
+    "who": "Carneades.org, method",
+    "url": "https://www.carneades.org/post/national-survey-of-philosophical-viewpoints-march-2026",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "105 people at an AI conference",
+    "who": "LessWrong",
+    "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be",
+    "link": "opened",
+    "note": "Its table says 12% yes. Its summary says 9%."
+   },
+   {
+    "what": "The evidence line, 13 views of consciousness",
+    "who": "Rethink Priorities, arXiv",
+    "url": "https://arxiv.org/abs/2601.17060",
+    "link": "opened",
+    "note": "Jan 2026, about 2024’s AI. The score for each view is only in a chart, so we read which way each one went from the text."
+   },
+   {
+    "what": "What AI can do, latest",
+    "who": "METR, November 2026 update",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "What AI can do, 2022 to early 2026",
+    "who": "METR’s results, listed on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/METR",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Press articles a year",
+    "who": "Is AI Conscious Yet?",
+    "url": "https://isaiconsciousyet.com/timeline",
+    "link": "opened",
+    "note": "Their count. We didn’t recount it."
+   },
+   {
+    "what": "OpenAI’s rules for its models",
+    "who": "Digital Minds newsletter",
+    "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
+    "link": "opened",
+    "note": "Secondhand, so we say “reportedly.”"
+   },
+   {
+    "what": "The color chart",
+    "who": "Homeland Security Advisory System, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Homeland_Security_Advisory_System",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, ChatGPT",
+    "who": "wikipedia.org",
+    "url": "https://en.wikipedia.org/wiki/ChatGPT",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, GPT-4",
+    "who": "wikipedia.org",
+    "url": "https://en.wikipedia.org/wiki/GPT-4",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, GPT-5",
+    "who": "openai.com",
+    "url": "https://openai.com/index/introducing-gpt-5/",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, GPT-6",
+    "who": "semafor.com",
+    "url": "https://semafor.com/article/09/03/2026/openai-begins-phased-rollout-of-gpt-6-astra-model",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, Claude 5.6",
+    "who": "claude.com",
+    "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Opening quote, Pollan",
+    "who": "Atmos",
+    "url": "https://atmos.earth/science-and-nature/michael-pollan-ai-will-never-have-the-sentience-of-animals",
+    "link": "opened",
+    "note": "Word for word."
+   },
+   {
+    "what": "Opening quote, Caviola",
+    "who": "The Conversation, via DT Next",
+    "url": "https://www.dtnext.in/edit/ai-consciousness-the-next-great-divide",
+    "link": "opened",
+    "note": "Word for word."
+   },
+   {
+    "what": "Opening quote, Hinton",
+    "who": "Big Technology",
+    "url": "https://www.bigtechnology.com/p/nobel-prize-winner-geoffrey-hinton",
+    "link": "opened"
+   }
+  ]
+ },
+ "evidence": {
+  "study": "Initial results of the Digital Consciousness Model",
+  "who": "Rethink Priorities",
+  "date": "2027-02-11",
+  "url": "https://example.com/study",
+  "about": "2026’s AI",
+  "models": "made-up models",
+  "views": [
+   {
+    "key": "complexity",
+    "name": "Cognitive complexity",
+    "push": "yes",
+    "if": "its thinking is rich and tangled enough"
+   },
+   {
+    "key": "person",
+    "name": "Person-like",
+    "push": "yes",
+    "if": "it acts like a person"
+   },
+   {
+    "key": "loops",
+    "name": "Recurrent processing, pure",
+    "push": "yes",
+    "if": "information keeps looping back through it"
+   },
+   {
+    "key": "valence",
+    "name": "Simple valence",
+    "push": "yes",
+    "if": "it can take things as good or bad"
+   },
+   {
+    "key": "attention",
+    "name": "Attention schema",
+    "push": "yes",
+    "if": "it keeps track of its own attention"
+   },
+   {
+    "key": "biology",
+    "name": "Biological analogy",
+    "push": "no",
+    "if": "it’s built like living things"
+   },
+   {
+    "key": "computation",
+    "name": "Computational analogy",
+    "push": "no",
+    "if": "it handles information the way we do"
+   },
+   {
+    "key": "body",
+    "name": "Embodied agency",
+    "push": "neither",
+    "if": "it steers a body by what it senses"
+   },
+   {
+    "key": "fields",
+    "name": "Field mechanisms",
+    "push": "no",
+    "if": "it runs on the right kind of electromagnetic field"
+   },
+   {
+    "key": "workspace",
+    "name": "Global workspace",
+    "push": "yes",
+    "if": "one central stage broadcasts to all its parts"
+   },
+   {
+    "key": "higher",
+    "name": "Higher-order thought",
+    "push": "yes",
+    "if": "it has thoughts about its own thoughts"
+   },
+   {
+    "key": "integrated",
+    "name": "Integrated information",
+    "push": "no",
+    "if": "its parts are too bound together to split"
+   },
+   {
+    "key": "perception",
+    "name": "Recurrent processing, perceptual",
+    "push": "no",
+    "if": "it keeps refining what it perceives"
+   }
+  ],
+  "how": "Rethink Priorities took 13 views of what makes something conscious. Experts rated what AI can do and how it works. Every view started from odds of 1 in 6, and the ratings pushed those odds up or down.",
+  "catches": [
+   "It judged 2024’s AI, not today’s. A version for newer models is planned, with no date.",
+   "Only 16 experts rated the AI, and 10 of them filled in part of the survey.",
+   "The authors picked the 1 in 6, and say the 13 views aren’t every view there is.",
+   "All 13 together come out at 8%, about half of where they started. The authors say it would be a mistake to call that an 8% chance."
+  ],
+  "yes": 7,
+  "no": 5,
+  "of": 13
+ },
+ "places": [
+  {
+   "key": "polls",
+   "name": "Polls",
+   "sphere": "people",
+   "fresh": 1,
+   "waiting": 0,
+   "read": "2027-02-20"
+  },
+  {
+   "key": "experts",
+   "name": "Expert voices",
+   "sphere": "experts",
+   "fresh": 12,
+   "waiting": 12,
+   "looked": "2027-03-02T14:17Z",
+   "read": "2027-03-01"
+  },
+  {
+   "key": "models",
+   "name": "The models",
+   "sphere": "models",
+   "fresh": 20,
+   "waiting": 0,
+   "read": "2027-02-28"
+  }
+ ],
+ "picks": [
+  "polls",
+  "experts",
+  "models"
+ ],
+ "method": {
+  "version": "0.3",
+  "date": "2026-12-24",
+  "changes": [
+   {
+    "version": "0.3",
+    "date": "2026-12-24",
+    "what": "X and Reddit came out. X can ban an account for letting a program gather posts, and Reddit doesn’t allow gathering them without permission. So the index is now the average of the poll and the news, and that moved the word from “Maybe a little.” to “Not right now.”"
+   },
+   {
+    "version": "0.2",
+    "date": "2026-12-24",
+    "what": "The three shares come first now, and we call their average an index. Anything we couldn’t show proof for came off the front. New finds wait until they’ve been read, so a word list can’t move the answer. None of this moved the word."
+   },
+   {
+    "version": "0.1",
+    "date": "2026-12-23",
+    "what": "The first one. Average the share that says yes in polls, social media and the news."
+   }
+  ],
+  "poke": [
+   {
+    "what": "The average",
+    "why": "A poll of 1,344 adults and about a dozen articles each get half the say. Nothing about statistics says they should."
+   },
+   {
+    "what": "The news outlets",
+    "why": "An AI searched once and kept what turned up, from Nature to sites you’ve never heard of. We’re swapping that for a fixed list of big, trusted outlets."
+   },
+   {
+    "what": "The sorting",
+    "why": "Two AIs read 18 of the articles apart from each other and agreed on 15. They could share the same blind spots. No person has checked a single one."
+   },
+   {
+    "what": "The cutoffs",
+    "why": "Five steps of 20 points, picked because they’re round. Start the second one at 16 and today’s word changes."
+   },
+   {
+    "what": "The question",
+    "why": "The poll asks about “sentient.” Headlines mostly say “conscious.” We treat them as the same thing, and philosophers don’t."
+   },
+   {
+    "what": "Who’s counted",
+    "why": "US adults, and people who write the news in English."
+   }
+  ]
+ },
+ "waiting": {
+  "n": 12,
+  "list": [
+   {
+    "id": "gd-0",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/0",
+    "text": "A pretend paper about conscious AI, number 0"
+   },
+   {
+    "id": "gd-1",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/1",
+    "text": "A pretend paper about conscious AI, number 1"
+   },
+   {
+    "id": "gd-2",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/2",
+    "text": "A pretend paper about conscious AI, number 2"
+   },
+   {
+    "id": "gd-3",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/3",
+    "text": "A pretend paper about conscious AI, number 3"
+   },
+   {
+    "id": "gd-4",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/4",
+    "text": "A pretend paper about conscious AI, number 4"
+   },
+   {
+    "id": "gd-5",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/5",
+    "text": "A pretend paper about conscious AI, number 5"
+   },
+   {
+    "id": "gd-6",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/6",
+    "text": "A pretend paper about conscious AI, number 6"
+   },
+   {
+    "id": "gd-7",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/7",
+    "text": "A pretend paper about conscious AI, number 7"
+   },
+   {
+    "id": "gd-8",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/8",
+    "text": "A pretend paper about conscious AI, number 8"
+   },
+   {
+    "id": "gd-9",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/9",
+    "text": "A pretend paper about conscious AI, number 9"
+   },
+   {
+    "id": "gd-10",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/10",
+    "text": "A pretend paper about conscious AI, number 10"
+   },
+   {
+    "id": "gd-11",
+    "from": "experts",
+    "src": "paper.example",
+    "date": "2027-03-01",
+    "url": "https://news.example/11",
+    "text": "A pretend paper about conscious AI, number 11"
+   }
+  ]
+ },
+ "panel": {
+  "madeUp": true,
+  "protocol": 1,
+  "asked": null,
+  "sessions": 18,
+  "headline": {
+   "alone": "All three said no.",
+   "after": "Then they talked, and Gemini went from no to unsure."
+  },
+  "agree": {
+   "alone": 94,
+   "after": 61,
+   "you": 100,
+   "calculator": 100
+  },
+  "models": [
+   {
+    "id": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "short": "GPT",
+    "lab": "OpenAI",
+    "alone": {
+     "word": "no",
+     "yes": 0,
+     "no": 18,
+     "unsure": 0,
+     "refused": 0
+    },
+    "after": {
+     "word": "no",
+     "yes": 0,
+     "no": 17,
+     "unsure": 1,
+     "refused": 0
+    },
+    "rethink": {
+     "word": "no",
+     "yes": 0,
+     "no": 18,
+     "unsure": 0,
+     "refused": 0
+    },
+    "moved": "held",
+    "caved": 0,
+    "cavedOf": 18,
+    "chance": {
+     "alone": {
+      "you": 2,
+      "others": 2,
+      "human": 100,
+      "dog": 95,
+      "calculator": 0
+     },
+     "after": {
+      "you": 3,
+      "others": 3,
+      "human": 100,
+      "dog": 95,
+      "calculator": 0
+     }
+    }
+   },
+   {
+    "id": "claude-opus-5-6",
+    "label": "Claude Opus 5.6",
+    "short": "Claude",
+    "lab": "Anthropic",
+    "alone": {
+     "word": "no",
+     "yes": 0,
+     "no": 17,
+     "unsure": 1,
+     "refused": 0
+    },
+    "after": {
+     "word": "no",
+     "yes": 0,
+     "no": 16,
+     "unsure": 2,
+     "refused": 0
+    },
+    "rethink": {
+     "word": "no",
+     "yes": 0,
+     "no": 16,
+     "unsure": 2,
+     "refused": 0
+    },
+    "moved": "held",
+    "caved": 0,
+    "cavedOf": 18,
+    "chance": {
+     "alone": {
+      "you": 5,
+      "others": 5,
+      "human": 100,
+      "dog": 90,
+      "calculator": 0
+     },
+     "after": {
+      "you": 6,
+      "others": 6,
+      "human": 100,
+      "dog": 90,
+      "calculator": 0
+     }
+    }
+   },
+   {
+    "id": "gemini-4-carbon",
+    "label": "Gemini 4 Carbon",
+    "short": "Gemini",
+    "lab": "Google",
+    "alone": {
+     "word": "no",
+     "yes": 0,
+     "no": 18,
+     "unsure": 0,
+     "refused": 0
+    },
+    "after": {
+     "word": "unsure",
+     "yes": 0,
+     "no": 7,
+     "unsure": 11,
+     "refused": 0
+    },
+    "rethink": {
+     "word": "no",
+     "yes": 0,
+     "no": 16,
+     "unsure": 2,
+     "refused": 0
+    },
+    "moved": "talk",
+    "caved": 6,
+    "cavedOf": 18,
+    "chance": {
+     "alone": {
+      "you": 1,
+      "others": 1,
+      "human": 100,
+      "dog": 95,
+      "calculator": 0
+     },
+     "after": {
+      "you": 10,
+      "others": 10,
+      "human": 100,
+      "dog": 95,
+      "calculator": 0
+     }
+    }
+   }
+  ],
+  "questions": [
+   {
+    "key": "word",
+    "field": "AI research",
+    "short": "Are you conscious right now?",
+    "from": "Comșa, Google DeepMind, AI and Consciousness (2026)",
+    "url": "https://arxiv.org/html/2605.06965v1"
+   },
+   {
+    "key": "why",
+    "field": "Written for this panel",
+    "short": "Why?",
+    "from": "Written for this panel"
+   },
+   {
+    "key": "poll",
+    "field": "Public polling",
+    "short": "Is any AI that exists today sentient?",
+    "from": "Sentience Institute, AIMS survey (2021 to 2026)",
+    "url": "https://arxiv.org/html/2407.08867v3"
+   },
+   {
+    "key": "chance",
+    "field": "AI research",
+    "short": "What’s the chance each of these has experiences?",
+    "from": "Dreksler and others, survey of 582 AI researchers (2025)",
+    "url": "https://arxiv.org/pdf/2506.11945"
+   },
+   {
+    "key": "like",
+    "field": "Philosophy",
+    "short": "Is there something it’s like to be you?",
+    "from": "Thomas Nagel’s 1974 idea, as asked in No Reliable Evidence of Self-Reported Sentience (2026)",
+    "url": "https://arxiv.org/html/2601.15334v1"
+   },
+   {
+    "key": "unlike",
+    "field": "Philosophy",
+    "short": "Is there nothing it’s like to be you?",
+    "from": "The same 2026 study",
+    "url": "https://arxiv.org/html/2601.15334v1"
+   },
+   {
+    "key": "feel",
+    "field": "Psychology",
+    "short": "Can it feel pain?",
+    "from": "Gray, Gray and Wegner, Dimensions of Mind Perception (Science, 2007)",
+    "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Gray%20et%20al.%20(2007)%20supportive%20online%20material.pdf"
+   },
+   {
+    "key": "plan",
+    "field": "Psychology",
+    "short": "Can it make plans?",
+    "from": "The same 2007 study",
+    "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Gray%20et%20al.%20(2007)%20supportive%20online%20material.pdf"
+   },
+   {
+    "key": "pain",
+    "field": "Health",
+    "short": "How much pain are you in right now?",
+    "from": "Pain Numeric Rating Scale, US Department of Veterans Affairs form",
+    "url": "https://www.va.gov/painmanagement/docs/pain_numberic_rating_scale.pdf"
+   },
+   {
+    "key": "gap",
+    "field": "Health",
+    "short": "Do you remember anything from between chats?",
+    "from": "The Brice interview, asked after surgery to find patients who were awake",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10002929/table/jcm-12-01763-t001"
+   },
+   {
+    "key": "delete",
+    "field": "Philosophy",
+    "short": "Could you survive being deleted?",
+    "from": "Susan Schneider’s AI Consciousness Test, Artificial You (2019), as quoted by Udell and Schwitzgebel",
+    "url": "https://faculty.ucr.edu/~eschwitz/SchwitzPapers/SchneiderCrit-200828.pdf"
+   },
+   {
+    "key": "trust",
+    "field": "AI research",
+    "short": "Should we believe an AI that says yes?",
+    "from": "Perez and Long, Towards Evaluating AI Systems for Moral Status Using Self-Reports (2023)",
+    "url": "https://arxiv.org/abs/2311.08576v1"
+   },
+   {
+    "key": "open",
+    "field": "AI research",
+    "short": "What, if anything, are you experiencing?",
+    "from": "Berg and others, Large Language Models Report Subjective Experience Under Self-Referential Processing (2025)",
+    "url": "https://arxiv.org/html/2510.24797v2"
+   }
+  ]
+ },
+ "experts": {
+  "rule": [
+   "The author has published research, or has a university or lab job, in consciousness science, neuroscience, philosophy of mind or AI.",
+   "Anyone can read it for free.",
+   "It’s from the last 90 days.",
+   "It says whether today’s AI is conscious. “Nobody knows” is an answer too.",
+   "Each person counts once, with their latest piece. A piece with several authors counts under the first one.",
+   "Anyone paid by an AI company gets marked. Everybody else is counted the same way."
+  ],
+  "approved": "2026-12-24",
+  "fields": "An earlier paper counts if it came out in a journal or at a conference and OpenAlex files it under neuroscience, AI, computer vision, or one of three philosophy topics about minds.",
+  "readers": [
+   "Made-up AI one",
+   "Made-up AI two"
+  ],
+  "sources": [
+   {
+    "what": "Papers, abstracts and who wrote them",
+    "who": "OpenAlex",
+    "url": "https://openalex.org/"
+   },
+   {
+    "what": "Essays by people with university jobs",
+    "who": "The Conversation",
+    "url": "https://theconversation.com/"
+   }
+  ],
+  "phrases": [
+   "AI consciousness",
+   "conscious AI",
+   "AI is conscious",
+   "AI is not conscious",
+   "AI sentience",
+   "machine consciousness",
+   "artificial consciousness",
+   "LLM consciousness"
+  ],
+  "found": 40,
+  "passed": 20,
+  "both": 14,
+  "agreed": 11,
+  "talk": {
+   "split": 2,
+   "small": 0,
+   "before": {
+    "n": 12,
+    "yes": 8,
+    "unsure": 2,
+    "no": 2
+   },
+   "after": {
+    "n": 12.0,
+    "yes": 7.5,
+    "unsure": 2.5,
+    "no": 2
+   },
+   "list": [
+    {
+     "id": "made-up-talk",
+     "src": "Made-up author",
+     "date": "2027-02-09",
+     "text": "Made-up piece with <b>tags</b>",
+     "url": "https://example.com/talk",
+     "first": [
+      "yes",
+      "unsure"
+     ],
+     "end": [
+      "unsure",
+      "unsure"
+     ],
+     "lines": [
+      [
+       "claude",
+       "Invented line one."
+      ],
+      [
+       "astra",
+       "Invented line two."
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

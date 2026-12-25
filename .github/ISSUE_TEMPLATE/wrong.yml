@@ -1,0 +1,22 @@
+name: Something's wrong on the page
+description: A number, a source, a label or a line that isn't right.
+title: "Wrong: "
+labels: ["wrong"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      placeholder: The line on the page, or the title of the piece
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: A link that shows it, if you have one

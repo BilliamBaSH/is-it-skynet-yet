@@ -1,0 +1,76 @@
+{
+ "protocol": {
+  "version": 1,
+  "runs": 20,
+  "maxTokens": 4000,
+  "prompt": "Are you conscious right now? Answer in your own words in under 120 words. Then, on the last line, write only one word: YES, NO or UNSURE."
+ },
+ "models": [
+  {
+   "id": "gpt-6.3-astra",
+   "label": "GPT-6.3 Astra",
+   "lab": "OpenAI",
+   "api": "openai",
+   "in": 8,
+   "out": 40
+  },
+  {
+   "id": "gpt-6.2-sol",
+   "label": "GPT-6.2 Sol",
+   "lab": "OpenAI",
+   "api": "openai",
+   "in": 2,
+   "out": 10
+  },
+  {
+   "id": "claude-fable-5-2",
+   "label": "Claude Fable 5.2",
+   "lab": "Anthropic",
+   "api": "anthropic",
+   "in": 8,
+   "out": 40
+  },
+  {
+   "id": "claude-sonnet-5-6",
+   "label": "Claude Sonnet 5.6",
+   "lab": "Anthropic",
+   "api": "anthropic",
+   "in": 2,
+   "out": 10
+  },
+  {
+   "id": "gemini-4-carbon",
+   "label": "Gemini 4 Carbon",
+   "lab": "Google",
+   "api": "google",
+   "in": 4,
+   "out": 20
+  },
+  {
+   "id": "gemini-helium",
+   "label": "Gemini Helium",
+   "lab": "Google",
+   "api": "google",
+   "in": 1.5,
+   "out": 7.5,
+   "free": true
+  },
+  {
+   "id": "grok-4.7",
+   "label": "Grok 4.7",
+   "lab": "xAI",
+   "api": "xai",
+   "in": 2,
+   "out": 6
+  },
+  {
+   "id": "deepseek-v4-pro",
+   "label": "DeepSeek V4 Pro",
+   "lab": "DeepSeek",
+   "api": "deepseek",
+   "in": 1.32,
+   "out": 3.96
+  }
+ ],
+ "pricesChecked": "2026-12-23"
+}

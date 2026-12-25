@@ -1,0 +1,14 @@
+# Prettier formats the JavaScript and CSS (npm run format). These keep the layout they were written in.
+*.md
+*.html
+*.json
+*.jsonc
+*.yml
+
+# Written by the scripts.
+math/out/
+site/public/live.js
+
+# Every saved plan holds the fingerprints of these files, so changing a space in one breaks the check on its answers.
+model-panel/*.mjs
+!model-panel/panel.test.mjs

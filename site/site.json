@@ -1,0 +1,23 @@
+{
+ "url": "https://is-it-skynet-yet.pages.dev",
+ "contact": "",
+ "credit": "BilliamBaSH",
+ "method": "",
+ "repo": "",
+ "support": [
+  {
+   "name": "Buy Me a Coffee",
+   "url": "https://buymeacoffee.com/billiambash"
+  },
+  {
+   "name": "GitHub Sponsors",
+   "url": "https://github.com/sponsors/BilliamBaSH"
+  }
+ ],
+ "firebase": {
+  "apiKey": "AIzaSyBibKqZMtNCv1ygcwZr8iUpQ2QY2w6bumY",
+  "authDomain": "is-it-skynet-yet.firebaseapp.com",
+  "projectId": "is-it-skynet-yet",
+  "appId": "1:397141609221:web:c57b2ce813a8bda1b4c56c"
+ }
+}

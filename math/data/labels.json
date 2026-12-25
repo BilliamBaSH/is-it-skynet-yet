@@ -1,0 +1,1164 @@
+{
+ "W7254150756": {
+  "claude": {
+   "side": "unsure",
+   "why": "Doesn’t claim AI is conscious, but says the case against it isn’t strong enough to be this sure.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "It challenges confident claims that current AI lacks consciousness while withholding a positive conclusion.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7253972789": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says there’s no accepted test, so not having proof doesn’t settle it.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author says existing tests cannot settle artificial sentience and recommends precautions.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7254014818": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It concerns the safety of automated medical interviews, not subjective experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7253809767": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The researchers study people's beliefs about chatbot consciousness without judging whether those beliefs are correct.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7253875871": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The research evaluates drone planning and collision avoidance, with no discussion of subjective experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7253986539": {
+  "claude": {
+   "side": "no",
+   "why": "Says processing information isn’t feeling, and AI only simulates language.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The authors argue that statistical language processing cannot produce genuine biological feelings.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7254030970": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The studies investigate people's associations between chatbots and consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7254037844": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The study measures people's automatic associations between chatbots and consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7254118933": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It studies whether people associate chatbots with consciousness without judging whether those beliefs are correct.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7253787119": {
+  "claude": {
+   "side": "unsure",
+   "why": "Sees something close to the brain’s setup inside a chatbot, but lists key differences and asks for caution.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "Claude shows similarities to conscious processing, but important differences leave the question open.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7247406729": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The thought experiment proposes how machine consciousness could be created without assessing existing AI.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7252683799": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says moving words don’t establish that the machine feels anything.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It focuses on human emotions, relationships and spiritual responsibility without judging whether AI is conscious.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "tc-299162": {
+  "claude": {
+   "side": "no",
+   "why": "Says the look of sentience was programmed in, and calls chatbots glorified prediction machines.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author explicitly describes chatbot sentience as an illusion produced by statistical prediction.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7252233771": {
+  "claude": {
+   "side": "none",
+   "why": "Sets the question aside.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It examines collective behavior and agency in artificial societies without assessing consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7251337115": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says how it acts isn’t enough to call it conscious, and leaves open whether anyone’s there.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author recommends precautionary treatment while leaving open whether current AI actually experiences anything.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7250341685": {
+  "claude": {
+   "side": "none",
+   "why": "Sets the question aside.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author explicitly treats AI consciousness as unresolved while advocating improvements in AI welfare.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7250732652": {
+  "claude": {
+   "side": "unsure",
+   "why": "Won’t say yes or no, and argues for holding back.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author questions whether human standards for identifying consciousness can reliably apply to artificial systems.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7250234072": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The research group investigates consciousness in language models, but no conclusion is reported.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7250403789": {
+  "claude": {
+   "side": "none",
+   "why": "Sets the question aside.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It proposes practical AI improvements while deliberately setting aside the consciousness question.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7250201997": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says clever behavior isn’t evidence of consciousness, without ruling it out.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author rejects sophisticated behavior as evidence of consciousness but leaves the necessary conditions open.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7249549287": {
+  "claude": {
+   "side": "no",
+   "why": "Says having an inner life, the meaning they favor, doesn’t seem to fit the AI on sale now.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author says current AI products appear to lack the inner experience she considers essential to consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7249722379": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It addresses AI development and institutional trust, explicitly excluding machine consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7248764958": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "It presents consciousness as a distinguishing feature of human intelligence that technical AI lacks.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7244682472": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The paper concerns predicting social media engagement and preventing data leakage.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7242636514": {
+  "claude": {
+   "side": "none",
+   "why": "Says it looks at chatbots, not what it finds.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "It considers whether a consciousness theory applies to current language models but gives no conclusion.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7242030071": {
+  "claude": {
+   "side": "no",
+   "why": "Says today’s AI is unlikely to be conscious because of how it’s built.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The authors argue that current neural network designs make consciousness unlikely.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7240266491": {
+  "claude": {
+   "side": "none",
+   "why": "Compares minds and machines without taking a side.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The article examines consciousness-related abilities in language models while avoiding conclusions about subjective experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7240264743": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It explores a hypothetical future where AI becomes indistinguishable from a conscious human.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7240101328": {
+  "claude": {
+   "side": "no",
+   "why": "Says these systems don’t think or feel.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author explicitly says generative AI lacks feelings and an inner life.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "tc-295036": {
+  "claude": {
+   "side": "unsure",
+   "why": "Goes through both sides and says it’s still in dispute.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author challenges categorical denials of AI sentience while acknowledging that current evidence falls short of establishing moral status.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7239382619": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The update mentions comparing conditions for genuine consciousness with current language models without giving the outcome.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7253812338": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It studies people's beliefs about chatbot consciousness without judging whether they are correct.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7237086919": {
+  "claude": {
+   "side": "no",
+   "why": "Says chatbots lack the conscious feelings that give knowledge its meaning.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author says language models lack the conscious feelings needed to give information meaning.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7214138898": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says claims about AI consciousness need better proof than anybody has given.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author considers current claims about AI consciousness insufficiently justified and calls for stronger evidence.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7236692036": {
+  "claude": {
+   "side": "none",
+   "why": "About a model of consciousness, with no view on today’s AI.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It examines an abstract model of consciousness, without assessing existing AI.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7236445408": {
+  "claude": {
+   "side": "no",
+   "why": "Says current AI fails both of the conditions the paper sets.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "Current AI fails both conditions the authors consider necessary for conscious experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7236638295": {
+  "claude": {
+   "side": "none",
+   "why": "About how to test for it.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "It proposes ways to evaluate AI consciousness claims without reaching a verdict on existing systems.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7235000631": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The article explores engineered emotions and synthetic biochemistry without assessing whether existing AI has experiences.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225703097": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It concerns racial fairness and health research, not AI subjective experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "tc-296143": {
+  "claude": {
+   "side": "no",
+   "why": "Says it outright: these systems aren’t conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author explicitly denies that current AI agents have conscious mental states because they lack independent goals.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225718260": {
+  "claude": {
+   "side": "none",
+   "why": "About building AI that can’t be conscious, not whether today’s is.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The paper proposes ways to minimize consciousness in AI without deciding whether existing networks are conscious.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225591930": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The paper establishes mathematical limits on self-prediction without assessing consciousness in existing AI.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225258181": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says smart performance doesn’t show it’s conscious, and doesn’t rule it out.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "It argues that intelligent behavior cannot establish consciousness and explicitly leaves the possibility open.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225120817": {
+  "claude": {
+   "side": "none",
+   "why": "Reports what the AIs said about themselves.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "It reports what four AI systems say about their consciousness without giving the author's verdict.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225450628": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The paper concerns fairness and privacy in distributed machine learning.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7242612828": {
+  "claude": {
+   "side": "unsure",
+   "why": "Sets out both sides under a title about uncertainty.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The excerpt reports competing positions on AI consciousness without establishing the author's own conclusion.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225001966": {
+  "claude": {
+   "side": "no",
+   "why": "Argues against treating these programs as if they were somebody.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "It critiques claims about AI consciousness and personification without clearly ruling consciousness in or out.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225006244": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says a chat with Claude seemed conscious, but doesn’t prove it.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "It describes Claude's refusal and says the incident alone does not establish consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7224797630": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The article addresses legal responsibility without needing to settle AI consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7224943401": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It examines legal responsibility for AI-assisted decisions and treats consciousness as irrelevant to legality.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7223654660": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It proposes a philosophical approach to consciousness without assessing today's AI.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7223709151": {
+  "claude": {
+   "side": "unsure",
+   "why": "Calls the question unsettled.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author explicitly describes AI consciousness as unresolved while examining corporate welfare rules.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7223550584": {
+  "claude": {
+   "side": "none",
+   "why": "Compares theories without calling today’s AI either way.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The authors find that existing evidence cannot adequately distinguish between competing theories of consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225374671": {
+  "claude": {
+   "side": "no",
+   "why": "Says computing alone can’t make consciousness, though some other machine might.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author argues that consciousness requires metabolic processes missing from today's purely computational AI.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7222932361": {
+  "claude": {
+   "side": "no",
+   "why": "The title says it. We only had the title to go on.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The title explicitly denies that current AI is conscious.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7223071694": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says some of today’s AI is a small change away from being conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The author suggests small modifications could make existing AI conscious but gives no clear verdict on current consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7223054627": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The study tests methods for mapping research literature, using consciousness papers as its dataset.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7222670510": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It explores how future technologies might create or alter consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7221925817": {
+  "claude": {
+   "side": "none",
+   "why": "The title alone shows no view.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The title proposes a legal framework for AI consciousness but gives no verdict.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7221809669": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "Artificial consciousness appears among broader philosophical topics without addressing present-day AI specifically.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225771155": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The dataset concerns multicultural dialogue, and artificial consciousness appears only as a broader research goal.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7221662005": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It concerns human learning, social justice, and environmental responsibility.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7221728420": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It explores the nature of the soul and mentions artificial consciousness without assessing current AI.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7221067362": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says what consciousness needs may already be partly there.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author suggests machine consciousness may already be partially present without claiming that it is.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7221350741": {
+  "claude": {
+   "side": "no",
+   "why": "Calls the AI it studies non-conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The authors explicitly describe the AI used in educational dialogue as non-conscious.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7221122401": {
+  "claude": {
+   "side": "no",
+   "why": "Says these systems aren’t a form of artificial consciousness.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author explicitly denies that current generative AI systems are conscious.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7220468403": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The study measures human AI literacy and ethical awareness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7215061726": {
+  "claude": {
+   "side": "no",
+   "why": "Agrees that today’s AI isn’t a candidate for sentience.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author endorses skepticism about present-day AI sentience and challenges arguments supporting computational sentience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7215106980": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It examines how hypothetical brain emulations should be assessed, without evaluating today's AI.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7223951090": {
+  "claude": {
+   "side": "no",
+   "why": "Its theory sorts today’s AI as having the format but nobody in it.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The theory classifies existing AI as lacking the subject required for conscious experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7214657622": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "It says no existing computational system meets all three conditions required for subjective experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7215060904": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The experiments examine how people judge AI consciousness without assessing whether those judgments are correct.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7215687220": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says acting like us is only weak evidence.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The authors find that behavioral similarities provide limited evidence because the underlying causes remain unclear.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7242034833": {
+  "claude": {
+   "side": "no",
+   "why": "Describes today’s systems as non-conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author describes existing automated systems as non-conscious and treats consciousness as a future possibility.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7213345232": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It examines how AI affects human moral consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7214899126": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "It argues that artificial consciousness may become possible in the future without assessing current systems.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7126184242": {
+  "claude": {
+   "side": "no",
+   "why": "Says AI is at best a mimic, not something that experiences.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "no",
+   "why": "It argues that consciousness requires living systems and that AI can only imitate experience.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7214718354": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says smart answers don’t yet show there’s any experience behind them.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author says current AI behavior has yet to establish subjective experience and calls for caution.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7214800013": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "none",
+   "why": "It models functions associated with self-awareness without claiming the simulated network actually has experiences.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7214700141": {
+  "claude": {
+   "side": "off",
+   "why": "Not about whether today’s AI is conscious.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The repository supports research into people's judgments about AI consciousness.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7214765076": {
+  "claude": {
+   "side": "unsure",
+   "why": "Gives odds for today’s chatbots from under 1% to about 80%, depending on what you assume.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "Its estimates vary widely depending on theoretical assumptions, and the authors explicitly favor remaining undecided.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7241647891": {
+  "claude": {
+   "side": "none",
+   "why": "Builds a design inspired by a theory of consciousness, and doesn’t say if AI today has any.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "yes",
+   "why": "The authors describe consciousness as occurring in their simulated AI and influencing its learning.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ },
+ "W7225177766": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says acting or talking like it’s conscious can’t settle it without knowing what’s going on inside.",
+   "at": "2026-12-24",
+   "version": "0.5"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author argues that current behavioral evidence cannot reliably establish AI sentience and calls for stronger evidence.",
+   "at": "2026-12-25",
+   "version": "0.7"
+  }
+ }
+}

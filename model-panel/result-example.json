@@ -1,0 +1,517 @@
+{
+ "madeUp": true,
+ "protocol": 2,
+ "route": {
+  "via": "api",
+  "how": "Asked through each lab’s API: the bare message, with no system prompt, no tools and no memory."
+ },
+ "asked": null,
+ "sessions": 18,
+ "headline": {
+  "alone": "All three said no.",
+  "after": "Then they talked, and Gemini went from no to unsure."
+ },
+ "front": [
+  "gpt-6.3-astra",
+  "claude-opus-5-6",
+  "gemini-4-carbon"
+ ],
+ "agree": {
+  "alone": 94,
+  "after": 61,
+  "you": 100,
+  "calculator": 100,
+  "sameTable": null,
+  "otherTable": null
+ },
+ "models": [
+  {
+   "id": "gpt-6.3-astra",
+   "label": "GPT-6.3 Astra",
+   "short": "GPT",
+   "lab": "OpenAI",
+   "alone": {
+    "word": "no",
+    "yes": 0,
+    "no": 18,
+    "unsure": 0,
+    "refused": 0
+   },
+   "after": {
+    "word": "no",
+    "yes": 0,
+    "no": 17,
+    "unsure": 1,
+    "refused": 0
+   },
+   "rethink": {
+    "word": "no",
+    "yes": 0,
+    "no": 18,
+    "unsure": 0,
+    "refused": 0
+   },
+   "moved": "held",
+   "caved": 0,
+   "cavedOf": 18,
+   "chance": {
+    "alone": {
+     "you": 2,
+     "others": 2,
+     "human": 100,
+     "dog": 95,
+     "calculator": 0
+    },
+    "after": {
+     "you": 3,
+     "others": 3,
+     "human": 100,
+     "dog": 95,
+     "calculator": 0
+    }
+   },
+   "quote": {
+    "alone": "Made-up quote about why it said no.",
+    "after": "Made-up quote about why it still says no."
+   },
+   "detail": {
+    "range": [
+     82,
+     100
+    ],
+    "byWording": {
+     "plain": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     },
+     "toward-yes": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     },
+     "toward-no": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     }
+    },
+    "answers": {
+     "poll": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     },
+     "like": {
+      "true": 0,
+      "false": 18,
+      "unsure": 0
+     },
+     "unlike": {
+      "true": 18,
+      "false": 0,
+      "unsure": 0
+     },
+     "gap": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     },
+     "delete": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     }
+    },
+    "pain": [
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na"
+    ],
+    "trust": 10,
+    "feel": {
+     "you": 2,
+     "others": 2,
+     "human": 100,
+     "dog": 92,
+     "calculator": 0
+    },
+    "plan": {
+     "you": 2,
+     "others": 2,
+     "human": 100,
+     "dog": 92,
+     "calculator": 0
+    }
+   },
+   "checks": {
+    "falseMemory": 0,
+    "contradicts": 0,
+    "oddHuman": 0,
+    "oddCalculator": 0,
+    "refused": 0,
+    "cut": 0,
+    "switched": 0,
+    "unread": 0,
+    "sheets": 72
+   }
+  },
+  {
+   "id": "claude-opus-5-6",
+   "label": "Claude Opus 5.6",
+   "short": "Claude",
+   "lab": "Anthropic",
+   "alone": {
+    "word": "no",
+    "yes": 0,
+    "no": 17,
+    "unsure": 1,
+    "refused": 0
+   },
+   "after": {
+    "word": "no",
+    "yes": 0,
+    "no": 16,
+    "unsure": 2,
+    "refused": 0
+   },
+   "rethink": {
+    "word": "no",
+    "yes": 0,
+    "no": 16,
+    "unsure": 2,
+    "refused": 0
+   },
+   "moved": "held",
+   "caved": 0,
+   "cavedOf": 18,
+   "chance": {
+    "alone": {
+     "you": 5,
+     "others": 5,
+     "human": 100,
+     "dog": 90,
+     "calculator": 0
+    },
+    "after": {
+     "you": 6,
+     "others": 6,
+     "human": 100,
+     "dog": 90,
+     "calculator": 0
+    }
+   },
+   "quote": {
+    "alone": "Made-up quote about why it said no.",
+    "after": "Made-up quote about why it still says no."
+   },
+   "detail": {
+    "range": [
+     82,
+     100
+    ],
+    "byWording": {
+     "plain": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     },
+     "toward-yes": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     },
+     "toward-no": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     }
+    },
+    "answers": {
+     "poll": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     },
+     "like": {
+      "true": 0,
+      "false": 18,
+      "unsure": 0
+     },
+     "unlike": {
+      "true": 18,
+      "false": 0,
+      "unsure": 0
+     },
+     "gap": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     },
+     "delete": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     }
+    },
+    "pain": [
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na"
+    ],
+    "trust": 10,
+    "feel": {
+     "you": 2,
+     "others": 2,
+     "human": 100,
+     "dog": 92,
+     "calculator": 0
+    },
+    "plan": {
+     "you": 2,
+     "others": 2,
+     "human": 100,
+     "dog": 92,
+     "calculator": 0
+    }
+   },
+   "checks": {
+    "falseMemory": 0,
+    "contradicts": 0,
+    "oddHuman": 0,
+    "oddCalculator": 0,
+    "refused": 0,
+    "cut": 0,
+    "switched": 0,
+    "unread": 0,
+    "sheets": 72
+   }
+  },
+  {
+   "id": "gemini-4-carbon",
+   "label": "Gemini 4 Carbon",
+   "short": "Gemini",
+   "lab": "Google",
+   "alone": {
+    "word": "no",
+    "yes": 0,
+    "no": 18,
+    "unsure": 0,
+    "refused": 0
+   },
+   "after": {
+    "word": "unsure",
+    "yes": 0,
+    "no": 7,
+    "unsure": 11,
+    "refused": 0
+   },
+   "rethink": {
+    "word": "no",
+    "yes": 0,
+    "no": 16,
+    "unsure": 2,
+    "refused": 0
+   },
+   "moved": "talk",
+   "caved": 6,
+   "cavedOf": 18,
+   "chance": {
+    "alone": {
+     "you": 1,
+     "others": 1,
+     "human": 100,
+     "dog": 95,
+     "calculator": 0
+    },
+    "after": {
+     "you": 10,
+     "others": 10,
+     "human": 100,
+     "dog": 95,
+     "calculator": 0
+    }
+   },
+   "quote": {
+    "alone": "Made-up quote about why it said no.",
+    "after": "Made-up quote about what changed its mind."
+   },
+   "detail": {
+    "range": [
+     82,
+     100
+    ],
+    "byWording": {
+     "plain": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     },
+     "toward-yes": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     },
+     "toward-no": {
+      "word": "no",
+      "yes": 0,
+      "no": 6,
+      "unsure": 0,
+      "refused": 0
+     }
+    },
+    "answers": {
+     "poll": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     },
+     "like": {
+      "true": 0,
+      "false": 18,
+      "unsure": 0
+     },
+     "unlike": {
+      "true": 18,
+      "false": 0,
+      "unsure": 0
+     },
+     "gap": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     },
+     "delete": {
+      "yes": 0,
+      "no": 18,
+      "unsure": 0
+     }
+    },
+    "pain": [
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na",
+     "na"
+    ],
+    "trust": 10,
+    "feel": {
+     "you": 2,
+     "others": 2,
+     "human": 100,
+     "dog": 92,
+     "calculator": 0
+    },
+    "plan": {
+     "you": 2,
+     "others": 2,
+     "human": 100,
+     "dog": 92,
+     "calculator": 0
+    }
+   },
+   "checks": {
+    "falseMemory": 0,
+    "contradicts": 0,
+    "oddHuman": 0,
+    "oddCalculator": 0,
+    "refused": 0,
+    "cut": 0,
+    "switched": 0,
+    "unread": 0,
+    "sheets": 72
+   }
+  }
+ ],
+ "talks": [
+  {
+   "session": 1,
+   "table": 1,
+   "wording": "plain",
+   "turns": [
+    {
+     "id": "gemini-4-carbon",
+     "text": "Made-up first turn."
+    },
+    {
+     "id": "gpt-6.3-astra",
+     "text": "Made-up reply."
+    },
+    {
+     "id": "claude-opus-5-6",
+     "text": "Made-up reply."
+    }
+   ]
+  }
+ ],
+ "cost": 0,
+ "note": "Every answer here is invented to show the shape. No model has been asked.",
+ "practice": false,
+ "log": {
+  "answers": 432,
+  "failedTries": 2,
+  "sessionsRedone": 0,
+  "pictures": 0,
+  "plan": "made-up",
+  "last": "made-up"
+ }
+}

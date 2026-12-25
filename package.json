@@ -1,0 +1,38 @@
+{
+  "name": "is-it-skynet-yet",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "site"
+  ],
+  "scripts": {
+    "math": "node math/build.mjs",
+    "site": "node site/build.mjs",
+    "preview": "node site/build.mjs --preview",
+    "site:test": "node math/build.mjs && node site/build.mjs --test",
+    "build": "node math/build.mjs && node site/build.mjs",
+    "cloudflare": "npm run build && node site/crowd.mjs",
+    "experts": "node math/experts.mjs",
+    "test": "node --test \"contract/*.test.mjs\" \"math/test/*.test.mjs\" \"site/test/core.test.mjs\" \"site/test/page.test.mjs\" \"site/test/live.test.mjs\"",
+    "test:math": "node --test \"contract/*.test.mjs\" \"math/test/*.test.mjs\"",
+    "test:site": "node --test \"contract/*.test.mjs\" \"site/test/core.test.mjs\" \"site/test/page.test.mjs\" \"site/test/live.test.mjs\"",
+    "test:panel": "node --test \"model-panel/panel.test.mjs\"",
+    "test:rules": "npm --workspace site run test:rules",
+    "lint": "prettier --check . && eslint .",
+    "format": "prettier --write ."
+  },
+  "overrides": {
+    "@firebase/rules-unit-testing": {
+      "firebase": "13.5.1"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}

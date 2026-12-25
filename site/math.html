@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check our math</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Every number behind “{{NAME}}”, where it came from, a picture of the proof, and what’s wrong with it.">
+<meta name="theme-color" content="#ffffff">
+{{SOCIAL}}{{CSS}}
+</head>
+<body>
+<!--start-->
+<div id="mathpage"{{HIDDEN}}>
+<nav class="back"><a href="{{FRONT}}">Back to the question</a></nav>
+<main>
+<section class="band" id="math">
+<h1 class="h">Check our math</h1>
+<p class="lead">Each group gets one number, and it’s the share that says AI is conscious. When I say “we” or “our,” I mean me and two AIs. <a href="#team">Here’s who did what</a>.</p>
+<div class="key"><i class="chip yes">Yes</i><i class="chip unsure">Not sure</i><i class="chip no">No</i></div>
+<div class="three">{{THREE}}</div>
+</section>
+
+<section class="band" id="index">
+<h2>Where the big word comes from</h2>
+<p class="lead">A script takes the plain average of those, then reads the word off this list. The average is an index we invented, me and Claude, not a share of any real group of people.</p>
+<div class="halves"><div>{{WORKING}}
+<div class="gap">{{DOUBT}}</div></div>
+<div>{{RULE}}</div></div>
+{{WINDOWS}}
+</section>
+
+<!--dataset--><section class="band" id="dataset">
+<h2>The dataset</h2>
+{{DATASETMATH}}
+</section><!--/dataset-->
+
+<section class="band" id="proofs">
+<h2>The proof</h2>
+<p class="lead">Tap a line to see where it came from. Claude took the pictures on {{TAKEN}} in case a page goes down, except the ones of the AI chats, which are mine. If I’m not allowed to show the owner’s picture, you get our own table of the same numbers or a short quote.</p>
+{{CLAIMS}}
+{{PROOFS}}
+</section>
+
+<section class="band" id="longer">
+<h2>The long version</h2>
+<p class="lead">All the details are in here, so open whatever you’re curious about.</p>
+<div class="folds">
+<details class="fold" id="evidence">
+<summary><h3>The evidence, {{EVSCORE}}</h3><span>One study, {{EVOF}} views of what makes something conscious.</span></summary>
+{{EVIDENCE}}
+</details>
+<details class="fold" id="panelmath">
+<summary><h3>How I asked the AIs</h3><span>{{PANELHOW}}</span></summary>
+{{PANELMATH}}
+</details>
+<details class="fold" id="scale">
+<summary><h3>The terror scale has two arrows</h3><span>{{ARROWS}}</span></summary>
+{{SCALE}}
+<div class="two read0">{{READ}}</div>
+<div class="gap">{{SKILLDOUBT}}</div>
+</details>
+<details class="fold" id="years">
+<summary><h3>The models got better and the press got louder, but belief barely moved.</h3><span>Skills, polls and press since {{SINCE}}, on one chart.</span></summary>
+<div id="chart">{{YEARS}}</div>
+<p id="readout" aria-live="polite">Tap the chart to read any month.</p>
+<p class="fine">Skills are how long a task, timed on people, the best model finishes half the time (<a href="{{SKILLURL2}}">METR, collected on Wikipedia</a>, latest from <a href="{{SKILLURL}}">{{SKILLREPORT}}</a>), on a scale where each step up is a multiple. Belief is US adults who say some current AI is sentient (<a href="{{POLLURL}}">Sentience Institute</a>, give or take {{MARGIN}} points). The gray block is people who weren’t sure. Press is articles a year in {{OUTLETS}} big outlets, counted by <a href="{{PRESSURL}}">Is AI Conscious Yet?</a></p>
+<details><summary>Every poll in here, with its wording</summary>{{TABLE}}<p>{{POLLASIDE}}</p></details>
+</details>
+<details class="fold" id="spheres">
+<summary><h3>Read them yourself</h3><span>Every expert piece that’s been sorted, with search and links.</span></summary>
+<p class="lead">{{SPLIT}}</p>
+<div class="key"><i class="chip yes">Yes</i><i class="chip unsure">Not sure</i><i class="chip no">No</i></div>
+<div class="meters" id="meters">{{METERS}}</div>
+<div class="find" id="receipts">
+<input type="search" id="q" aria-label="Search pieces and answers" placeholder="Search the pieces">
+<div class="pick" id="side" role="group" aria-label="What they say"><button data-v="all" aria-pressed="true">Everything</button><button data-v="yes" aria-pressed="false">Yes</button><button data-v="unsure" aria-pressed="false">Not sure</button><button data-v="no" aria-pressed="false">No</button></div>
+<div class="pick" id="sphere" role="group" aria-label="Where it’s from"><button data-v="all" aria-pressed="true">Everywhere</button><button data-v="experts" aria-pressed="false">Experts</button><button data-v="models" aria-pressed="false">The models</button></div>
+<p class="fine" id="hits" aria-live="polite"></p>
+<ul class="items" id="items">{{ITEMS}}</ul>
+<button class="btn line" id="more" hidden>Show more</button>
+</div>
+<div class="row" style="margin-top:22px">{{TAKE}}</div><p class="fine" id="takemsg" aria-live="polite"></p>
+<details><summary>Where they come from, and when each one was last checked</summary>{{PLACES}}</details>
+<details id="allitems"><summary>The full list, and how each one got sorted ({{ALLCOUNT}})</summary><div id="allrows"></div></details>
+<details><summary>Every other source</summary>{{SOURCES}}</details>
+</details>
+<details class="fold" id="learn">
+<summary><h3>What I learn from you</h3><span>Where people draw the line, and what changes a mind.</span></summary>
+<p class="lead">Three things. I keep what you tap and what you type, and I never ask who you are.</p>
+<div class="wrongs">
+<div><h3>Where people draw the line</h3><p>Which windows get lit, and which one goes dark first.</p></div>
+<div><h3>Whether an AI’s word counts</h3><p>If the AIs all said yes, would you believe them?</p></div>
+<div><h3>What changes a mind</h3><p>Which arguments move somebody from the other side, and who switches after a new model comes out.</p></div>
+</div>
+<p class="fine" style="margin-top:22px;max-width:66ch">Your vote never touches the big word. Visitors pick themselves, so it’s a show of hands and not a poll. Nobody has approved it as research.</p>
+<h3 id="keep" style="margin-top:26px">Everything I keep</h3>
+<ul class="dots">
+<li><b>Your answers.</b> Yes, no or no idea on AI, which windows you lit, and whether you’d believe the AIs.</li>
+<li><b>What goes with them.</b> Which AI release was the newest, how many times you’ve changed your answer on AI, how many times you’ve saved, and when you last did.</li>
+<li><b>What you write.</b> Any argument or note you send, and when. If you put your name or a way to reach you in a note, I have that too.</li>
+<li><b>What you tap on the floor.</b> Which arguments moved you, which ones you reported, and when.</li>
+</ul>
+<p class="fine" style="margin-top:14px;max-width:66ch">It’s kept in Google’s Firebase under a random ID your browser gets the first time you send something. That ID lets me tell when the same browser comes back and changes its answer. It isn’t tied to your name. Your browser keeps a copy of your answers too. Like any website, the companies that run the servers, Cloudflare and Google, can see things like your IP address.</p>
+<p class="fine" style="max-width:66ch">Cloudflare also counts visits for me: which page, which country, what kind of device and browser, and which site sent you. It doesn’t use cookies or try to work out who you are.</p>
+</details>
+</div>
+</section>
+
+<section class="band" id="team">
+<h2>Who did what</h2>
+{{TEAM}}
+</section>
+
+<section class="band" id="wrong">
+<h2>Tell me I’m wrong</h2>
+<p class="lead">This is my student project, built with AI. No researcher has checked any of it yet, so if you know polling, statistics or consciousness, please poke holes in it.</p>
+<div class="halves"><form class="argue" id="fb">
+<label for="fbtext"><h3>What did we get wrong?</h3></label>
+<textarea id="fbtext" maxlength="1000" placeholder="“Your cutoffs are made up” is a fine start"></textarea>
+<div class="foot"><span class="fine" id="fbmsg" aria-live="polite">These go straight to {{CREDIT}}. Leave a way to reach you if you’d like an answer.</span><button class="btn ink" type="submit">Send it</button></div>
+</form>
+<div class="folds">
+{{METHOD}}</div></div>
+</section>
+</main>
+<footer>
+<p class="big"><a href="{{FRONT}}">Back to the question</a></p>
+<p>The format is borrowed from the old joke sites that asked one question and kept having to change the answer. The colors come from the old US terror alert chart. Skynet is from the Terminator movies, and this site has nothing to do with them. For a careful timeline of the press and what AI systems have done, read <a href="https://isaiconsciousyet.com/">Is AI Conscious Yet?</a></p>
+<p>Something of yours you want off the page? {{CONTACT}}</p>
+</footer>
+</div>
+<!--end-->
+<dialog id="proof" aria-labelledby="proofh"><div id="proofbox"></div></dialog>
+<script id="data" type="application/json">{{DATA}}</script>
+{{JS}}
+</body>
+</html>

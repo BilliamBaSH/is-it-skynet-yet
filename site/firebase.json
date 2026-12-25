@@ -1,0 +1,14 @@
+{
+  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
+  "hosting": {
+    "public": "public",
+    "ignore": ["**/.*", "**/node_modules/**", "_headers"],
+    "headers": [
+      { "source": "**/*.@(woff2|png)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
+      { "source": "**/*.@(js|css)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
+      { "source": "/crowd.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] },
+      { "source": "/mod.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    ]
+  },
+  "emulators": { "firestore": { "port": 8080 }, "ui": { "enabled": false } }
+}

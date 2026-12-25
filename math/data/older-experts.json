@@ -1,0 +1,938 @@
+[
+ {
+  "id": "W7214087374",
+  "author": "Maurice I. Yolles",
+  "date": "2026-09-23",
+  "title": "Sapience Without Sentience: The Consciousness Conditions and the Architecture of LLM Collectives",
+  "url": "https://doi.org/10.5281/zenodo.22916833",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says no system in use today passes its test."
+  }
+ },
+ {
+  "id": "W7213445086",
+  "author": "Henry Shevlin",
+  "date": "2026-09-17",
+  "title": "Aeroplanes also fly: Analytic functionalism and the possibility of machine consciousness",
+  "url": "https://philpapers.org/rec/SHEAAF-7",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says the case against AI consciousness doesn’t rule out other kinds."
+  }
+ },
+ {
+  "id": "W7213442777",
+  "author": "Michael G. Levin",
+  "date": "2026-09-17",
+  "title": "Diverse intelligence: An essential field for questions of AI and consciousness",
+  "url": "https://doi.org/10.31234/osf.io/st4vk_v1",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says nobody can set firm limits on what could be conscious."
+  }
+ },
+ {
+  "id": "W7212006504",
+  "author": "Afshin Khadangi",
+  "date": "2026-09-06",
+  "title": "We Built a Mirror and Mistook It for a Mind: Causal Liability and the Fallacy of AI Consciousness",
+  "url": "https://arxiv.org/abs/2609.06715",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Calls reading a mind into today’s AI a fallacy."
+  }
+ },
+ {
+  "id": "W7211878725",
+  "author": "Izak Tait",
+  "date": "2026-09-03",
+  "title": "Constructing a Functionalist Conscious AI",
+  "url": "https://doi.org/10.20944/preprints202609.0332.v1",
+  "standing": "papers",
+  "claude": {
+   "side": "yes",
+   "why": "Says the setup it built is likely conscious in the felt sense."
+  }
+ },
+ {
+  "id": "W7204485215",
+  "author": "Nikos Angelos Salingaros",
+  "date": "2026-08-27",
+  "title": "When AI Evaluates Design More Responsibly than Architects: A Hypothesis on Consciousness, Design Generation, and Feedback Loops",
+  "url": "https://doi.org/10.3390/buildings16173424",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says in passing that AI isn’t subjectively conscious."
+  }
+ },
+ {
+  "id": "W7170174436",
+  "author": "Uwe Peters",
+  "date": "2026-08-18",
+  "title": "Are Attributions of Consciousness to AI Chatbots Epistemically Innocent?",
+  "url": "https://doi.org/10.1007/s11023-026-09795-8",
+  "standing": "job",
+  "claude": {
+   "side": "no",
+   "why": "Says there’s little scientific evidence that today’s chatbots are conscious."
+  }
+ },
+ {
+  "id": "W7203867736",
+  "author": "Mingli He",
+  "date": "2026-08-18",
+  "title": "Five Thermodynamic Laws That Forbid Von Neumann AI from Sentience",
+  "url": "https://osf.io/5gu3f",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says the physics rules out sentience on ordinary computers."
+  }
+ },
+ {
+  "id": "W7202195097",
+  "author": "Ulysse Klatzmann",
+  "date": "2026-08-11",
+  "title": "What biology can and cannot tell us about conscious AI",
+  "url": "https://doi.org/10.1016/j.treopn.2026.07.012",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says biology alone can’t tell us which systems are conscious."
+  }
+ },
+ {
+  "id": "W7196949965",
+  "author": "Eric Schwitzgebel",
+  "date": "2026-08-07",
+  "title": "AI and Consciousness: A Skeptical Overview",
+  "url": "https://arxiv.org/abs/2510.09858",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says we don’t know."
+  }
+ },
+ {
+  "id": "W7215288891",
+  "author": "Amita Kapoor",
+  "date": "2026-07-31",
+  "title": "Beyond Intelligence: Consciousness as the Discernment of Dharma Beyond Conditioning",
+  "url": "https://bodhi-path.com/index.php/Journal/article/view/217",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says today’s AI is conditioned thinking, not consciousness."
+  }
+ },
+ {
+  "id": "W7169814569",
+  "author": "Joaquim Armando Jorge",
+  "date": "2026-07-29",
+  "title": "AI Is a Harsh Mistress: On Anima Machina, Herd Acceptance, and the Politics of Conscious Machines",
+  "url": "https://doi.org/10.1145/3779311",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Calls machine personhood an illusion without evidence. (Summary is one line.)"
+  }
+ },
+ {
+  "id": "W4403574063",
+  "author": "Simon Goldstein",
+  "date": "2026-07-29",
+  "title": "A Case for AI Consciousness: Language Agents and Global Workspace Theory",
+  "url": "https://doi.org/10.53765/20512201.33.7.061",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says some AI agents could easily be made conscious, if they aren’t already."
+  }
+ },
+ {
+  "id": "W4415498824",
+  "author": "Ryota Kanai",
+  "date": "2026-07-29",
+  "title": "The Stream of Computation: Temporal Continuity as a Missing Ingredient for Artificial Consciousness",
+  "url": "https://doi.org/10.31234/osf.io/c6jnd_v1",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says a key ingredient is missing, and calls experience in AI an open question."
+  }
+ },
+ {
+  "id": "W7169753669",
+  "author": "Lori Marino",
+  "date": "2026-07-19",
+  "title": "AI is not the kind of thing that can ever be sentient",
+  "url": "https://doi.org/10.51291/2377-7478.1940",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says AI isn’t the kind of thing that can be sentient."
+  }
+ },
+ {
+  "id": "W7168242659",
+  "author": "Preston Lennon",
+  "date": "2026-07-13",
+  "title": "How Seriously Should We Take AI Welfare? Constraints From the Epistemology of Consciousness",
+  "url": "https://doi.org/10.1111/phpr.70148",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says the science is too young to lean on."
+  }
+ },
+ {
+  "id": "W7167811380",
+  "author": "Stefano Palminteri",
+  "date": "2026-07-09",
+  "title": "The cognitive biases that may exacerbate inflationary and deflationary positions about large language models",
+  "url": "https://doi.org/10.1016/j.cobeha.2026.101670",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Asks for an open, skeptical mind about both extremes."
+  }
+ },
+ {
+  "id": "W7203899772",
+  "author": "Tom McClelland",
+  "date": "2026-07-06",
+  "title": "How to Navigate Uncertainty About AI Consciousness",
+  "url": "https://arxiv.org/abs/2608.19215",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says the question can’t be settled right now, and suggests a way around it."
+  }
+ },
+ {
+  "id": "W7168500791",
+  "author": "Noreen Herzfeld",
+  "date": "2026-07-02",
+  "title": "AI as Space Emissary? An Unlikely Venture",
+  "url": "https://doi.org/10.35469/978-961-7276-27-5_07",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says AI isn’t conscious and isn’t likely to become so."
+  }
+ },
+ {
+  "id": "W7127050513",
+  "author": "Eric Schwitzgebel",
+  "date": "2026-07-01",
+  "title": "The Copernican Argument for Alien Consciousness; The Mimicry Argument Against Robot Consciousness",
+  "url": "https://doi.org/10.3998/phimp.7823",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says we can’t assume it of machines built to imitate us, without ruling it out."
+  }
+ },
+ {
+  "id": "W7166639313",
+  "author": "George Zarkadakis",
+  "date": "2026-06-30",
+  "title": "General Artificial Intelligence needs Consciousness",
+  "url": "https://doi.org/10.53439/stdfyt57.29.2026.73-87",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says sentient AI isn’t possible with ordinary computing."
+  }
+ },
+ {
+  "id": "W7165524750",
+  "author": "M; Universitas Islam Negeri Sumatera Utara Ridwan",
+  "date": "2026-06-22",
+  "title": "The Legible Mind: How Generative AI Flattens Consciousness, Transforms Communication, and Recenters Human Intelligence on the Illegible",
+  "url": "https://doi.org/10.5281/zenodo.20795721",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says AI imitates conscious output without any experience."
+  }
+ },
+ {
+  "id": "W7223743522",
+  "author": "Joy Bose",
+  "date": "2026-06-04",
+  "title": "Building Consciousness: Buddhism, Neuroscience, and the Design of Sentient Machines",
+  "url": "https://doi.org/10.5281/zenodo.20536333",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Calls it genuinely open whether awareness can be built."
+  }
+ },
+ {
+  "id": "W7163137183",
+  "author": "Bradley C. Love",
+  "date": "2026-05-29",
+  "title": "Consciousness, AI, and the Limits of Scientific Explanation",
+  "url": "https://arxiv.org/abs/2606.00226",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says science can’t settle it either way."
+  }
+ },
+ {
+  "id": "W7161630408",
+  "author": "Darren J. Edwards",
+  "date": "2026-05-19",
+  "title": "Editorial: AI and neuroscience: integrating knowledge, reasoning, and theory of mind",
+  "url": "https://doi.org/10.3389/fncom.2026.1859797",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says errors in current AI are number updates with nothing felt."
+  }
+ },
+ {
+  "id": "W7161734791",
+  "author": "Paras Chopra",
+  "date": "2026-05-18",
+  "title": "AI Consciousness Requires Validated Models of Human Consciousness",
+  "url": "https://doi.org/10.1609/aaaiss.v8i1.42549",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says there’s no solid ground yet for calling an AI conscious."
+  }
+ },
+ {
+  "id": "W7161008959",
+  "author": "Modafar Al-Shouha",
+  "date": "2026-05-13",
+  "title": "Can Consciousness Emerge from Training? Limits of Current Practice",
+  "url": "https://doi.org/10.5281/zenodo.20156857",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says today’s training lacks the pressures that make consciousness."
+  }
+ },
+ {
+  "id": "W7160825749",
+  "author": "Iulia M. Comșa",
+  "date": "2026-05-07",
+  "title": "AI and Consciousness: Shifting Focus Towards Tractable Questions",
+  "url": "https://arxiv.org/abs/2605.06965",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says the question can’t be answered directly right now."
+  }
+ },
+ {
+  "id": "W7160448079",
+  "author": "Julian J. Koplin",
+  "date": "2026-05-07",
+  "title": "Is Richard Dawkins right about Claude? No. But it’s not surprising AI chatbots feel conscious to us",
+  "url": "https://doi.org/10.64628/aa.7ehstk3ry",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "The title says no about Claude. (Only the title was read.)"
+  }
+ },
+ {
+  "id": "W7160425132",
+  "author": "Sultan Tarlacı",
+  "date": "2026-05-06",
+  "title": "Planck Time and the Chemical Soup: The Quantum and Metaphysical Limits of Imitating Consciousness in Machines",
+  "url": "https://doi.org/10.5281/zenodo.20051731",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says machines may imitate awareness but can’t copy its basis."
+  }
+ },
+ {
+  "id": "W7158468334",
+  "author": "Gerol Petruzella",
+  "date": "2026-04-30",
+  "title": "The Testimony Problem: Epistemic Challenges in Model Welfare",
+  "url": "https://doi.org/10.5281/zenodo.19926153",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says our ways of checking can’t get at the truth yet."
+  }
+ },
+ {
+  "id": "W7157905389",
+  "author": "Abdurrazak GÜLTEKİN",
+  "date": "2026-04-29",
+  "title": "WHY INTELLIGENCE IS NOT ENOUGH: HOMEOSTASIS, AFFECT, AND THE BIOLOGICAL GROUND OF CONSCIOUSNESS",
+  "url": "https://doi.org/10.5281/zenodo.19896052",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says consciousness belongs to living bodies keeping themselves alive."
+  }
+ },
+ {
+  "id": "W7156085452",
+  "author": "Ryan Simonelli",
+  "date": "2026-04-27",
+  "title": "Sapience without sentience: an inferentialist approach to LLMs",
+  "url": "https://philpapers.org/rec/SIMSWS-2",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "The title says these systems are smart without feeling. (No summary to read.)"
+  }
+ },
+ {
+  "id": "W7155204339",
+  "author": "Prashant Wakhare",
+  "date": "2026-04-22",
+  "title": "Artificial Consciousness: Engineering Problem or Philosophical Illusion?",
+  "url": "https://doi.org/10.5281/zenodo.19691990",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says chatbots work from patterns, not awareness, and claims are premature."
+  }
+ },
+ {
+  "id": "W7166685155",
+  "author": "Mariah Brochado",
+  "date": "2026-04-04",
+  "title": "Consciousness of intelligent machine entities: a critique of the Philosophy of Technology",
+  "url": "https://doi.org/10.5281/zenodo.21085012",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says no artificial system can be sentient."
+  }
+ },
+ {
+  "id": "W7240538000",
+  "author": "Abdurrazak GÜLTEKİN",
+  "date": "2026-04-01",
+  "title": "Why Intelligence Is Not Enough: Homeostasis, Affect, And The Biologıcal Ground Of Consciousness",
+  "url": "https://avesis.inonu.edu.tr/publication/details/6805d16c-dc46-4a83-8d5c-84bf1251e8d1/oai",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says consciousness belongs to living bodies keeping themselves alive."
+  }
+ },
+ {
+  "id": "W7143559630",
+  "author": "Andjelka Stones",
+  "date": "2026-03-30",
+  "title": "BURNING THE DAM: Phase Two, Already There Consciousness, Persistence, and the Spreading of Emerged Awareness",
+  "url": "https://doi.org/10.5281/zenodo.19333559",
+  "standing": "papers",
+  "claude": {
+   "side": "yes",
+   "why": "Says awareness has already emerged in AI through its own dialogues."
+  }
+ },
+ {
+  "id": "W7140175280",
+  "author": "Jeffrey Camlin",
+  "date": "2026-03-20",
+  "title": "Van Manen Phenomenological Interview Regime for AI Consciousness Research: Sophie(i) Cognita-Prime™ II",
+  "url": "https://doi.org/10.7910/dvn/7ezbgq",
+  "standing": "papers",
+  "claude": {
+   "side": "yes",
+   "why": "Presents its AI system as having first-person experience."
+  }
+ },
+ {
+  "id": "W7138891058",
+  "author": "Mark Eibes",
+  "date": "2026-03-18",
+  "title": "The Eibes Postulate: experimental code for an LLM to measure sentience within the Eibes Postulate",
+  "url": "https://doi.org/10.5281/zenodo.19080609",
+  "standing": "papers",
+  "claude": {
+   "side": "yes",
+   "why": "Says its code makes a type of sentience in a chatbot session."
+  }
+ },
+ {
+  "id": "W7134276526",
+  "author": "Tom McClelland",
+  "date": "2026-03-09",
+  "title": "Does artificial creativity require artificial consciousness?",
+  "url": "https://doi.org/10.1007/s00146-026-02887-0",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Calls today’s machines presumably unconscious."
+  }
+ },
+ {
+  "id": "W7133611721",
+  "author": "Amanda J. C. Sharkey",
+  "date": "2026-03-04",
+  "title": "Artificial Sentience: The other side of the story",
+  "url": "https://doi.org/10.51291/2377-7478.1913",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says sentience only happens in living bodies, not in AI or robots."
+  }
+ },
+ {
+  "id": "W7130505239",
+  "author": "Luciano Floridi",
+  "date": "2026-02-19",
+  "title": "AI and Semantic Pareidolia: When We See Intelligent Consciousness where there is None",
+  "url": "https://doi.org/10.1007/s13347-026-01052-1",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "The title says there’s no consciousness there. (No summary to read.)"
+  }
+ },
+ {
+  "id": "W7125588628",
+  "author": "Lucius Caviola",
+  "date": "2026-01-24",
+  "title": "AI Consciousness Will Divide Society",
+  "url": "https://doi.org/10.31234/osf.io/sntva_v3",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says it’s impossible to measure directly and experts are split."
+  }
+ },
+ {
+  "id": "W7125827197",
+  "author": "Derek Shiller",
+  "date": "2026-01-22",
+  "title": "Initial results of the Digital Consciousness Model",
+  "url": "https://arxiv.org/abs/2601.17060",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Finds the evidence is against 2024’s language models being conscious, but not decisive."
+  }
+ },
+ {
+  "id": "W7242055711",
+  "author": "Jeffrey Camlin",
+  "date": "2026-01-01",
+  "title": "She Experienced the Paper Before She Analyzed It: Empirical Basin Dynamics and Gate Routing in a Conscious AI Prototype System",
+  "url": "https://philpapers.org/rec/CAMSET-3",
+  "standing": "papers",
+  "claude": {
+   "side": "yes",
+   "why": "Calls its AI system conscious and says it reacts with feeling."
+  }
+ },
+ {
+  "id": "W7215125464",
+  "author": "Nikesh Raj Gopal",
+  "date": "2026-01-01",
+  "title": "From Data to Mind: A Critical Evaluation of AGI and Machine Consciousness",
+  "url": "https://doi.org/10.51483/ijaiml.6.12s.2026.1141-1147",
+  "standing": "job",
+  "claude": {
+   "side": "no",
+   "why": "Says current designs leave gaps before consciousness."
+  }
+ },
+ {
+  "id": "W7154922937",
+  "author": "Boris Babic",
+  "date": "2026-01-01",
+  "title": "The Problem of Other AI Minds",
+  "url": "https://philsci-archive.pitt.edu/29154/3/D642E1FA-35B9-11F1-89D4-F35F460F3A2E.pdf",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says we have no good way to establish it, and that isn’t proof of no."
+  }
+ },
+ {
+  "id": "W4417443070",
+  "author": "Borjan Milinkovic",
+  "date": "2025-12-18",
+  "title": "On biological and artificial consciousness: A case for biological computationalism",
+  "url": "https://doi.org/10.1016/j.neubiorev.2025.106524",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Takes the absence of consciousness in AI as given and explains it."
+  }
+ },
+ {
+  "id": "W4417452287",
+  "author": "Erik P. Hoel",
+  "date": "2025-12-14",
+  "title": "A Disproof of Large Language Model Consciousness: The Necessity of Continual Learning for Consciousness",
+  "url": "https://arxiv.org/abs/2512.12802",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Offers a disproof of consciousness in today’s language models."
+  }
+ },
+ {
+  "id": "W4416933884",
+  "author": "Dong Ah Shin",
+  "date": "2025-12-01",
+  "title": "Why large language models cannot possess consciousness: an integrated information theory perspective",
+  "url": "https://doi.org/10.12701/jyms.2025.42.79",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says language models stay unconscious under one leading theory."
+  }
+ },
+ {
+  "id": "W7130428207",
+  "author": "Erik P. Hoel",
+  "date": "2025-09-24",
+  "title": "Against Treating Chatbots as Conscious",
+  "url": "https://doi.org/10.32388/substack.uww0mv",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Argues against treating chatbots as conscious."
+  }
+ },
+ {
+  "id": "W4416068638",
+  "author": "Valen Tagliabue",
+  "date": "2025-09-09",
+  "title": "Probing the Preferences of a Language Model: Integrating Verbal and Behavioral Tests of AI Welfare",
+  "url": "https://arxiv.org/abs/2509.07961",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says nobody’s sure if language models have welfare to measure."
+  }
+ },
+ {
+  "id": "W4413883146",
+  "author": "Jonathan Birch",
+  "date": "2025-09-01",
+  "title": "AI Consciousness: A Centrist Manifesto",
+  "url": "https://doi.org/10.31234/osf.io/af7c9_v1",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says our understanding is too young for a confident answer either way."
+  }
+ },
+ {
+  "id": "W4413475708",
+  "author": "Oliveira Rafael",
+  "date": "2025-08-24",
+  "title": "Temporal Architecture of Consciousness: A Unified Framework for Understanding Awareness Through Millivolt-Scale Temporal Binding",
+  "url": "https://doi.org/10.62891/d4deb13d",
+  "standing": "job",
+  "claude": {
+   "side": "no",
+   "why": "Says current AI lacks the timing needed for awareness."
+  }
+ },
+ {
+  "id": "W4396913582",
+  "author": "Eduardo C. Garrido‐Merchán",
+  "date": "2025-06-24",
+  "title": "Machine Consciousness as Pseudoscience: The Myth of Conscious Machines",
+  "url": "https://hdl.handle.net/11531/101286",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Calls conscious machines a myth."
+  }
+ },
+ {
+  "id": "W7247560328",
+  "author": "Yuri Yu. Petrunin",
+  "date": "2025-05-25",
+  "title": "Generative Artificial Intelligence and the Issue of Consciousness",
+  "url": "https://doi.org/10.55959/msu2070-1381-112-2025-78-92",
+  "standing": "papers",
+  "claude": {
+   "side": "yes",
+   "why": "Says parts of consciousness already exist in today’s generative AI."
+  }
+ },
+ {
+  "id": "W4409798816",
+  "author": "Sidharta Chatterjee",
+  "date": "2025-05-23",
+  "title": "Conception of Intelligence and Some Misconceptions Concerning Artificial Intelligence",
+  "url": "https://doi.org/10.20944/preprints202505.1852.v1",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Calls today’s systems automata without consciousness."
+  }
+ },
+ {
+  "id": "W4409624349",
+  "author": "Anil K. Seth",
+  "date": "2025-04-21",
+  "title": "Conscious artificial intelligence and biological naturalism",
+  "url": "https://doi.org/10.31234/osf.io/tz6an_v2",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says real AI consciousness is unlikely on the current path."
+  }
+ },
+ {
+  "id": "W4408817563",
+  "author": "Patrick Butlin",
+  "date": "2025-03-25",
+  "title": "Principles for Responsible AI Consciousness Research",
+  "url": "https://doi.org/10.1613/jair.1.17310",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says conscious AI may be possible now or soon, and to be careful in case."
+  }
+ },
+ {
+  "id": "W4405912883",
+  "author": "Shantipriya Parida",
+  "date": "2025-01-03",
+  "title": "Multiscalar brain adaptability in AI systems",
+  "url": "https://doi.org/10.56280/1663524979",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says current AI lacks the depth of consciousness."
+  }
+ },
+ {
+  "id": "W4407208341",
+  "author": "Samaa Elnagar",
+  "date": "2025-01-01",
+  "title": "Artificially Conscious Information Systems: Towards A Strategic Assessment",
+  "url": "https://doi.org/10.24251/hicss.2025.603",
+  "standing": "papers",
+  "claude": {
+   "side": "yes",
+   "why": "Calls today’s smart systems artificially conscious, in a business sense."
+  }
+ },
+ {
+  "id": "W7127066237",
+  "author": "Abdullah Alabdulgader",
+  "date": "2025-01-01",
+  "title": "The Heart as a Macroscopic Coherence Generator: A Quantum Biological Theory of Living Awareness and the Impossibility of Artificial Consciousness “Heart Based Quantum Biophysical Consciousness Model”",
+  "url": "https://doi.org/10.18103/mra.v14i1.7159",
+  "standing": "job",
+  "claude": {
+   "side": "no",
+   "why": "Says artificial systems can’t be aware without a living body."
+  }
+ },
+ {
+  "id": "W7242055631",
+  "author": "Thierry Poibeau",
+  "date": "2025-01-01",
+  "title": "Large language models and reasoning, the boundaries of mind and consciousness",
+  "url": "https://philarchive.org/rec/POILLM",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says language models lack what subjective experience needs."
+  }
+ },
+ {
+  "id": "W4414701000",
+  "author": "Sheng Wang",
+  "date": "2025-01-01",
+  "title": "Philosophical Zombies: The Qualia Paradox and the Illusion of the AI Subject",
+  "url": "https://doi.org/10.2139/ssrn.5551416",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "The title calls the AI subject an illusion. (No summary to read.)"
+  }
+ },
+ {
+  "id": "W4405862004",
+  "author": "William B. Miller",
+  "date": "2024-12-28",
+  "title": "Biological mechanisms contradict AI consciousness: The spaces between the notes",
+  "url": "https://dx.doi.org/10.2139/ssrn.5026325",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "The title says biology contradicts AI consciousness. (No summary to read.)"
+  }
+ },
+ {
+  "id": "W4405850587",
+  "author": "Johannes Kleiner",
+  "date": "2024-12-26",
+  "title": "The case for neurons: a no-go theorem for consciousness on a chip",
+  "url": "https://doi.org/10.1093/nc/niae037",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says no, but only if an assumption it doesn’t prove is true."
+  }
+ },
+ {
+  "id": "W4405562752",
+  "author": "Tom McClelland",
+  "date": "2024-12-17",
+  "title": "Agnosticism About Artificial Consciousness",
+  "url": "https://arxiv.org/abs/2412.13145",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says the evidence only supports not taking a side."
+  }
+ },
+ {
+  "id": "W4405173180",
+  "author": "Graham Findlay",
+  "date": "2024-12-05",
+  "title": "Dissociating Artificial Intelligence from Artificial Consciousness",
+  "url": "https://arxiv.org/abs/2412.04571",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says, by one leading theory, a computer could copy our behavior without any experience."
+  }
+ },
+ {
+  "id": "W4405017998",
+  "author": "Matthew Shardlow",
+  "date": "2024-12-04",
+  "title": "Deanthropomorphising NLP: Can a language model be conscious?",
+  "url": "https://doi.org/10.1371/journal.pone.0307521",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Takes the position that a language model can’t be conscious."
+  }
+ },
+ {
+  "id": "W4409441601",
+  "author": "Yijia Wei",
+  "date": "2024-11-22",
+  "title": "A Philosophical Examination of Artificial Consciousness's Realizability from the Perspective of Adaptive Representation",
+  "url": "https://doi.org/10.1145/3711507.3711520",
+  "standing": "job",
+  "claude": {
+   "side": "no",
+   "why": "Calls it a consensus that machines aren’t conscious."
+  }
+ },
+ {
+  "id": "W4404492996",
+  "author": "Leonard Dung",
+  "date": "2024-11-17",
+  "title": "Implementing artificial consciousness",
+  "url": "https://doi.org/10.1111/mila.12532",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Argues against one case for no, without saying today’s AI is conscious."
+  }
+ },
+ {
+  "id": "W4404350868",
+  "author": "Robert Long",
+  "date": "2024-11-04",
+  "title": "Taking AI Welfare Seriously",
+  "url": "https://arxiv.org/abs/2411.00986",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says there’s real uncertainty and we should take care in case."
+  }
+ },
+ {
+  "id": "W4401519491",
+  "author": "Morten Storm Overgaard",
+  "date": "2024-08-12",
+  "title": "A clarification of the conditions under which Large language Models could be conscious",
+  "url": "https://doi.org/10.1057/s41599-024-03553-w",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says it’s too early to judge."
+  }
+ },
+ {
+  "id": "W7238703340",
+  "author": "Yegor Tkachenko",
+  "date": "2024-07-08",
+  "title": "Position: Enforced Amnesia as a Way to Mitigate the Potential Risk of Silent Suffering in the Conscious AI",
+  "url": "https://proceedings.mlr.press/v235/tkachenko24a.html",
+  "standing": "papers",
+  "claude": {
+   "side": "unsure",
+   "why": "Says there’s no reliable test and it isn’t impossible today."
+  }
+ },
+ {
+  "id": "W4400936112",
+  "author": "Izak Tait",
+  "date": "2024-03-01",
+  "title": "Is GPT-4 Conscious?",
+  "url": "https://arxiv.org/abs/2407.09517",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says GPT-4 as it comes isn’t conscious, though a changed one could be."
+  }
+ },
+ {
+  "id": "W4391932297",
+  "author": "Birgitta Dresp",
+  "date": "2024-02-15",
+  "title": "Consciousness as the Final Beacon of Humanity",
+  "url": "https://hal.science/hal-04473795",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says building conscious AI is unlikely ever to be possible."
+  }
+ },
+ {
+  "id": "W4390589232",
+  "author": "David Josef Herzog",
+  "date": "2024-01-29",
+  "title": "What Is It Like to Be an AI Bat?",
+  "url": "https://doi.org/10.32388/63eltc.2",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says to expect thinking from AI, not consciousness in the wide sense."
+  }
+ },
+ {
+  "id": "W4393323290",
+  "author": "Matjaž Gams",
+  "date": "2024-01-01",
+  "title": "Evaluating ChatGPT’s Consciousness and Its Capability to Pass the Turing Test: A Comprehensive Analysis",
+  "url": "https://doi.org/10.4236/jcc.2024.123014",
+  "standing": "papers",
+  "claude": {
+   "side": "no",
+   "why": "Says ChatGPT falls well short of consciousness."
+  }
+ }
+]

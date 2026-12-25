@@ -1,0 +1,334 @@
+// Turns the results from math/out into the finished pages.
+//   node build.mjs                       writes public/, ready to deploy
+//   node build.mjs --test                writes public/ for a private test address: no panel while it's made up, votes kept apart, hidden from search
+//   node build.mjs --preview             writes preview.html, both pages in one file with everything inside it
+//   RESULTS=test/other-day.json node build.mjs --preview    draws the pages from another set of results
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { esc, day, LOOK, KINDS, NAME, QUESTION } from './public/core.js';
+import {
+  facts,
+  scale,
+  scaleRead,
+  building,
+  years,
+  yearsTable,
+  meterRows,
+  split,
+  list,
+  rule,
+  working,
+  doubt,
+  skillDoubt,
+  evidenceTable,
+  sourceTable,
+  placeTable,
+  method,
+  support,
+} from './public/render.js';
+import {
+  tabs,
+  evidenceShort,
+  gauge,
+  proofs,
+  topFacts,
+  experts,
+  claimList,
+  proofList,
+  panel,
+  panelLead,
+  panelHow,
+  panelMath,
+  three,
+  dataset,
+  datasetMath,
+  windowBars,
+  team,
+} from './parts.mjs';
+import { checkResults } from '../contract/check.mjs';
+
+const root = new URL('.', import.meta.url);
+const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
+const preview = process.argv.includes('--preview');
+const trial = process.argv.includes('--test');
+const out = process.env.OUT || 'preview.html';
+const stop = (why) => {
+  console.error(why);
+  process.exit(1);
+};
+const from = process.env.RESULTS
+  ? pathToFileURL(fs.realpathSync(process.env.RESULTS))
+  : new URL('../math/out/results.json', root);
+if (!fs.existsSync(from)) stop('No results yet. Run "node math/build.mjs" first.');
+const results = JSON.parse(fs.readFileSync(from, 'utf8'));
+const bad = [
+  ...checkResults(results),
+  ...(results.levels || [])
+    .filter((l) => !LOOK[l.key])
+    .map((l) => `level "${l.key}" has no word or color yet, add it to LOOK in site/public/core.js`),
+];
+if (bad.length) stop('Can’t draw these results:\n- ' + bad.join('\n- '));
+// Made-up answers are fine in a private preview. They never go online.
+if (trial && results.panel?.madeUp) results.panel = null;
+if (!preview && results.panel?.madeUp)
+  stop(
+    'The AI panel still holds made-up answers, so the real site won’t build.\nPut real ones in math/data/panel.json, or delete that file to leave the panel out.',
+  );
+
+const site = JSON.parse(read('site.json'));
+const house = JSON.parse(read('quotes.json'));
+const shots = JSON.parse(read('proof.json')).filter((s) => s.id !== 'dataset' || results.dataset);
+// The dataset's table is our own counts, so it's filled in from the results and can't go stale.
+if (results.dataset)
+  shots.find((s) => s.id === 'dataset').table.rows = [
+    ...results.dataset.byYear.map((y) => y.map((n, i) => (i ? n.toLocaleString('en-US') : String(n)))),
+    ['All of them', ...[results.dataset.collected, results.dataset.close].map((n) => n.toLocaleString('en-US'))],
+  ];
+const sheet = new URL('everything.csv', from);
+const answers = new URL('answers/', from);
+const table = fs.existsSync(sheet) ? fs.readFileSync(sheet, 'utf8') : '';
+const d = {
+  ...results,
+  live: !preview,
+  house,
+  site: { credit: site.credit, method: site.method, repo: site.repo, firebase: site.firebase || null },
+};
+const { v, skill, last } = facts(d);
+// In the preview both pages are one file, so a link to the other page is a jump. On the site they're two files.
+const math = (id = 'math') => (preview ? `#${id}` : id === 'math' ? 'math.html' : `math.html#${id}`);
+const front = preview ? '#top' : './';
+
+// What each page's script needs, and nothing more. The front page has to stay light.
+const p = d.polls.main.waves.at(-1);
+const base = {
+  live: d.live,
+  today: d.today,
+  site: d.site,
+  method: { version: d.method.version },
+  proof: proofs(d, shots, math),
+};
+// The expert pieces that count today, for the list that opens where you tap.
+const brief = (sphere) =>
+  d.items
+    .filter((i) => i.sphere === sphere && !i.old)
+    .map(({ side, second, text, url, src, date, paid }) => ({ side, second, text, url, src, date, paid }));
+const forFront = {
+  ...base,
+  score: +d.score.toFixed(1),
+  levels: d.levels,
+  era: { id: (trial ? 'test-' : '') + last.id, name: last.name },
+  eras: Object.fromEntries(d.releases.map((r) => [(trial ? 'test-' : '') + r.id, r.name])),
+  people: { yes: p.yes, no: p.no, unsure: p.unsure },
+  house,
+  lists: { experts: brief('experts') },
+};
+const forMath = {
+  ...base,
+  items: d.items,
+  releases: d.releases,
+  skills: d.skills,
+  polls: d.polls,
+  press: d.press,
+  shots,
+  lists: { experts: brief('experts') },
+  ...(preview ? { csv: table.replace(/^\ufeff/, '') } : {}),
+};
+const pictures = preview
+  ? Object.fromEntries(
+      shots
+        .filter((s) => !s.table && !s.quote)
+        .map((s) => [
+          s.id,
+          'data:image/png;base64,' + fs.readFileSync(new URL(`public/proof/${s.id}.png`, root)).toString('base64'),
+        ]),
+    )
+  : undefined;
+
+const title = NAME;
+const url = (site.url || '').replace(/\/$/, '');
+const files = preview && url ? `${url}/` : ''; // The preview is one page with no files beside it, so its downloads come from the live site.
+const desc = `${QUESTION} ${v.word} That’s what people believe, not what’s true. `;
+if (!preview && !trial && !url)
+  console.warn(
+    'site.json has no "url" yet, so links people share won’t show a picture. Add it after your first deploy.',
+  );
+if (!preview && !site.firebase)
+  console.warn('site.json has no "firebase" settings yet, so votes can’t be saved. README.md says where to get them.');
+const social = (t, about, card) =>
+  preview
+    ? ''
+    : `${trial ? '<meta name="robots" content="noindex">' : ''}<meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${url}/og/${card}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${url ? `<link rel="canonical" href="${url}/">` : ''}\n<link rel="icon" href="${url}/icon.svg">\n`;
+
+let css = read('public/style.css');
+const strip = (s) => s.replace(/^import [^;]*;$/gm, '').replace(/^export (?=(async )?(function|const))/gm, '');
+if (preview)
+  css = css.replace(
+    /url\((fonts\/[^)]+)\)/g,
+    (_, f) => `url(data:font/woff2;base64,${fs.readFileSync(new URL('public/' + f, root)).toString('base64')})`,
+  );
+// One script tag for the preview. The two pages' own scripts sit in blocks so their names can't clash.
+const inline = () =>
+  `<script type="module">\n${['core.js', 'art.js', 'render.js', 'card.js', 'store.js', 'shared.js'].map((f) => strip(read('public/' + f))).join('\n')}\n{\n${strip(read('public/front.js'))}\n}\n{\n${strip(read('public/math.js'))}\n}\n${read('preview-only.js')}\n</script>`;
+const side = { yes: 'Yes', no: 'No', unsure: 'Not sure' };
+const says = (k) => `<a class="says" href="${esc(base.proof[k].more)}" data-proof="${k}">Says who?</a>`;
+const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+
+const fill = {
+  TITLE: title,
+  DESC: esc(desc),
+  COLOR: v.bg,
+  FG: v.fg,
+  SEARCH: preview
+    ? '<meta name="claude:search" content="A one-question joke site called “Is it Skynet yet?” that answers “Is AI conscious right now?” with a big word on a terror-alert color scale. Visitors vote, light up windows for whoever they think is conscious, get a result to send a friend, see what AI models say, and argue. A second view shows the math and pictures of the sources. Preview version.">\n'
+    : '',
+  CSS: preview
+    ? `<style>\n${css}</style>`
+    : '<link rel="preload" href="fonts/overpass-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="style.css">',
+  BANNER: preview
+    ? `<p class="preview">Preview.${d.panel?.madeUp ? ' The AI panel is made up.' : ''} Votes stay on this device.</p>\n`
+    : trial
+      ? '<p class="preview">Test version. Votes here don’t count.</p>\n'
+      : '',
+  MATH: math(),
+  FRONT: front,
+  HIDDEN: preview ? ' hidden' : '',
+  TABS: tabs(d),
+  GAUGE: gauge(d),
+  NAME,
+  QUESTION,
+  WORD: v.word,
+  EVLINE: evidenceShort(d),
+  EVSCORE: `${Math.max(d.evidence.no, d.evidence.yes)} to ${Math.min(d.evidence.no, d.evidence.yes)}`,
+  BUILDING: building(),
+  PANEL: panel(d, math),
+  ARGS: house
+    .map(
+      (h) =>
+        `<li><div class="top"><i class="chip ${h.side}">${side[h.side]}</i></div><q>${esc(h.text)}</q><small><a href="${esc(h.url)}">${esc(h.who)}</a></small></li>`,
+    )
+    .join(''),
+  THREE: three(d),
+  WORKING: working(d),
+  RULE: rule(d),
+  DOUBT: doubt(d),
+  EVIDENCE: evidenceTable(d),
+  CLAIMS: claimList(base.proof),
+  PROOFS: proofList(d, shots),
+  EVOF: d.evidence.of,
+  ARROWS: `Somebody home? ${v.name}. Can it do your job? ${skill.name}.`,
+  SINCE: d.polls.main.waves[0].date.slice(0, 4),
+  FACTS: topFacts(d, math),
+  DATASET: dataset(d, math, files),
+  DATASETMATH: datasetMath(d, files),
+  WINDOWS: windowBars(d),
+  TEAM: team(d, site.credit),
+  GETDATA: d.dataset ? ' <a href="#data-spot">Get the data</a>' : '',
+  EXPERTS: experts(d, math),
+  TAKEN: day(shots[0].taken),
+  PANELMATH: panelMath(d),
+  PANELLEAD: panelLead(d),
+  PANELHOW: panelHow(d),
+  SCALE: scale(d),
+  READ: scaleRead(d),
+  SKILLDOUBT: skillDoubt(d),
+  YEARS: years(d, 340),
+  TABLE: yearsTable(d),
+  SPLIT: split(d),
+  METERS: meterRows(d),
+  SKILLURL: esc(d.skills.url),
+  SKILLURL2: esc(d.skills.url2),
+  SKILLREPORT: esc(d.skills.report),
+  POLLURL: esc(d.polls.main.url),
+  MARGIN: d.polls.main.margin,
+  POLLASIDE: esc(d.polls.aside),
+  OUTLETS: d.press.outlets,
+  PRESSURL: esc(d.press.url),
+  ITEMS: list(d, {}, 8).html,
+  DATE: day(d.today),
+  PLACES: placeTable(d),
+  METHOD: method(d),
+  SUPPORT: support(site),
+  CREDIT: esc(site.credit),
+  SOURCES: sourceTable(d),
+  ALLCOUNT: d.items.length,
+  STORE: preview
+    ? 'This preview has no account, no tracking and no server.'
+    : `No account and no ads. Cloudflare counts visits without cookies. If you answer, I store it under a random ID, with how many times you’ve changed your mind and when you last saved. <a href="${math('learn')}">Everything I keep</a>`,
+  CONTACT: site.contact
+    ? `Write to <a href="mailto:${esc(site.contact)}">${esc(site.contact)}</a>.`
+    : 'Tell me in <a href="#wrong">the box above</a> and paste its link.',
+  TAKE: preview
+    ? '<button class="btn line" id="take">Copy every piece as a spreadsheet</button>'
+    : '<a class="btn line go" href="everything.csv" download>Download every piece as a spreadsheet</a>',
+};
+// Without panel answers, that whole part stays off the front page.
+const draw = (html, extra) =>
+  html
+    .replace(/<!--panel-->([\s\S]*?)<!--\/panel-->/g, (_, x) => (d.panel ? x : ''))
+    .replace(/<!--dataset-->([\s\S]*?)<!--\/dataset-->/g, (_, x) => (d.dataset ? x : ''))
+    .replace(/\{\{(\w+)(?::([\w-]+))?\}\}/g, (_, k, arg) => {
+      if (k === 'SAYS') return says(arg);
+      if (k === 'MATH' && arg) return math(arg);
+      const all = { ...fill, ...extra };
+      if (!(k in all)) throw new Error('No value for ' + k);
+      return all[k];
+    });
+const module = (f) => `<script type="module" src="${f}"></script>`;
+
+let size;
+if (preview) {
+  const both = read('math.html').match(/<!--start-->([\s\S]*)<!--end-->/)[1];
+  const html = draw(
+    read('front.html').replace('{{REST}}', () => both),
+    { SOCIAL: '', DATA: json({ ...forFront, ...forMath, pictures }), JS: inline() + '\n' + read('preview-tail.html') },
+  );
+  fs.writeFileSync(new URL(out, root), html);
+  size = html.length;
+} else {
+  const put = (f, s) => {
+    const u = new URL('public/' + f, root);
+    fs.mkdirSync(new URL('.', u), { recursive: true });
+    fs.writeFileSync(u, s);
+  };
+  const page = (extra) =>
+    draw(read('front.html'), { REST: '', DATA: json(forFront), JS: module('front.js'), ...extra });
+  put('index.html', page({ SOCIAL: social(title, desc, v.key) }));
+  size = page({ SOCIAL: '' }).length;
+  put(
+    'math.html',
+    draw(read('math.html'), {
+      SOCIAL: trial ? '<meta name="robots" content="noindex">\n' : '',
+      DATA: json(forMath),
+      JS: module('math.js'),
+    }),
+  );
+  // One small page per result, so a dare shows the sender's result in the chat. They all open the same site.
+  fs.rmSync(new URL('public/r/', root), { recursive: true, force: true });
+  for (const [k, x] of Object.entries(KINDS))
+    put(
+      `r/${k}/index.html`,
+      page({
+        SOCIAL: social(
+          `I got ${x.name}. Who’s home at your place?`,
+          'Tap everyone you think is conscious, and see where we split.',
+          `r-${k}`,
+        ),
+      })
+        .replace('<head>', '<head>\n<base href="/">')
+        .replace(/href="#/g, `href="r/${k}/#`),
+    );
+  put('everything.csv', table);
+  fs.rmSync(new URL('public/dataset/', root), { recursive: true, force: true });
+  if (d.dataset)
+    for (const f of fs.readdirSync(new URL('../dataset/', root))) {
+      const file = new URL('../dataset/' + f, root);
+      if (fs.statSync(file).size > 24 * 1024 * 1024) stop(`dataset/${f} is too big for the host.`);
+      fs.mkdirSync(new URL('public/dataset/', root), { recursive: true });
+      fs.copyFileSync(file, new URL('public/dataset/' + (f === 'README.md' ? 'guide.txt' : f), root));
+    }
+  fs.rmSync(new URL('public/answers/', root), { recursive: true, force: true });
+  if (fs.existsSync(answers)) fs.cpSync(answers, new URL('public/answers/', root), { recursive: true });
+}
+console.log(
+  `${d.today}  "${v.word}"  ${d.score.toFixed(1)}  ${v.name}, jobs ${skill.name}  ${Math.round(size / 1024)} KB  ${preview ? out : 'public/'}`,
+);

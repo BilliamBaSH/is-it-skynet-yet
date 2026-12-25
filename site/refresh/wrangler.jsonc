@@ -1,0 +1,11 @@
+{
+  // A tiny Cloudflare Worker, separate from the site. site/README.md says how to switch it on.
+  "name": "skynet-refresh",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // It only runs on its schedule, so it has no public address.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Every two hours is about 370 builds a month. Cloudflare Pages gives 500 for free, and every save to main uses one too.
+  "triggers": { "crons": ["17 */2 * * *"] }
+}

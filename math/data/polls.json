@@ -1,0 +1,137 @@
+{
+ "main": {
+  "name": "AIMS survey, Sentience Institute",
+  "question": "Do you think any robots/AIs that currently exist are sentient?",
+  "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+  "waves": [
+   {
+    "date": "2021-12-01",
+    "label": "Nov to Dec 2021",
+    "yes": 18,
+    "n": 1232,
+    "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release"
+   },
+   {
+    "date": "2023-05-15",
+    "label": "Apr to Jun 2023",
+    "yes": 18.8,
+    "no": 42.2,
+    "unsure": 39,
+    "n": 1169,
+    "url": "https://arxiv.org/html/2407.08867v3"
+   },
+   {
+    "date": "2024-12-01",
+    "label": "Nov to Dec 2024",
+    "yes": 17,
+    "no": 45,
+    "unsure": 38,
+    "n": 1099,
+    "url": "https://www.sentienceinstitute.org/aims-survey-2024"
+   },
+   {
+    "date": "2025-11-15",
+    "label": "Nov 2025",
+    "yes": 15.9,
+    "no": 42.8,
+    "unsure": 41.3,
+    "n": 1151,
+    "url": "https://data.mendeley.com/datasets/x5689yhv2n/5"
+   },
+   {
+    "date": "2026-11-15",
+    "label": "Nov 2026",
+    "yes": 17,
+    "n": 1344,
+    "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+    "no": 48,
+    "unsure": 35
+   }
+  ],
+  "gap": "Claude worked out November 2025 from the institute’s public survey files, with its own weights. The same sum gives 16.5% for 2026, which the institute reports as about 17%. The 2024 split is before weighting. The institute asked a second panel the same question that year, and 11% of those 1,510 people said yes.",
+  "margin": 3,
+  "catch": "It asks if any robot or AI today is “sentient,” which isn’t quite “conscious.” It’s good to about 3 points either way, so 18 to 17 is no change at all."
+ },
+ "second": {
+  "name": "YouGov",
+  "question": "How likely is it that some AI systems will eventually develop consciousness? Share answering “They already have.”",
+  "waves": [
+   {
+    "date": "2025-04-30",
+    "label": "Apr 30, 2025",
+    "yes": 10,
+    "n": 3516,
+    "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1"
+   },
+   {
+    "date": "2026-07-08",
+    "label": "Jul 6 to 9, 2026",
+    "yes": 8,
+    "n": 1095,
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results.pdf"
+   },
+   {
+    "date": "2026-07-18",
+    "label": "Jul 16 to 20, 2026",
+    "yes": 11,
+    "n": 1110,
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_Reasoning_Ability_poll_results.pdf"
+   }
+  ]
+ },
+ "others": [
+  {
+   "who": "1,510 US adults on another panel, late 2024",
+   "yes": 11,
+   "q": "The Sentience Institute’s question, asked through Prolific",
+   "url": "https://www.sentienceinstitute.org/aims-survey-2024"
+  },
+  {
+   "who": "1,000 US adults online, Mar 2026",
+   "yes": 9.4,
+   "q": "Picked AI from a list of things that “have consciousness”",
+   "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious"
+  },
+  {
+   "who": "105 people at an AI conference, Nov 2026",
+   "yes": 12,
+   "q": "Said yes when asked if AI “could be” conscious. Another 10% said “in the future.” Two booths, not a real survey, and the people asking say so",
+   "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be"
+  }
+ ],
+ "home": {
+  "name": "Carneades.org survey of Americans, March 2026",
+  "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+  "q": "Which of these have consciousness? Pick all that apply.",
+  "vals": {
+   "you": 96,
+   "plant": 26,
+   "ai": 9.4,
+   "rock": 3.7,
+   "phone": 3.3
+  },
+  "animals": 61,
+  "n": 1000,
+  "when": "March 2026"
+ },
+ "minds": {
+  "name": "PhilPapers Survey, 2020",
+  "url": "https://survey2020.philpeople.org/survey/results/5106",
+  "q": "Other minds (for which groups are some members conscious?)",
+  "who": "philosophers",
+  "n": 1092,
+  "when": "2020",
+  "how": "Share who said yes or leaned yes for each group. They could pick more than one.",
+  "vals": [
+   ["Adult humans", 95.15],
+   ["Cats", 88.55],
+   ["Newborn babies", 84.34],
+   ["Fish", 65.29],
+   ["Flies", 34.52],
+   ["Worms", 24.18],
+   ["Plants", 7.23],
+   ["AI in 2020", 3.39]
+  ]
+ },
+ "aside": "Change the question and the answer moves more than any model has moved it."
+}

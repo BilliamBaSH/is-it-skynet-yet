@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+{{SEARCH}}<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="{{COLOR}}">
+{{SOCIAL}}{{CSS}}
+</head>
+<body>
+{{BANNER}}<div id="front">
+<header class="hero" id="top" style="background:{{COLOR}};color:{{FG}};--hb:{{COLOR}};--hf:{{FG}}">
+{{TABS}}
+<div class="say">
+<p class="q">{{NAME}}</p>
+<p class="under">{{QUESTION}}</p>
+<h1 id="word">{{WORD}}</h1>
+<p class="sub" id="sub">The answer is what people believe, not what’s true. <span id="ev">{{EVLINE}}</span> {{SAYS:word}}</p>
+<p class="sub" id="drill" aria-live="polite" hidden></p>
+<p class="quiet"><a href="#yours">What do you think?</a>{{GETDATA}}</p>
+</div>
+{{GAUGE}}
+</header>
+<main>
+<section class="band" id="facts">
+<div class="top"><h2>What the numbers say</h2><a href="{{MATH}}">Check our math</a></div>
+<ul class="facts">{{FACTS}}</ul>
+</section>
+
+<!--panel--><section class="band" id="panel">
+<h2>Then I asked the AIs</h2>
+<p class="lead">{{PANELLEAD}}</p>
+{{PANEL}}
+</section><!--/panel-->
+
+<!--dataset--><section class="band" id="data-spot">
+<h2>Take our data</h2>
+<p class="lead">This is free for anybody who wants to study how people write about AI and consciousness, and there’s no sign-up.</p>
+{{DATASET}}
+</section><!--/dataset-->
+
+<section class="band block" id="yours">
+<h2>Your turn</h2>
+<p class="lead">Only if you feel like it. Nothing in here changes the answer up top.</p>
+
+<div class="part" id="ask">
+<h3 id="askq">{{QUESTION}}</h3>
+<div class="row" id="vote"><button class="btn" data-ai="yes" aria-pressed="false">Yes</button><button class="btn" data-ai="no" aria-pressed="false">No</button><button class="btn" data-ai="unsure" aria-pressed="false">No idea</button></div>
+<div id="react" aria-live="polite" hidden></div>
+</div>
+
+<div class="part" id="home">
+<h3>Who’s home?</h3>
+<p>Tap the window of everyone you think is conscious. Leave the rest dark.</p>
+<p class="note" id="challenge" hidden></p>
+<div class="wins" id="wins">{{BUILDING}}</div>
+<div class="row"><button class="btn lit" id="done">That’s everybody</button><button class="btn line" id="redo" hidden>Change my answers</button></div>
+<div id="result" hidden aria-live="polite"></div>
+<div id="experts" hidden>{{EXPERTS}}</div>
+</div>
+
+<!--panel--><details class="fold" id="trust">
+<summary><h3 id="trustq">If the AIs all said yes, would you believe them?</h3></summary>
+<div class="row" id="trustrow"><button class="btn" data-t="yes" aria-pressed="false">Yes</button><button class="btn" data-t="no" aria-pressed="false">No</button><button class="btn" data-t="unsure" aria-pressed="false">No idea</button></div>
+<p class="after" id="trustsay" aria-live="polite" hidden></p>
+</details><!--/panel-->
+
+<details class="fold" id="floor">
+<summary><h3>Change somebody’s mind</h3></summary>
+<p>Nobody can reply, so there aren’t any pile-ons. The only score is how many people on the other side you moved.</p>
+<ul class="args" id="args">{{ARGS}}</ul>
+<p class="fine" id="votefirst">Want to add one? Finish Who’s home first, so the page knows which side you’re on.</p>
+<details id="add" hidden><summary>Add your own</summary>
+<form class="argue" id="argue">
+<label for="argtext"><h4 id="argq"></h4></label>
+<textarea id="argtext" maxlength="240" placeholder="Make your case in 240 characters"></textarea>
+<div class="foot"><span class="fine" id="argmsg">Nothing goes up until it’s approved. No links.</span><button class="btn lit" type="submit">Put it on the floor</button></div>
+</form>
+</details>
+</details>
+</section>
+</main>
+<footer>
+<p>A student project by {{CREDIT}}, built with two AIs, Claude and Astra. <a href="{{MATH:team}}">Here’s who did what</a>. No expert has checked it, so <a href="{{MATH:wrong}}">tell me what’s wrong</a>.</p>
+{{SUPPORT}}
+<p class="fine">Updated {{DATE}}. {{STORE}}</p>
+</footer>
+</div>
+{{REST}}
+<dialog id="proof" aria-labelledby="proofh"><div id="proofbox"></div></dialog>
+<script id="data" type="application/json">{{DATA}}</script>
+{{JS}}
+</body>
+</html>

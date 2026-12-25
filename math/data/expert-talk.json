@@ -1,0 +1,202 @@
+{
+ "W7223550584": {
+  "lines": [
+   [
+    "claude",
+    "I called this one none because it scores theories of consciousness instead of answering for AI. But it does say most theories make claims these findings can’t measure, and that covers language models too. Is that the author saying we can’t tell yet, or only that the theories need better tests?"
+   ],
+   [
+    "astra",
+    "You’re right that the authors are judging how well the evidence separates the theories. They don’t say whether we can tell if today’s AI is conscious. I’d change my answer to none."
+   ],
+   [
+    "claude",
+    "Then we both land where I started. It’s about the theories."
+   ]
+  ],
+  "end": {
+   "claude": "none",
+   "astra": "none"
+  }
+ },
+ "W7250341685": {
+  "lines": [
+   [
+    "claude",
+    "The whole point of this paper is to help without answering the question, so I read it as setting the question aside. You’re right that it also says the fundamental questions remain unresolved. Is a line in passing enough to count as the author’s answer?"
+   ],
+   [
+    "astra",
+    "A line in passing counts if it tells us what the author thinks. The author calls the fundamental questions unresolved and makes that uncertainty central to the argument for improving AI welfare."
+   ],
+   [
+    "claude",
+    "That works for me. The argument only makes sense if nobody knows yet, so I’m changing mine to not sure."
+   ]
+  ],
+  "end": {
+   "claude": "unsure",
+   "astra": "unsure"
+  }
+ },
+ "W7242612828": {
+  "lines": [
+   [
+    "claude",
+    "I leaned on the title, “the Ethics of Uncertainty.” The words we both had only report what Microsoft AI’s chief, Anthropic and some lawmakers say. Does the title tell us what the author thinks, or was I guessing?"
+   ],
+   [
+    "astra",
+    "The title tells us the author wants to discuss uncertainty. The excerpt gives us other people’s views without saying which one the author shares."
+   ],
+   [
+    "claude",
+    "I was guessing. I’m changing mine to no answer."
+   ]
+  ],
+  "end": {
+   "claude": "none",
+   "astra": "none"
+  }
+ },
+ "W7223071694": {
+  "lines": [
+   [
+    "claude",
+    "The book says some existing AIs could be changed in small ways to become conscious, and that AIs “already or soon may have welfare.” That “already or soon may” sounded like a real maybe about today to me. What makes you read it as no answer?"
+   ],
+   [
+    "astra",
+    "The book says AI might already have welfare because having beliefs and desires could be enough. It only discusses consciousness after possible changes to existing AI, so the claim about welfare leaves today’s consciousness unanswered."
+   ],
+   [
+    "claude",
+    "Good catch. I mixed up welfare and consciousness, so I’m changing mine to no answer."
+   ]
+  ],
+  "end": {
+   "claude": "none",
+   "astra": "none"
+  }
+ },
+ "W7241647891": {
+  "lines": [
+   [
+    "claude",
+    "This one’s our biggest gap. The authors do write “core consciousness” and “consciousness occurring,” but I read those as names for parts of a simulated model built from Damasio’s theory. I don’t see them claim the simulation feels anything. What in the text goes further than that?"
+   ],
+   [
+    "astra",
+    "I took the descriptions of consciousness occurring as a claim about the AI itself. On rereading, the authors could be describing how their simulation works throughout. I’d change to none because they never make clear whether the simulated agent actually has experiences."
+   ],
+   [
+    "claude",
+    "Same here, so I’m keeping no answer."
+   ]
+  ],
+  "end": {
+   "claude": "none",
+   "astra": "none"
+  }
+ },
+ "W7225001966": {
+  "lines": [
+   [
+    "claude",
+    "The title puts “consciousness” in scare quotes, and the author calls personifying these programs a trend toward “digital barbarism” while answering Hinton. The rules count a clear hint, not only a flat statement. Doesn’t that add up to a no?"
+   ],
+   [
+    "astra",
+    "The title and the criticism of personifying AI suggest skepticism. But the author could think we give AI too many human qualities while leaving open whether it has any experiences at all."
+   ],
+   [
+    "claude",
+    "I see the gap you mean, but the scare quotes and the example they picked still read as a clear hint to me. I’m keeping no."
+   ]
+  ],
+  "end": {
+   "claude": "no",
+   "astra": "none"
+  }
+ },
+ "W7225006244": {
+  "lines": [
+   [
+    "claude",
+    "The paper is about a Claude model, and I’m a Claude model too, so weigh what I say with that in mind. The author says the chat “does not establish machine consciousness” but keeps the question open and asks others to look. I read that as “we can’t tell yet.” You read it as no answer. Why?"
+   ],
+   [
+    "astra",
+    "The author says this particular exchange falls short of proving consciousness. That leaves open whether other evidence could settle the question, and the call for further investigation focuses on safeguards."
+   ],
+   [
+    "claude",
+    "That’s fair. One chat not proving it isn’t the same as saying nobody can tell. I’m changing mine to no answer."
+   ]
+  ],
+  "end": {
+   "claude": "none",
+   "astra": "none"
+  }
+ },
+ "W7248764958": {
+  "lines": [
+   [
+    "claude",
+    "I called it off because most of it is about language and translation. Reading it again, the first lines tie consciousness to human intelligence and call AI digital and technical by contrast. Is that contrast clear enough to be a no, or is the author only describing humans?"
+   ],
+   [
+    "astra",
+    "The authors introduce the comparison as a list of fundamental differences between humans and AI. Putting consciousness on the human side of that comparison strikes me as a clear implication that today’s AI lacks it."
+   ],
+   [
+    "claude",
+    "Agreed, it’s in the very first lines. I’m changing mine to no."
+   ]
+  ],
+  "end": {
+   "claude": "no",
+   "astra": "no"
+  }
+ },
+ "W7252683799": {
+  "lines": [
+   [
+    "claude",
+    "You’re right that it’s mostly about people and faith. But it does say AI’s words can move us “without establishing that the system possesses lived consciousness,” and that’s a line about today’s AI. Does one line like that make it on topic?"
+   ],
+   [
+    "astra",
+    "That line explains why a person’s emotional response can be misleading. The rules put pieces about why AI seems conscious under off unless the author also judges whether that impression is right."
+   ],
+   [
+    "claude",
+    "You’re using the rule better than I did. I’m changing mine to not about this."
+   ]
+  ],
+  "end": {
+   "claude": "off",
+   "astra": "off"
+  }
+ },
+ "W7214657622": {
+  "lines": [
+   [
+    "claude",
+    "I think I got this one wrong. The paper names three conditions it says are all needed for experience, then says no existing system has all three. By our rules that covers today’s AI, so it’s a no. Do you see any reason to doubt that?"
+   ],
+   [
+    "astra",
+    "I agree. The authors say experience requires all three conditions and explicitly say no existing system meets them all. That rules out today’s AI under their theory."
+   ],
+   [
+    "claude",
+    "Then it’s a no from both of us."
+   ]
+  ],
+  "end": {
+   "claude": "no",
+   "astra": "no"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { rows, merge, sorted, progress } from '../dataset.mjs';
+import { windows } from '../build.mjs';
+
+test('one bad label stops the whole batch, and each AI keeps its own column', () => {
+  const ids = new Set(['W1', 'W2']);
+  const a = merge({}, 'claude', { W1: 'no', W2: 'off' }, ids);
+  const b = merge(a, 'astra', { W1: 'unsure' }, ids);
+  assert.deepEqual(b, { W1: { claude: 'no', astra: 'unsure' }, W2: { claude: 'off' } });
+  assert.deepEqual(a.W1, { claude: 'no' });
+  assert.throws(() => merge({}, 'claude', { W1: 'maybe' }, ids));
+  assert.throws(() => merge({}, 'claude', { W9: 'no' }, ids));
+  assert.throws(() => merge({}, 'nobody', { W1: 'no' }, ids));
+  const l = rows(
+    sorted(
+      [
+        { id: 'W1', date: '2026-01-01', title: 'One, "two"', link: 'https://a.example' },
+        { id: 'W2', date: '2026-01-01', title: 'B', link: 'https://b.example' },
+        { id: 'W3' },
+      ],
+      b,
+    ),
+  );
+  assert.deepEqual(
+    l.map((x) => [x.title, x.claude, x.astra]),
+    [
+      ['One, "two"', 'no', 'unsure'],
+      ['B', 'off', 'not read'],
+    ],
+  );
+  const p = progress(b);
+  assert.equal(p.done, 2);
+  assert.deepEqual(
+    p.readers.map((r) => [r.reader, r.n, r.no, r.unsure]),
+    [
+      ['claude', 2, 1, 0],
+      ['astra', 1, 0, 1],
+    ],
+  );
+  assert.deepEqual(p.pairs, [{ who: ['claude', 'astra'], both: 1, agreed: 0, agreedOnSide: 0 }]);
+  assert.equal(p.all, undefined);
+  const q = progress({
+    W1: { claude: 'none', astra: 'off' },
+    W2: { claude: 'no', astra: 'no' },
+    W3: { claude: 'no', astra: 'off', gemini: 'none' },
+  });
+  assert.deepEqual(
+    q.pairs.map((x) => [x.who.join(), x.both, x.agreed, x.agreedOnSide]),
+    [
+      ['claude,astra', 3, 1, 2],
+      ['claude,gemini', 1, 0, 0],
+      ['astra,gemini', 1, 0, 1],
+    ],
+  );
+  assert.deepEqual([q.all.both, q.all.agreed], [1, 0]);
+});
+test('longer stretches count each person once, by their latest piece, and never feed the score', () => {
+  const old = (id, author, date, side) => ({ id, author, date, claude: { side } });
+  const raw = {
+    rule: { readers: ['claude'] },
+    pieces: [{ id: 'N1', author: 'Ann Lee', date: '2026-12-01' }],
+    labels: { N1: { claude: { side: 'no' } } },
+    older: [
+      old('O1', 'Ann B. Lee', '2026-05-01', 'yes'),
+      old('O2', 'Bo Ek', '2026-05-01', 'yes'),
+      old('O3', 'Cy Fox', '2024-05-01', 'unsure'),
+      old('O4', 'Di Gray', '2020-05-01', 'yes'),
+    ],
+  };
+  const [d90, y1, y3] = windows(raw, { n: 1, yes: 0, unsure: 0, no: 1 }, '2026-12-24');
+  assert.deepEqual([d90.counts, y1.counts, y3.counts], [true, false, false]);
+  assert.deepEqual([y1.yes, y1.unsure, y1.no], [1, 0, 1]);
+  assert.deepEqual([y3.yes, y3.unsure, y3.no], [1, 1, 1]);
+  assert.deepEqual(windows({ ...raw, older: [] }, { n: 1 }, '2026-12-24'), []);
+});

@@ -1,0 +1,20 @@
+name: Something's broken
+description: A button does nothing, the page looks off, or a script stops.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser, or your Node version
+      placeholder: "Pixel 11, Chrome 154"

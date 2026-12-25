@@ -1,0 +1,11 @@
+# Cloudflare reads this file. Firebase has the same rules in firebase.json.
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/og/*
+  Cache-Control: public, max-age=2592000
+/crowd.json
+  Cache-Control: public, max-age=300
+/mod
+  X-Robots-Tag: noindex
+/mod.html
+  X-Robots-Tag: noindex
