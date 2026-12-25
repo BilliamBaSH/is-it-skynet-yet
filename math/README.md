@@ -47,11 +47,13 @@ Free ways in: Gemini Helium has a free tier (`node math/ask-models.mjs --only ge
 |---|---|
 | `score.mjs` | Every rule: the levels, the 90 days, the average, the eight other ways to do it, the job scale |
 | `experts.mjs` | Finds expert pieces, checks their authors, and saves what each reader says |
+| `super.mjs` | Does the same for papers and essays about superintelligence |
 | `GUIDE.md` | How to read a piece, and the daily check |
 | `data/expert-rule.json` | The rule, the search words, the fields, the AI companies and who reads |
 | `data/experts.json` | Every piece whose author passed |
 | `data/left-out.json` | Every piece we found and left out, and why |
 | `data/author-checks.json` | Authors checked by hand because their record was thin or mixed up |
+| `data/super-news.json`, `super-pieces.json` | The superintelligence rule, its news list, and the free papers and essays |
 | `data/labels.json` | What each reader said, and why |
 | `data/reads.json` | When each place was last looked at |
 | `data/panel.json` | What the AIs said when I asked them |

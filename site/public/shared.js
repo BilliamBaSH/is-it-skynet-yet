@@ -16,12 +16,13 @@ const shot = (s) =>
   `<figure>${s.table ? own(s.table) : s.quote ? `<blockquote>“${esc(s.quote)}”</blockquote>` : out(s.url, `<img src="${pic(s.id)}" width="${s.w}" height="${s.h}" alt="${esc(s.says)}">`)}<figcaption>${s.table ? 'Our own table. ' : ''}${esc(s.who)}, ${esc(s.date)}. ${s.credit ? `${esc(s.credit)}. ` : ''}${s.license ? `${out(s.license[1], esc(s.license[0]))}. ` : ''}${out(s.url, 'Open the page')}</figcaption></figure>`;
 const SIDE = { yes: 'Yes', unsure: 'Not sure', no: 'No' };
 // Expert pieces, grouped by what they say, each with a link to the real thing.
+const WAIT = { ...SIDE, wait: 'Not read yet' };
 const listed = (name) =>
-  Object.keys(SIDE)
+  Object.keys(WAIT)
     .map((k) => {
       const l = d.lists[name].filter((i) => i.side === k);
       return l.length
-        ? `<h4><i class="chip ${k}">${SIDE[k]}</i> ${l.length}</h4><ul class="posts">${l.map((i) => `<li><span>${esc(i.text)}</span><small>${esc(i.src)}, ${day(i.date)}</small>${i.paid ? `<small>Works for an AI company: ${esc(i.paid)}</small>` : ''}${i.second && i.second !== i.side ? `<small>The second reader said ${SIDE[i.second].toLowerCase()}.</small>` : ''}${out(i.url, 'Read it, free')}</li>`).join('')}</ul>`
+        ? `<h4><i class="chip ${k}">${WAIT[k]}</i> ${l.length}</h4><ul class="posts">${l.map((i) => `<li><span>${esc(i.text)}</span><small>${esc(i.src)}, ${day(i.date)}</small>${i.paid ? `<small>Works for an AI company: ${esc(i.paid)}</small>` : ''}${i.second && i.second !== i.side ? `<small>The second reader said ${SIDE[i.second].toLowerCase()}.</small>` : ''}${out(i.url, name === 'news' && !i.free ? `Read it at ${esc(i.src)}` : 'Read it, free')}</li>`).join('')}</ul>`
         : '';
     })
     .join('');
@@ -52,7 +53,7 @@ document.addEventListener('click', (e) => {
   else if (s) open(`<h3 id="proofh">${esc(s.backs)}</h3><p>${esc(s.what)}</p>${shot(s)}`);
   else if (d.lists?.[list])
     open(
-      `<h3 id="proofh">The ${d.lists[list].length} expert pieces</h3><p>The words are each one’s own title.</p>${listed(list)}`,
+      `<h3 id="proofh">The ${d.lists[list].length} ${list === 'news' ? 'superintelligence pieces' : 'expert pieces'}</h3><p>The words are each one’s own title.${list === 'news' ? ' A yes means it says superintelligence is here now. Counting that as consciousness is my view. A title by itself never counts.' : ''}</p>${listed(list)}`,
     );
   else return;
   e.preventDefault();

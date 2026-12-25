@@ -495,6 +495,7 @@ input[type='search'] {
   color: #111;
 }
 .chip.unsure,
+.chip.wait,
 .bar .unsure {
   background: var(--fog);
   color: var(--ink);
@@ -2544,4 +2545,163 @@ code {
 }
 #dataset > .mathbox {
   max-width: 760px;
+}
+/* ---------- two dials side by side: what people believe, and what AI can do */
+.gauge .gh {
+  font-weight: 900;
+  font-size: clamp(21px, 5.4vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.flag {
+  font-style: normal;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1;
+  padding: 6px 9px 4px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: 4px;
+}
+#job {
+  border-top: 1px solid #4d4d4d;
+}
+.track {
+  position: relative;
+  height: 16px;
+  margin: 18px 0 14px;
+  background: linear-gradient(90deg, #00843d 0 20%, #0057b8 20% 40%, #ffd100 40% 60%, #ff8200 60% 80%, #c8102e 80%);
+}
+.track i {
+  position: absolute;
+  top: -10px;
+  width: 14px;
+  height: 36px;
+  margin-left: -7px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 3px #111;
+}
+.track u {
+  position: absolute;
+  top: 22px;
+  height: 5px;
+  background: #b0b0b0;
+}
+#job .ticks {
+  margin: 0 0 8px;
+}
+#job .ticks li:first-child {
+  transform: none;
+}
+.climb {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+}
+.climb b {
+  display: block;
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.25;
+}
+.plot {
+  display: block;
+  position: relative;
+  height: 96px;
+  margin: 10px 6px 6px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plot path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.plot i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: 0 0 -6px -6px;
+  border-radius: 50%;
+  background: var(--lit);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.facts .climb p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.3;
+  max-width: none;
+}
+.climb p span:last-child {
+  text-align: right;
+  font-weight: 700;
+}
+@media (min-width: 900px) {
+  #front .hero {
+    display: block;
+  }
+  #front .hero .say {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    column-gap: 40px;
+    padding: 26px max(5vw, 18px) 26px;
+  }
+  .say > * {
+    grid-column: 1;
+  }
+  .say .why {
+    grid-column: 2;
+    grid-row: 1/4;
+    align-self: end;
+  }
+  #front .hero h1 {
+    margin-bottom: 0;
+  }
+  .dials {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .gauge {
+    padding: 26px 40px 26px max(5vw, 18px);
+  }
+  #job {
+    border-top: 0;
+    border-left: 1px solid #4d4d4d;
+    padding: 26px max(5vw, 18px) 26px 40px;
+  }
+}
+@media (min-width: 760px) {
+  .facts > .wide {
+    grid-column: 1/-1;
+  }
+  .facts > li:nth-child(n + 2) {
+    margin-top: 26px;
+  }
+}
+@media (min-width: 1080px) {
+  .facts > .wide {
+    grid-column: span 2;
+  }
+  .facts > li:nth-child(n + 2) {
+    margin-top: 0;
+  }
+}
+.inside {
+  margin-top: 6px;
+}
+.inside .feeds {
+  margin-top: 4px;
 }

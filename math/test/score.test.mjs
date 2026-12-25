@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../score.mjs';
-import { load, results } from '../build.mjs';
+import { load, results, superNews } from '../build.mjs';
 import { checkResults } from '../../contract/check.mjs';
 const raw = load();
 const { polls } = raw;
@@ -20,6 +20,8 @@ const made = {
     standing: { papers: 1, url: 'https://a.example' },
   })),
   leftOut: [],
+  news: null,
+  superPieces: null,
   rule: { ...raw.rule, readers: ['claude'] },
 };
 made.labels = Object.fromEntries(
@@ -66,6 +68,108 @@ test('the numbers behind Dec 24, 2026 haven’t moved', () => {
   assert.deepEqual(
     out.whatIf.map((w) => w.score.toFixed(1)),
     ['16.2', '20.0', '17.0', '13.2', '30.7', '23.1'],
+  );
+});
+test('a superintelligence headline only gets in the door, and counts once it’s been read', () => {
+  const { news } = raw;
+  const sites = news.outlets.map((o) => o.domain);
+  assert.equal(new Set(news.list.map((x) => x.url)).size, news.list.length);
+  for (const x of news.list) {
+    assert.match(x.date, /^20\d\d-\d\d-\d\d$/);
+    assert.ok(sites.includes(new URL(x.url).hostname.replace(/^www\./, '')), x.url);
+    assert.match(`${x.title} ${x.url}`, /superintelligen/i);
+    assert.ok(x.title && news.outlets.some((o) => o.name === x.outlet));
+    for (const [who, c] of Object.entries(x.calls || {}))
+      assert.ok(
+        [...news.readers, 'person'].includes(who) && ['yes', 'no', 'unsure', 'none'].includes(c.side) && c.why,
+        x.url,
+      );
+  }
+  const day = (calls) =>
+    results(
+      {
+        ...raw,
+        ...made,
+        runs: [],
+        hidden: [],
+        history: [],
+        news: {
+          ...news,
+          list: calls.map((c, i) => ({
+            id: 'n' + i,
+            outlet: 'Axios',
+            title: 'Superintelligence is here',
+            date: '2026-12-20',
+            url: 'https://www.axios.com/' + i,
+            ...(c ? { calls: c } : {}),
+          })),
+        },
+      },
+      '2026-12-24',
+    ).out;
+  const c = (side) => ({ side, why: 'Made up.' });
+  const m = (o) => o.meters.find((x) => x.key === 'news');
+  const ten = (x) => Array(10).fill(x);
+  const unread = day(ten(null));
+  assert.equal(m(unread).n, 0);
+  assert.equal(unread.news.waiting.length, 10);
+  assert.equal(unread.score.toFixed(1), '16.2');
+  assert.equal(unread.places.find((p) => p.key === 'news').waiting, 10);
+  assert.equal(m(day(ten({ claude: c('yes') }))).n, 0, 'one AI isn’t enough');
+  assert.equal(m(day(ten({ claude: c('yes'), astra: c('none') }))).n, 0);
+  const half = day(ten({ claude: c('yes'), astra: c('no') }));
+  assert.deepEqual([m(half).yes, m(half).no, m(half).counts], [5, 5, true]);
+  assert.equal(half.score.toFixed(1), ((17 + 200 / 13 + 50) / 3).toFixed(1));
+  assert.deepEqual(checkResults(half), []);
+  assert.equal(half.whatIf.find((w) => /Without the superintelligence/.test(w.label)).score.toFixed(1), '16.2');
+  assert.equal(m(day(ten({ person: c('no') }))).score, 0);
+  assert.equal(m(day(ten({ person: c('no') }).slice(1))).counts, false);
+});
+test('free papers on superintelligence need both AIs, a view, and one per person', () => {
+  const { pieces, out } = raw.superPieces;
+  const ids = [...pieces, ...out].map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const p of pieces) {
+    assert.match(`${p.title} ${p.url}`, /superintelligen/i);
+    assert.ok(p.author && p.standing?.url && p.url.startsWith('https://') && /^20\d\d-\d\d-\d\d$/.test(p.date), p.id);
+    for (const [who, c] of Object.entries(p.calls || {}))
+      assert.ok(
+        raw.news.readers.includes(who) && ['yes', 'no', 'unsure', 'none', 'off'].includes(c.side) && c.why,
+        p.id,
+      );
+  }
+  const c = (side) => ({ side, why: 'Made up.' });
+  const p = (id, author, calls, date = '2026-12-20') => ({
+    id,
+    author,
+    more: 0,
+    where: 'A journal',
+    title: 'Superintelligence',
+    url: 'https://a.example/' + id,
+    date,
+    basis: 'abstract',
+    calls,
+  });
+  const both = (a, b = a) => ({ claude: c(a), astra: c(b) });
+  const r = superNews(
+    { ...raw.news, list: [] },
+    '2026-12-24',
+    [],
+    [
+      p('1', 'Ann Lee', both('no'), '2026-12-10'),
+      p('2', 'Ann B. Lee', both('yes', 'no')),
+      p('3', 'Bo Kim', both('no', 'none')),
+      p('4', 'Cy Day', { claude: c('yes') }),
+      p('5', 'Di Fox', both('unsure'), '2026-12-30'),
+    ],
+  );
+  assert.deepEqual(
+    r.read.map((x) => [x.id, x.side, x.second, x.free]),
+    [['2', 'yes', 'no', true]],
+  );
+  assert.deepEqual(
+    r.waiting.map((x) => x.id),
+    ['4'],
   );
 });
 test('model answers are shown but never count, newest run only', () => {
@@ -209,7 +313,7 @@ test('picking places changes the answer, and too little to go on gives none', ()
     assert.deepEqual([none.score, none.level, none.near, none.whatIf], [null, null, null, []]);
   assert.deepEqual(
     by('experts').meters.map((m) => !!m.off),
-    [true, false, false],
+    [true, false, false, false],
   );
 });
 test('nothing from X, Reddit or other social media', () => {
@@ -219,6 +323,6 @@ test('nothing from X, Reddit or other social media', () => {
   }
   assert.deepEqual(
     C.SOURCES.map((s) => s.key),
-    ['polls', 'experts', 'models'],
+    ['polls', 'experts', 'news', 'models'],
   );
 });

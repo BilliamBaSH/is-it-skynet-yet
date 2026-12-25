@@ -123,6 +123,32 @@
   "group": "front"
  },
  {
+  "id": "metr-pace",
+  "who": "METR",
+  "what": "How fast that’s growing",
+  "date": "Nov 20, 2026",
+  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "backs": "The size of job AI can finish doubles about every 3.6 months.",
+  "taken": "2026-12-25",
+  "table": {
+   "head": [
+    "On METR’s tasks",
+    "Months to double"
+   ],
+   "rows": [
+    [
+     "Its best estimate",
+     "3.61"
+    ],
+    [
+     "Could be anywhere from",
+     "2.08 to 4.94"
+    ]
+   ]
+  },
+  "group": "front"
+ },
+ {
   "id": "hinton",
   "who": "Big Technology",
   "what": "Nobel Prize Winner Geoffrey Hinton on AI",

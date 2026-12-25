@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { LOOK } from '../public/core.js';
-import { team, sortedBy } from '../parts.mjs';
+import { team, sortedBy, superNews, gauge, proofs } from '../parts.mjs';
 
 // Builds the page three times: from today's results with the made-up panel from other-day.json, so the panel can be tested whatever
 // math/data/panel.json holds, from today's results exactly as they are, and from a made-up day where nearly every number is different.
@@ -33,6 +33,7 @@ const experts = now.meters.find((m) => m.key === 'experts');
 const share = (k) => Math.round((100 * experts[k]) / experts.n);
 const pct = share('yes');
 const expertsCount = now.used.includes('experts');
+const news = now.meters.find((m) => m.key === 'news');
 const exact = (s) => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 const matches = (n) => `${n} ${n === 1 ? 'match' : 'matches'}`;
 const tick = () => new Promise((r) => setTimeout(r, 30));
@@ -136,7 +137,7 @@ test('the scale shows today’s score, and dragging it is only a test', async ()
   assert.match(
     p.txt('#gauge'),
     new RegExp(
-      `^Today’s score ?${score} out of 100 ?That’s the yes part\\. Not sure is [\\d.]+ and no is [\\d.]+\\. ?${(20 - now.score).toFixed(1)} more points and it says “Maybe a little\\.”.*The poll ?17\\.0 ?The experts ?${expertsCount ? experts.score.toFixed(1) : fresh.length ? 'Too few' : 'Nothing new'} ?The AIs ?Not asked yet`,
+      `^Do people think it’s conscious\\? ?${score} out of 100 ?Low ?That’s the yes part\\. Not sure is [\\d.]+ and no is [\\d.]+\\. ?${(20 - now.score).toFixed(1)} more points and it says “Maybe a little\\.”.*The poll ?17\\.0 ?The experts ?${expertsCount ? experts.score.toFixed(1) : fresh.length ? 'Too few' : 'Nothing new'} ?Super AI ?${news.counts ? news.score.toFixed(1) : news.n ? 'Too few' : now.news.waiting.length ? 'Not read yet' : 'Nothing new'} ?The AIs ?Not asked yet`,
     ),
   );
   assert.equal(p.$('#dial').value, score);
@@ -145,6 +146,7 @@ test('the scale shows today’s score, and dragging it is only a test', async ()
   assert.equal(p.$('#split').hidden, true);
   assert.equal(p.txt('#word'), 'Depends who you ask.');
   assert.equal(p.txt('.tabs .on'), 'Elevated');
+  assert.equal(p.txt('#flag'), 'Elevated');
   assert.equal(p.$('#sub').hidden, true);
   assert.match(p.txt('#drill'), exact(`This is only a test. Today it’s ${score}.`));
   assert.equal(p.txt('#scoreh'), 'Just trying it');
@@ -157,15 +159,32 @@ test('the scale shows today’s score, and dragging it is only a test', async ()
   assert.equal(p.$('#sub').hidden, false);
   assert.deepEqual(p.errors, []);
 });
+test('the second dial says what AI can do, how unsure that is, and stays out of the score', async () => {
+  const p = await open();
+  const t = p.txt('#job');
+  assert.match(t, /^Can it do your job\? ?40 hours ?High ?That’s the size of job.*doubling about every 3\.6 months\./);
+  assert.match(t, /13 to 2,645 hours/);
+  assert.match(t, /got 29 and 32\./);
+  assert.match(t, /it’s not in the score/);
+  p.$('#dial').value = 45;
+  p.$('#dial').dispatchEvent(new p.w.Event('input'));
+  assert.equal(p.txt('#job'), t);
+  await p.click('#job [data-proof=job]');
+  assert.match(p.txt('#proofbox'), /3\.61.*2\.08 to 4\.94/);
+  assert.deepEqual(p.errors, []);
+});
 test('facts come first, and everything social sits in one section', async () => {
   const p = await open();
   const order = p.all('#front main > section').map((x) => x.id);
   assert.deepEqual(order, ['facts', 'panel', 'data-spot', 'yours']);
   assert.deepEqual(
     p.all('.facts .n').map((x) => x.textContent),
-    ['17%', expertsCount ? `${pct}%` : `${fresh.length} of ${now.rule.minItems}`, '26%', '40 hours'],
+    ['17%', expertsCount ? `${pct}%` : `${fresh.length} of ${now.rule.minItems}`, '26%'],
   );
-  assert.match(p.txt('#facts'), /of Americans say some AI is sentient\. It was 18% in 2021\..*Only 9% say AI is\./);
+  assert.match(
+    p.txt('#facts'),
+    /of Americans say some AI is sentient\. It was 18% in 2021, .*17%.*36 seconds.*40 hours.*Only 9% say AI is\./,
+  );
   assert.match(
     p.txt('#facts'),
     exact(
@@ -488,7 +507,7 @@ test('the proof is a short list, and each picture opens where you tap', async ()
   assert.deepEqual(
     p.all('.plist summary').map((x) => x.textContent.replace(/\s+/g, ' ').trim()),
     [
-      'What the front page says 18',
+      'What the front page says 19',
       'Older polls, and other questions 6',
       'How they counted 5',
       'What I can’t prove with a picture 3',
@@ -573,7 +592,11 @@ test('the math page: the shares first, then the index', async () => {
   save(p, 'math');
   assert.deepEqual(
     p.all('.three .n').map((x) => x.textContent),
-    ['17%', expertsCount ? `${pct}%` : `${fresh.length} of ${now.rule.minItems}`],
+    [
+      '17%',
+      expertsCount ? `${pct}%` : `${fresh.length} of ${now.rule.minItems}`,
+      news.counts ? `${Math.round(news.score)}%` : `${news.n} of ${now.rule.minItems}`,
+    ],
   );
   assert.match(p.txt('#index'), /an index we invented, me and Claude, not a share of any real group/);
   const used = now.meters.filter((m) => now.used.includes(m.key)).map((m) => m.score);
@@ -694,6 +717,36 @@ test('who did what only gives an AI credit for what the data says it did', async
   ].map(([a, b, n]) => ({ who: [a, b], both: 1300, agreed: n, agreedOnSide: 1235 }));
   assert.match(team(three, 'X'), /Gemini.*made by Google.*read 300 of them/);
   assert.match(sortedBy(three.dataset, true), /Gemini has sorted 300.*Claude and Gemini 15% \(200 of 1,300\)/);
+  const done = by('gemini', s.close);
+  done.dataset.sorted.readers = done.dataset.sorted.readers.map((r) => ({ ...r, n: s.close }));
+  assert.match(sortedBy(done.dataset), /all 4,524 close matches\. So have Astra and Gemini\./);
+});
+test('superintelligence news says whose view it is, and nothing unread gets an answer', async () => {
+  const p = await open('#math');
+  const wait = now.news.waiting.length;
+  assert.match(
+    p.txt('.three'),
+    /Does the article or paper say superintelligence is here now\?.*That’s my view, and people argue about it/,
+  );
+  assert.match(p.txt('#spheres'), exact(now.news.rule[3]));
+  await p.click('#math [data-list=news]');
+  assert.match(p.txt('#proofbox'), /A title by itself never counts/);
+  assert.equal(
+    p.all('#proofbox .posts a').length,
+    now.items.filter((x) => x.sphere === 'news' && !x.old).length + wait,
+  );
+  if (wait) assert.match(p.txt('#proofbox'), exact(`Not read yet ${wait}`));
+  assert.deepEqual(p.errors, []);
+  const meters = now.meters.map((m) =>
+    m.key === 'news' ? { ...m, yes: 4, no: 6, unsure: 0, n: 10, score: 40, counts: true, range: [17, 69] } : m,
+  );
+  const full = { ...now, house: [], meters, used: ['people', 'experts', 'news'] };
+  assert.match(superNews(full), /40%.*That’s my view/s);
+  assert.match(gauge(full), /Treating that as consciousness is my view/);
+  assert.match(
+    proofs(full, [], () => '').word.note,
+    /40% of 10 pieces about superintelligence say it’s here, which I count as a yes/,
+  );
 });
 test('people can say what we got wrong', async () => {
   const p = await open('#wrong');

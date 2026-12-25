@@ -23,6 +23,7 @@ export const SKILL_STEPS = [
 export const SOURCES = [
   { key: 'polls', name: 'Polls', sphere: 'people' },
   { key: 'experts', name: 'Expert voices', sphere: 'experts' },
+  { key: 'news', name: 'Superintelligence', sphere: 'news' },
   { key: 'models', name: 'The models', sphere: 'models' },
 ];
 export const sourceOf = (i) => i.from || i.sphere;
@@ -104,6 +105,8 @@ export function meters({ items, polls, today, picks }) {
       ...(on('polls') ? {} : { off: true }),
     },
     mk('experts', 'Expert voices', of('experts'), 'pieces'),
+    // Does the piece say superintelligence is here now? The rule is in data/super-news.json.
+    mk('news', 'Superintelligence', of('news'), 'pieces'),
     // The AIs’ own answers are only for show. However many there are, they never count.
     { ...mk('models', 'The models', of('models'), 'answers'), counts: false },
   ];
@@ -184,6 +187,13 @@ export function whatIf(d) {
       );
   if (d.items.some((i) => i.paid && isFresh(i, d.today)))
     out.push(run('Without anyone paid by an AI company', meters({ ...d, items: d.items.filter((i) => !i.paid) })));
+  if (used('news') && v.used.length > 1)
+    out.push(
+      run(
+        'Without the superintelligence pieces',
+        ms.filter((m) => m.key !== 'news'),
+      ),
+    );
   if (used('people') && v.used.length > 1)
     out.push(
       run(
@@ -237,7 +247,13 @@ export function skillPlace(min) {
   const b = SKILL_STEPS[i + 1]?.from ?? 1e5;
   return 20 * i + 20 * Math.min(1, Math.log(Math.max(min, a) / a) / Math.log(b / a));
 }
-const onScale = (x) => ({ ...x, level: LEVELS[skillIndex(x.min)].key, place: skillPlace(x.min) });
+const onScale = (x) => ({
+  ...x,
+  level: LEVELS[skillIndex(x.min)].key,
+  place: skillPlace(x.min),
+  lowPlace: skillPlace(x.low),
+  highPlace: skillPlace(x.high),
+});
 export const skills = (s) => ({
   ...s,
   latest: { ...onScale(s.latest), alts: (s.latest.alts || []).map(onScale) },

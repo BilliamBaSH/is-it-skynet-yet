@@ -3,7 +3,8 @@
  "today": "2026-12-25",
  "picks": [
   "polls",
-  "experts"
+  "experts",
+  "news"
  ],
  "meters": [
   {
@@ -35,6 +36,21 @@
    "range": [
     0,
     11.3517091390478
+   ]
+  },
+  {
+   "key": "news",
+   "name": "Superintelligence",
+   "yes": 0,
+   "unsure": 0,
+   "no": 5,
+   "n": 5,
+   "unit": "pieces",
+   "score": 0,
+   "counts": false,
+   "range": [
+    0,
+    43.4491494752081
    ]
   },
   {
@@ -158,6 +174,14 @@
    "waiting": 0,
    "looked": "2026-12-24T20:57Z",
    "read": "2026-12-25"
+  },
+  {
+   "key": "news",
+   "name": "Superintelligence",
+   "sphere": "news",
+   "fresh": 5,
+   "waiting": 3,
+   "looked": "2026-12-25T13:10Z"
   },
   {
    "key": "models",
@@ -383,6 +407,38 @@
    "why2": "The author says current AI products appear to lack the inner experience she considers essential to consciousness."
   },
   {
+   "id": "W7249879738",
+   "sphere": "news",
+   "src": "Edwin Creely, Preprints.org",
+   "date": "2026-12-09",
+   "text": "Beyond Cognitive Superiority: A Conceptual Review and Relational Reconceptualisation of Superintelligence",
+   "url": "https://doi.org/10.20944/preprints202612.0951.v1",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Calls it a possible property of machines and says what it could do.",
+   "second": "no",
+   "why2": "It treats superintelligence as a possibility that could transform human knowledge.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
+   "id": "W7250145477",
+   "sphere": "news",
+   "src": "Parhlad Singh Ahluwalia, शोध प्रकाशन SHODH PRAKASHAN",
+   "date": "2026-12-09",
+   "text": "Ethical Frameworks for Superintelligent Decision-Making in Medicine: A PRISMA-Informed Analytical Review and Comparative Evidence Synthesis",
+   "url": "https://shodhprakashan.in/index.php/journal/article/view/212",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Asks what happens if systems like that ever enter medicine.",
+   "second": "no",
+   "why2": "It expects future progress toward AI surpassing humans across most cognitive tasks.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
    "id": "W7242030071",
    "sphere": "experts",
    "from": "experts",
@@ -569,6 +625,22 @@
    "why2": "The author explicitly describes AI consciousness as unresolved while examining corporate welfare rules."
   },
   {
+   "id": "W7224817766",
+   "sphere": "news",
+   "src": "Dimie Nwankwe, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-26",
+   "text": "\"NOT AI BUT SUPERINTELLIGENCE\": The Next Turn of Events An Integrative Review of Pathways, Prospects, Risks and Governance of Artificial Superintelligence, with Implications for Developing Economies",
+   "url": "https://doi.org/10.5281/zenodo.23801281",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Calls it the next turn, something that may emerge.",
+   "second": "no",
+   "why2": "It explicitly distinguishes possible future superintelligence from today's AI.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
    "id": "W7225374671",
    "sphere": "experts",
    "from": "experts",
@@ -587,6 +659,22 @@
    },
    "second": "no",
    "why2": "The author argues that consciousness requires metabolic processes missing from today's purely computational AI."
+  },
+  {
+   "id": "W7223267184",
+   "sphere": "news",
+   "src": "Dimiter Dobrev, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-23",
+   "text": "What Is Superintelligence, and Do We Have a Choice?",
+   "url": "https://doi.org/10.5281/zenodo.23588728",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Writes about it as something that will come.",
+   "second": "no",
+   "why2": "It describes superintelligence in future terms and says the final step remains.",
+   "by": "ai",
+   "from": "news"
   },
   {
    "id": "W7222932361",
@@ -608,6 +696,22 @@
    },
    "second": "no",
    "why2": "The title explicitly denies that current AI is conscious."
+  },
+  {
+   "id": "W7221775625",
+   "sphere": "news",
+   "src": "Matthew Rendall and 2 others, arXiv",
+   "date": "2026-10-12",
+   "text": "Superintelligence and the Triple Risk of an AI Race",
+   "url": "https://arxiv.org/abs/2610.17085",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Says AI that passes people is likely still years or decades off.",
+   "second": "no",
+   "why2": "It expects superintelligence could follow the future emergence of general AI.",
+   "by": "ai",
+   "from": "news"
   },
   {
    "id": "W7221067362",
@@ -822,9 +926,24 @@
   }
  ],
  "method": {
-  "version": "0.8",
+  "version": "0.9.2",
   "date": "2026-12-25",
   "changes": [
+   {
+    "version": "0.9.2",
+    "date": "2026-12-25",
+    "what": "Free papers and essays about superintelligence can count now, next to the news. The news outlets don’t let AIs read their articles, so this gives Claude and Astra something they’re allowed to read. It uses the same author check as my experts. The first search found 237, and 21 passed. Claude and Astra both found an answer in 5 of them, and all 5 say it isn’t here yet. The group needs 10, so it doesn’t count yet. The score and the word stayed the same."
+   },
+   {
+    "version": "0.9.1",
+    "date": "2026-12-25",
+    "what": "A superintelligence headline only gets an article in the door now. It doesn’t count as anything until somebody reads it and says if it claims superintelligence is here now, isn’t, or can’t be told. I changed it the same morning because counting every one as a yes meant that group could never say no. The 3 headlines so far are from an outlet that doesn’t let AIs read its articles, so they’re waiting. The score and the word stayed the same."
+   },
+   {
+    "version": "0.9",
+    "date": "2026-12-25",
+    "what": "News about superintelligence can count now, and every headline counts as a yes. That was my call. I think talk about super AI is talk about consciousness, even when the article never says so. It works like the other groups, so it sits out until there are 10. There were 3 when I added it, so the score stayed at 8.5 and so did the word. Once it counts, it can only push the score up."
+   },
    {
     "version": "0.8",
     "date": "2026-12-25",
@@ -878,6 +997,10 @@
    {
     "what": "The sorting",
     "why": "An AI reads the summary of each paper, not all of it. It could have blind spots, and some pieces are about the company that made it. No person has checked a single one."
+   },
+   {
+    "what": "The superintelligence group",
+    "why": "It goes by whether an article or paper says superintelligence is here now. I treat that as the same question as whether AI is conscious, and that’s my view. Plenty of people split them up: being smarter than us is one thing and feeling something is another. Most of the papers are by people who study AI, so some of them can count here and with the experts too."
    },
    {
     "what": "The cutoffs",
@@ -1243,6 +1366,59 @@
    ]
   }
  },
+ "news": {
+  "rule": [
+   "News: it’s from an outlet I approved, and the headline or web address says “superintelligence” or “superintelligent.”",
+   "Papers and essays: the title or address says the same thing, anyone can read it for free, and the author passes the same check as my experts. Each person counts once, with their latest one.",
+   "It’s from the last 90 days. The title only gets it in the door. It never decides the answer.",
+   "Then somebody reads it for one thing: does it say superintelligence is here now? Here is a yes. Not yet, never or just hype is a no. Can’t tell is a not sure. If it doesn’t say, it stays out.",
+   "Claude and Astra each read it alone, and each one’s answer is worth half. For papers that’s usually the title and the summary. If an outlet doesn’t let AIs read its articles, I read it, or it waits.",
+   "Stories about the government’s name for AI, “Super Intelligence,” are out. So are newsletters, videos and Forbes contributor posts."
+  ],
+  "approved": "2026-12-25",
+  "outlets": [
+   "The Wall Street Journal",
+   "Reuters",
+   "ESPN",
+   "Forbes",
+   "Financial Times",
+   "The Economist",
+   "Bloomberg",
+   "National Geographic",
+   "Popular Mechanics",
+   "Psychology Today",
+   "Scientific American",
+   "New Scientist",
+   "Axios"
+  ],
+  "waiting": [
+   {
+    "id": "news-2026-12-24-superintelligence-were-not-ready",
+    "sphere": "news",
+    "src": "Axios",
+    "date": "2026-12-24",
+    "text": "Superintelligence is here, and we’re not ready",
+    "url": "https://www.axios.com/2026/12/24/superintelligence-were-not-ready"
+   },
+   {
+    "id": "news-2026-12-16-china-ai-race-superintelligence-safety",
+    "sphere": "news",
+    "src": "Axios",
+    "date": "2026-12-16",
+    "text": "AI’s “beat China” doctrine is starting to crack as the U.S. lead widens",
+    "url": "https://www.axios.com/2026/12/16/china-ai-race-superintelligence-safety"
+   },
+   {
+    "id": "news-2026-12-13-anthropic-monopoly-ai-race-superintelligence",
+    "sphere": "news",
+    "src": "Axios",
+    "date": "2026-12-13",
+    "text": "The AI race’s ultimate endgame: One company",
+    "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
+   }
+  ],
+  "silent": 16
+ },
  "waiting": {
   "n": 0,
   "list": []
@@ -1597,7 +1773,9 @@
      "high": 56760,
      "label": "With different time guesses for two of the tasks",
      "level": "elevated",
-     "place": 56.00377719894641
+     "place": 56.00377719894641,
+     "lowPlace": 46.95417677950763,
+     "highPlace": 95.07657557432721
     },
     {
      "min": 1920,
@@ -1605,11 +1783,20 @@
      "high": 7200,
      "label": "With the hardest results counted as four times longer",
      "level": "elevated",
-     "place": 57.22706232293572
+     "place": 57.22706232293572,
+     "lowPlace": 46.033259338938066,
+     "highPlace": 75.37472886316522
     }
    ],
    "level": "high",
-   "place": 60
+   "place": 60,
+   "lowPlace": 46.033259338938066,
+   "highPlace": 100
+  },
+  "pace": {
+   "months": 3.61,
+   "low": 2.08,
+   "high": 4.94
   },
   "aside": "It also says today’s best public models reach up to 27 hours on just the tasks a computer can grade.",
   "catch": "METR changed its test twice and Claude joined the results. GPT-3.5 is from the first version, GPT-6 Astra is from a blend with the newest, and the rest are from the one between. Claude Mythos Preview is left out, because METR could only say “likely at least 16 hours.”",
@@ -2714,9 +2901,9 @@
       "claude",
       "astra"
      ],
-     "both": 1800,
-     "agreed": 1088,
-     "agreedOnSide": 1653
+     "both": 4524,
+     "agreed": 2622,
+     "agreedOnSide": 4104
     },
     {
      "who": [
@@ -2732,9 +2919,9 @@
       "astra",
       "gemini"
      ],
-     "both": 1800,
-     "agreed": 1572,
-     "agreedOnSide": 1701
+     "both": 4524,
+     "agreed": 3927,
+     "agreedOnSide": 4303
     }
    ],
    "all": {
@@ -2743,9 +2930,9 @@
      "astra",
      "gemini"
     ],
-    "both": 1800,
-    "agreed": 958,
-    "agreedOnSide": 1602
+    "both": 4524,
+    "agreed": 2281,
+    "agreedOnSide": 4005
    },
    "readers": [
     {
@@ -2759,12 +2946,12 @@
     },
     {
      "reader": "astra",
-     "n": 1800,
-     "yes": 79,
-     "no": 81,
-     "unsure": 89,
-     "none": 470,
-     "off": 1081
+     "n": 4524,
+     "yes": 192,
+     "no": 237,
+     "unsure": 244,
+     "none": 1129,
+     "off": 2722
     },
     {
      "reader": "gemini",

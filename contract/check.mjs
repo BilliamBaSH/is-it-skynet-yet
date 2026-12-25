@@ -111,9 +111,15 @@ export function checkResults(r) {
     'skills.points is incomplete',
   );
   need(s.steps?.length === levels.length, 'skills.steps needs one step per level');
+  need(!s.pace || ['months', 'low', 'high'].every((k) => isNum(s.pace[k])), 'skills.pace is incomplete');
   for (const x of [s.latest, ...(s.latest?.alts || [])])
     need(
-      x && isNum(x.min) && isNum(x.low) && isNum(x.high) && known(x.level) && isNum(x.place),
+      x &&
+        isNum(x.min) &&
+        isNum(x.low) &&
+        isNum(x.high) &&
+        known(x.level) &&
+        [x.place, x.lowPlace, x.highPlace].every(isNum),
       'skills.latest is incomplete',
     );
   if (r.panel)
@@ -188,6 +194,18 @@ export function checkResults(r) {
         r.older?.every((o) => o.src && o.text && o.why && isDate(o.date) && isUrl(o.url)),
       'windows needs counts, exactly one that feeds the score, and the pieces behind the rest',
     );
+  if (r.news)
+    need(
+      r.news.rule?.length &&
+        isDate(r.news.approved) &&
+        r.news.outlets?.length &&
+        r.news.waiting?.every((i) => i.id && i.src && i.text && isDate(i.date) && isUrl(i.url) && !i.side),
+      'news needs its rule, its outlets, and no answer on anything still waiting',
+    );
+  need(
+    r.items.every((i) => i.sphere !== 'news' || (r.news && i.why)),
+    'a superintelligence article has to say why it counts',
+  );
   const x = r.experts;
   need(
     x.rule?.length &&

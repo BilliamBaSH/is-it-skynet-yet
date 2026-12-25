@@ -80,7 +80,9 @@ function drawList() {
   $('hits').textContent =
     filter.sphere === 'models' && !asked
       ? 'This list has no AI answers. Look under “How I asked the AIs.”'
-      : `${r.n} ${r.n === 1 ? 'match' : 'matches'}`;
+      : filter.sphere === 'news' && !r.n && filter.side === 'all' && !filter.q
+        ? 'None of these have been read yet, so none of them count.'
+        : `${r.n} ${r.n === 1 ? 'match' : 'matches'}`;
   $('more').hidden = r.n <= shown;
 }
 

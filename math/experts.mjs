@@ -174,8 +174,7 @@ export function jobIn(w, rule = RULE) {
   const line = (first.raw_affiliation_strings || []).find((l) => has(rule.jobs.place, l) && has(rule.jobs.field, l));
   return line ? { note: `Works at: ${plain(line)}`, url: first.author?.id || first.institutions[0].id } : null;
 }
-
-async function allTopics(opt) {
+export async function allTopics(opt) {
   const m = new Map();
   const get = async (f) => {
     for (let page = 1; page < 9; page++) {
@@ -206,7 +205,7 @@ export function add(pieces, labels, reader, got, { at: when, version }, rule = R
 
 // Pieces turned away before jobs were checked get one more look.
 const OLD_NO = 'We couldn’t find an earlier paper by this author in the four fields.';
-const NO_STANDING = 'We couldn’t find an earlier paper by this author, or a job, in the four fields.';
+export const NO_STANDING = 'We couldn’t find an earlier paper by this author, or a job, in the four fields.';
 const SIDED = ['yes', 'no', 'unsure'];
 const sameName = (s) =>
   s
@@ -388,9 +387,8 @@ export const body = (html) =>
       /<\/article>|<footer|class="content-(?:topics|partners|disclosure)/,
     )[0],
   );
-
 // A paper's abstract, or a whole essay from The Conversation. Fetched again each time, so nobody else's words sit in this repo.
-async function text(p) {
+export async function text(p) {
   if (p.id.startsWith('tc-')) return body(await ask(p.url, { as: 'text' }));
   const w = await ask(`https://api.openalex.org/works/${p.id}?select=doi,abstract_inverted_index`);
   return p.basis === 'whole article' ? body(await ask(p.url, { as: 'text' })) : words(w);

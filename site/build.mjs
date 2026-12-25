@@ -30,6 +30,7 @@ import {
   tabs,
   evidenceShort,
   gauge,
+  jobDial,
   proofs,
   topFacts,
   experts,
@@ -111,7 +112,7 @@ const base = {
 const brief = (sphere) =>
   d.items
     .filter((i) => i.sphere === sphere && !i.old)
-    .map(({ side, second, text, url, src, date, paid }) => ({ side, second, text, url, src, date, paid }));
+    .map(({ side, second, text, url, src, date, paid, free }) => ({ side, second, text, url, src, date, paid, free }));
 const forFront = {
   ...base,
   score: +d.score.toFixed(1),
@@ -120,7 +121,13 @@ const forFront = {
   eras: Object.fromEntries(d.releases.map((r) => [(trial ? 'test-' : '') + r.id, r.name])),
   people: { yes: p.yes, no: p.no, unsure: p.unsure },
   house,
-  lists: { experts: brief('experts') },
+  lists: {
+    experts: brief('experts'),
+    news: [
+      ...brief('news'),
+      ...(d.news?.waiting || []).map(({ text, url, src, date }) => ({ side: 'wait', text, url, src, date })),
+    ],
+  },
 };
 const forMath = {
   ...base,
@@ -130,7 +137,13 @@ const forMath = {
   polls: d.polls,
   press: d.press,
   shots,
-  lists: { experts: brief('experts') },
+  lists: {
+    experts: brief('experts'),
+    news: [
+      ...brief('news'),
+      ...(d.news?.waiting || []).map(({ text, url, src, date }) => ({ side: 'wait', text, url, src, date })),
+    ],
+  },
   ...(preview ? { csv: table.replace(/^\ufeff/, '') } : {}),
 };
 const pictures = preview
@@ -207,6 +220,7 @@ const fill = {
         `<li><div class="top"><i class="chip ${h.side}">${side[h.side]}</i></div><q>${esc(h.text)}</q><small><a href="${esc(h.url)}">${esc(h.who)}</a></small></li>`,
     )
     .join(''),
+  JOB: jobDial(d, math),
   THREE: three(d),
   WORKING: working(d),
   RULE: rule(d),

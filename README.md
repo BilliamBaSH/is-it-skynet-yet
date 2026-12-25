@@ -5,7 +5,7 @@
 <a href="https://is-it-skynet-yet.pages.dev">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/front-page-dark.png">
-  <img src="docs/front-page-light.png" width="812" alt="The front page on December 25, 2026. The big word is “Not right now.” and the score is 8.5 out of 100, from a poll at 17.0 and experts at 0.0.">
+  <img src="docs/front-page-light.png" width="812" alt="The front page on December 25, 2026. The big word is “Not right now.” Under it, one dial says how much people think AI is conscious, 8.5 out of 100, and the other says how big a job it can do, 40 hours.">
 </picture>
 </a>
 
@@ -19,15 +19,19 @@ This is a student project. Claude, an AI made by Anthropic, wrote the code and m
 |---|---|---|---|---|
 | A poll of 1,344 US adults | 17% | 35% | 48% | Half the score |
 | 30 papers and essays by experts, from the last 90 days | 0% | 47% | 53% | Half the score |
+| 5 papers and essays on whether superintelligence is here | 0% | 0% | 100% | Not until there are 10 |
 | ChatGPT, Claude and Gemini, asked 3 times each | | | | Shown, never counted |
 
 The score is the average of the two yes numbers, so 17 and 0 make 8.5. Each word covers 20 points, and anything under 20 is "Not right now."
+
+There's a second dial for what AI can do. METR, a group that tests AI, found the best one finishes a 40-hour computer job about half the time. Being good at work doesn't mean it's awake, so that number never touches the score.
 
 ## What's weak about it
 
 - **The average is made up.** Nothing in statistics says a poll and a pile of papers should each get half. The site works it out eight other ways and shows you all of them.
 - **AIs sorted the experts.** Claude and Astra, an AI made by OpenAI, each read the pieces without seeing the other's answers. They read the summary for most of them, not the whole paper. No person has checked their work.
 - **The words don't match.** The poll asks about "sentient" and most experts write about "conscious." Philosophers don't treat those as the same thing.
+- **Superintelligence is in there because of me.** I think arguing about whether it's here is arguing about consciousness. Plenty of people would say something can be smarter than us and still feel nothing.
 - **The experts picked themselves.** These are people who chose to write about it, in English, somewhere free to read. That isn't what experts think in general.
 
 The rest is under [Check our math](https://is-it-skynet-yet.pages.dev/math.html). Every change to the method since the first version, and what it did to the score, is in [`math/data/method.json`](math/data/method.json).
@@ -40,7 +44,7 @@ The rest is under [Check our math](https://is-it-skynet-yet.pages.dev/math.html)
 
 | Folder | What it does |
 |---|---|
-| [`math/`](math/README.md) | Finds the expert pieces, keeps the polls, and works out the score |
+| [`math/`](math/README.md) | Finds the expert and superintelligence pieces, keeps the polls, and works out the score |
 | [`site/`](site/README.md) | The two pages, the votes and the arguments |
 | [`contract/`](contract/check.mjs) | Checks the one file that passes between them, `math/out/results.json` |
 | [`dataset/`](dataset/README.md) | The list of papers |

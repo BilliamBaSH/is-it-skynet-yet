@@ -1,7 +1,22 @@
 {
- "version": "0.8",
+ "version": "0.9.2",
  "date": "2026-12-25",
  "changes": [
+  {
+   "version": "0.9.2",
+   "date": "2026-12-25",
+   "what": "Free papers and essays about superintelligence can count now, next to the news. The news outlets don’t let AIs read their articles, so this gives Claude and Astra something they’re allowed to read. It uses the same author check as my experts. The first search found 237, and 21 passed. Claude and Astra both found an answer in 5 of them, and all 5 say it isn’t here yet. The group needs 10, so it doesn’t count yet. The score and the word stayed the same."
+  },
+  {
+   "version": "0.9.1",
+   "date": "2026-12-25",
+   "what": "A superintelligence headline only gets an article in the door now. It doesn’t count as anything until somebody reads it and says if it claims superintelligence is here now, isn’t, or can’t be told. I changed it the same morning because counting every one as a yes meant that group could never say no. The 3 headlines so far are from an outlet that doesn’t let AIs read its articles, so they’re waiting. The score and the word stayed the same."
+  },
+  {
+   "version": "0.9",
+   "date": "2026-12-25",
+   "what": "News about superintelligence can count now, and every headline counts as a yes. That was my call. I think talk about super AI is talk about consciousness, even when the article never says so. It works like the other groups, so it sits out until there are 10. There were 3 when I added it, so the score stayed at 8.5 and so did the word. Once it counts, it can only push the score up."
+  },
   {
    "version": "0.8",
    "date": "2026-12-25",
@@ -55,6 +70,10 @@
   {
    "what": "The sorting",
    "why": "An AI reads the summary of each paper, not all of it. It could have blind spots, and some pieces are about the company that made it. No person has checked a single one."
+  },
+  {
+   "what": "The superintelligence group",
+   "why": "It goes by whether an article or paper says superintelligence is here now. I treat that as the same question as whether AI is conscious, and that’s my view. Plenty of people split them up: being smarter than us is one thing and feeling something is another. Most of the papers are by people who study AI, so some of them can count here and with the experts too."
   },
   {
    "what": "The cutoffs",

@@ -55,6 +55,36 @@ The first one looks for new pieces. `--words` prints the ones that reader hasn't
 - **A day was missed:** nothing to fix. The search always covers the whole 90 days.
 - **Merge to `main` at most once a day.** Every merge publishes the site.
 
+## News about superintelligence
+
+This one is my rule, from Dec 25, 2026. It's in `data/super-news.json`, with the outlets and the list. I treat "is superintelligence here?" as the same question as "is AI conscious?", and the page always says that's my view.
+
+1. **The headline only gets an article in the door.** Add every one that fits the rule, not just the good ones, with its real headline, date and link. Never pick an answer from the headline.
+2. **Then somebody reads the article.** Does it say superintelligence is here now?
+
+| Side | When |
+|---|---|
+| `yes` | It says superintelligence is here now |
+| `no` | It says not yet, never, or that it's hype |
+| `unsure` | It says nobody can tell, or it goes both ways |
+| `none` | It never says. It's saved and not counted |
+
+The answer can be plain or clearly implied. Writing about it as something that may come one day is a `no`, because that means not yet. Using the word without placing it now or later is a `none`. A tool for one field, like "medical superintelligence," is `off`, unless the piece also answers for AI in general. Go by what's in front of you, and don't guess from a title.
+
+3. **Check the outlet's terms first.** If they don't let AIs read its articles, don't open it. A person reads it, or it waits. If they do, Claude and Astra each read it alone and each one's answer is worth half.
+
+Save an answer on the article in `list`: `"calls": { "claude": { "side": "no", "why": "Says it's years away." }, "astra": { ... } }`, or `"calls": { "person": { ... } }` when a person read it. A person's answer counts by itself.
+
+**Free papers and essays** are in too. `node math/super.mjs` finds them, with the same sources and the same author check as the expert pieces, when the title or address says "superintelligence" or "superintelligent." They're in `data/super-pieces.json`. Each person counts once, with their latest one. Claude and Astra both read them by the table above:
+
+```
+node math/super.mjs
+node math/super.mjs --words claude
+node math/super.mjs --add claude read.json
+```
+
+The group sits out until 10 have been read. If that would change the big word, stop there. A person looks at it before it goes up.
+
 ## Sorting the big list of papers
 
 `dataset/papers.csv` is the long list, and `data/paper-labels.json` keeps what each AI called a paper, with the same five answers. It's a quick read of the title and a line or two of the summary. It never feeds the score.

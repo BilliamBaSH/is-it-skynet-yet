@@ -104,6 +104,11 @@
    }
   ]
  },
+ "pace": {
+  "months": 3.61,
+  "low": 2.08,
+  "high": 4.94
+ },
  "aside": "It also says today’s best public models reach up to 27 hours on just the tasks a computer can grade.",
  "catch": "METR changed its test twice and Claude joined the results. GPT-3.5 is from the first version, GPT-6 Astra is from a blend with the newest, and the rest are from the one between. Claude Mythos Preview is left out, because METR could only say “likely at least 16 hours.”",
  "report": "METR’s November update"

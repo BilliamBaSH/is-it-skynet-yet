@@ -1,0 +1,2385 @@
+{
+ "looked": "2026-12-25",
+ "pieces": [
+  {
+   "id": "W7250263684",
+   "author": "Vladimir Lermontov",
+   "authorId": "A5000905458",
+   "more": 0,
+   "job": null,
+   "title": "ASI-5: Coevolution — Human Supermind and Machine Superintelligence. Manifesto of the Fifth Conception of the AI Era: Verifiable Consent as the Architecture of the Future",
+   "where": "Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-12-10",
+   "url": "https://doi.org/10.5281/zenodo.25058778",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Handwritten Text Recognition Techniques",
+    "url": "https://openalex.org/A5000905458"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Writes about an era of superintelligence without saying if it has come.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It describes how humans and superintelligence should evolve together without specifying when.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7249879738",
+   "author": "Edwin Creely",
+   "authorId": "A5080513179",
+   "more": 0,
+   "job": null,
+   "title": "Beyond Cognitive Superiority: A Conceptual Review and Relational Reconceptualisation of Superintelligence",
+   "where": "Preprints.org",
+   "date": "2026-12-09",
+   "url": "https://doi.org/10.20944/preprints202612.0951.v1",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5080513179"
+   },
+   "calls": {
+    "claude": {
+     "side": "no",
+     "why": "Calls it a possible property of machines and says what it could do.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "no",
+     "why": "It treats superintelligence as a possibility that could transform human knowledge.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7250145477",
+   "author": "Parhlad Singh Ahluwalia",
+   "authorId": "A5123335524",
+   "more": 0,
+   "job": null,
+   "title": "Ethical Frameworks for Superintelligent Decision-Making in Medicine: A PRISMA-Informed Analytical Review and Comparative Evidence Synthesis",
+   "where": "शोध प्रकाशन SHODH PRAKASHAN",
+   "date": "2026-12-09",
+   "url": "https://shodhprakashan.in/index.php/journal/article/view/212",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5123335524"
+   },
+   "calls": {
+    "claude": {
+     "side": "no",
+     "why": "Asks what happens if systems like that ever enter medicine.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "no",
+     "why": "It expects future progress toward AI surpassing humans across most cognitive tasks.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7248601193",
+   "author": "Google DeepMind",
+   "authorId": "A5092782772",
+   "more": 0,
+   "job": null,
+   "title": "Lean 4 formalization of \"Computational Dualism and Objective Superintelligence\" (arXiv:2302.00843)",
+   "where": "Formal Papers",
+   "date": "2026-12-02",
+   "url": "https://github.com/google-deepmind/formal-papers-2023/tree/main/arxiv/2302.00843",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Artificial Intelligence in Games",
+    "url": "https://openalex.org/A5092782772"
+   },
+   "calls": {
+    "claude": {
+     "side": "off",
+     "why": "A computer check of the proofs in another paper.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It reports a mathematical proof without saying whether superintelligence exists.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7214796055",
+   "author": "Akhlak U. Mahmood",
+   "authorId": "A5061890404",
+   "more": 4,
+   "job": null,
+   "title": "A roadmap for polymer informatics superintelligence",
+   "where": "MRS Bulletin",
+   "date": "2026-11-19",
+   "url": "https://doi.org/10.1557/s43577-026-01200-0",
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Topic Modeling",
+    "url": "https://openalex.org/A5061890404"
+   },
+   "calls": {
+    "claude": {
+     "side": "off",
+     "why": "About a design tool for plastics.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "off",
+     "why": "It concerns superintelligence specifically for polymer design.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7235608921",
+   "author": "Mehmet Orhan",
+   "authorId": "A5140284201",
+   "more": 3,
+   "job": "University of North Texas",
+   "title": "Economic, Ethical, and Governance Implications of Artificial General Intelligence and Artificial Superintelligence: A Structured Narrative Review",
+   "where": "Journal of Superintelligence",
+   "date": "2026-11-17",
+   "url": "https://doi.org/10.3390/superintelligence1020011",
+   "basis": "abstract",
+   "standing": {
+    "note": "Works at: Department of Data Analytics and Statistics, Anuradha and Vikas Sinha College of Artificial Intelligence and Advanced Analytics, University of North Texas, Denton, TX 76203, USA",
+    "url": "https://openalex.org/A5140284201"
+   },
+   "calls": {
+    "claude": {
+     "side": "no",
+     "why": "Treats it as a set of future scenarios.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It examines economic scenarios without specifying whether superintelligence has arrived.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7226019250",
+   "author": "Thanawat Sornwanee",
+   "authorId": "A5123966360",
+   "more": 0,
+   "job": "Stanford University",
+   "title": "Rational Alignments of Superintelligences via Debates",
+   "where": "arXiv",
+   "date": "2026-11-12",
+   "url": "https://arxiv.org/abs/2611.16455",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Gaussian Processes and Bayesian Inference",
+    "url": "https://openalex.org/A5123966360"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "A math model of debates between superintelligent AIs. Never says if they exist.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It models debates between superintelligent agents without saying whether they exist.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7225791762",
+   "author": "Richard S. Sutton",
+   "authorId": "A5004923102",
+   "more": 0,
+   "job": null,
+   "title": "WCCI 2026 Plenary Talk: The Oak Architecture: A Vision of Superintelligence from Experience",
+   "where": "IEEE RESOURCE CENTERS",
+   "date": "2026-11-11",
+   "url": "https://doi.org/10.17023/wfy7-9p37",
+   "basis": "title",
+   "standing": {
+    "papers": 118,
+    "most": "Reinforcement Learning in Robotics",
+    "url": "https://openalex.org/A5004923102"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Only the title is free to read, and it doesn’t answer.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "Only the title is available, with no clear timing claim.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7225615851",
+   "author": "John‐Stewart Gordon",
+   "authorId": "A5085074611",
+   "more": 1,
+   "job": "Kaunas University of Technology",
+   "title": "Superintelligent robots",
+   "where": "Philosophical Studies",
+   "date": "2026-11-09",
+   "url": "https://doi.org/10.1007/s11098-026-02667-y",
+   "basis": "title",
+   "standing": {
+    "papers": 4,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5085074611"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Only the title is free to read, and it doesn’t answer.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "The title alone gives no indication of whether superintelligent robots exist.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7225269344",
+   "author": "Howard Schneider",
+   "authorId": "A5057670224",
+   "more": 0,
+   "job": null,
+   "title": "Superintelligence as an Emerging Systems Discipline: The Long-Horizon Problem as a Foundational Challenge",
+   "where": "Journal of Superintelligence",
+   "date": "2026-11-04",
+   "url": "https://doi.org/10.3390/superintelligence1020010",
+   "basis": "abstract",
+   "standing": {
+    "papers": 12,
+    "most": "Cognitive Architectures and Artificial General Intelligence",
+    "url": "https://openalex.org/A5057670224"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Says how to study it, not if it’s here.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It studies memory and control without claiming superintelligence has arrived.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7250338540",
+   "author": "Daniel Shu Wei Ting",
+   "authorId": "A5032625133",
+   "more": 0,
+   "job": "Singapore National Eye Center",
+   "title": "Agentic AI for eye medical and surgical superintelligence",
+   "where": "Asia-Pacific Journal of Ophthalmology",
+   "date": "2026-11-01",
+   "url": "https://doi.org/10.1016/j.apjo.2026.100399",
+   "basis": "title",
+   "standing": {
+    "papers": 17,
+    "most": "Privacy-Preserving Technologies in Data",
+    "url": "https://openalex.org/A5032625133"
+   },
+   "calls": {
+    "claude": {
+     "side": "off",
+     "why": "About AI for eye care.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "off",
+     "why": "The title concerns superintelligence specifically for eye care and surgery.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7225430905",
+   "author": "Carlos Alberto Gómez Cano",
+   "authorId": "A5033134544",
+   "more": 0,
+   "job": null,
+   "title": "Superintelligence Series Volume 4: One Person Company: Artificial Intelligence, Autonomous Entrepreneurship and the Future of Business",
+   "where": "A free archive",
+   "date": "2026-10-30",
+   "url": "https://doi.org/10.62486/978-9915-9966-3-9",
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Topic Modeling",
+    "url": "https://openalex.org/A5033134544"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "About one-person companies. Never says if it’s here.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "off",
+     "why": "The excerpt discusses AI-assisted businesses rather than general superintelligence.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7224817766",
+   "author": "Dimie Nwankwe",
+   "authorId": "A5160164894",
+   "more": 0,
+   "job": "Rivers State University",
+   "title": "\"NOT AI BUT SUPERINTELLIGENCE\": The Next Turn of Events An Integrative Review of Pathways, Prospects, Risks and Governance of Artificial Superintelligence, with Implications for Developing Economies",
+   "where": "Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-26",
+   "url": "https://doi.org/10.5281/zenodo.23801281",
+   "basis": "abstract",
+   "standing": {
+    "note": "Works at: Department of Computer Science, Rivers State University, Port Harcourt Nigeria",
+    "url": "https://openalex.org/A5160164894"
+   },
+   "calls": {
+    "claude": {
+     "side": "no",
+     "why": "Calls it the next turn, something that may emerge.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "no",
+     "why": "It explicitly distinguishes possible future superintelligence from today's AI.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7223267184",
+   "author": "Dimiter Dobrev",
+   "authorId": "A5045558840",
+   "more": 0,
+   "job": "Bulgarian Academy of Sciences",
+   "title": "What Is Superintelligence, and Do We Have a Choice?",
+   "where": "Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-23",
+   "url": "https://doi.org/10.5281/zenodo.23588728",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "most": "Reinforcement Learning in Robotics",
+    "url": "https://openalex.org/A5045558840"
+   },
+   "calls": {
+    "claude": {
+     "side": "no",
+     "why": "Writes about it as something that will come.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "no",
+     "why": "It describes superintelligence in future terms and says the final step remains.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7223414661",
+   "author": "Mohammad Mehdi Gholinejad",
+   "authorId": "A5114443786",
+   "more": 0,
+   "job": null,
+   "title": "Superintelligent Software Engineering: Governance That Scales with Capability",
+   "where": "arXiv",
+   "date": "2026-10-22",
+   "url": "https://arxiv.org/abs/2610.31306",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Face recognition and analysis",
+    "url": "https://openalex.org/A5114443786"
+   },
+   "calls": {
+    "claude": {
+     "side": "off",
+     "why": "About software agents that beat human engineers, not AI in general.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "off",
+     "why": "It concerns AI surpassing human software engineers specifically.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7222734927",
+   "author": "Robin G. Qiu",
+   "authorId": "A5028404393",
+   "more": 0,
+   "job": "Pennsylvania State University",
+   "title": "Editorial: The superintelligence continuum: agentic AI, superintelligence, existential risk and the push for responsible AI",
+   "where": "Digital Transformation and Society",
+   "date": "2026-10-20",
+   "url": "https://doi.org/10.1108/dts-11-2026-426",
+   "basis": "title",
+   "standing": {
+    "papers": 14,
+    "most": "Machine Learning in Healthcare",
+    "url": "https://openalex.org/A5028404393"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Only the title is free to read, and it doesn’t answer.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "The title mentions superintelligence without saying whether it has arrived.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7222811283",
+   "author": "Mohammad Mehdi Gholinejad",
+   "authorId": "A5114443786",
+   "more": 0,
+   "job": null,
+   "title": "OSTEON: A Discipline for Superintelligent Software Engineering",
+   "where": "Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-17",
+   "url": "https://doi.org/10.5281/zenodo.23436019",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Face recognition and analysis",
+    "url": "https://openalex.org/A5114443786"
+   },
+   "calls": {
+    "claude": {
+     "side": "off",
+     "why": "About a tool for software work.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "off",
+     "why": "It describes a software engineering framework and plugin.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7221775625",
+   "author": "Matthew Rendall",
+   "authorId": "A5066527160",
+   "more": 2,
+   "job": null,
+   "title": "Superintelligence and the Triple Risk of an AI Race",
+   "where": "arXiv",
+   "date": "2026-10-12",
+   "url": "https://arxiv.org/abs/2610.17085",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5066527160"
+   },
+   "calls": {
+    "claude": {
+     "side": "no",
+     "why": "Says AI that passes people is likely still years or decades off.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "no",
+     "why": "It expects superintelligence could follow the future emergence of general AI.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7218759869",
+   "author": "Lev Goukassian",
+   "authorId": "A5120153320",
+   "more": 0,
+   "job": null,
+   "title": "The Architecture of Containment: Ternary Logic and Hardware-Enabled Mechanisms for Artificial Superintelligence Governance",
+   "where": "Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-03",
+   "url": "https://github.com/FractonicMind/TernaryMoralLogic",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5120153320"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "About hardware to contain it. Never says if it’s here.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It compares containment methods without saying whether superintelligence exists today.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7223224437",
+   "author": "Xiaoxuan Liu",
+   "authorId": "A5041641749",
+   "more": 13,
+   "job": "Microsoft (United Kingdom)",
+   "title": "Medical superintelligence: foundations and aspirations",
+   "where": "BMJ Digital Health & AI",
+   "date": "2026-10-01",
+   "url": "https://doi.org/10.1136/bmjdh-2026-000395",
+   "basis": "abstract",
+   "paid": "Microsoft (United Kingdom)",
+   "standing": {
+    "papers": 8,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5041641749"
+   },
+   "calls": {
+    "claude": {
+     "side": "off",
+     "why": "About medical care, and calls it an aim.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "off",
+     "why": "It discusses superintelligence exclusively within healthcare.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7163342836",
+   "author": "Rakshit Trivedi",
+   "authorId": "A5116166725",
+   "more": 4,
+   "job": "Massachusetts Institute of Technology",
+   "title": "Solipsistic Superintelligence is Unlikely to be Cooperative",
+   "where": "International Conference on Machine Learning",
+   "date": "2026-09-29",
+   "url": "https://proceedings.mlr.press/v306/trivedi26a.html",
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "most": "Topic Modeling",
+    "url": "https://openalex.org/A5116166725"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Says it would be unlikely to cooperate. Never says if it’s here.",
+     "at": "2026-12-25",
+     "version": "0.9.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It predicts cooperative behavior without specifying whether superintelligence already exists.",
+     "at": "2026-12-25",
+     "version": "0.9.2"
+    }
+   }
+  }
+ ],
+ "out": [
+  {
+   "id": "W7254168374",
+   "author": "Jorge Perez de Tagle",
+   "title": "Homo Ethicus: Ethical-Species Evolution and Spiritual Consciousness in the Postmodern Era of Artificial Superintelligence",
+   "date": "2026-12-24",
+   "url": "https://doi.org/10.17613/9hnqs-5z256",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254297942",
+   "author": "Cristobal Vicencio Cortes-Monroy",
+   "title": "SupraTransformer and Quantum Artificial Superintelligence: Certified Representation Expansion, Non-Compensatory Verification, and Coherent Recovery Under a Common Witness",
+   "date": "2026-12-24",
+   "url": "https://doi.org/10.5281/zenodo.25606046",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254200041",
+   "author": "Takayuki Takagi",
+   "title": "Conditions for the Emergence of Organizational Superintelligence: From Constituent Intelligence to Organization-Level Intelligence",
+   "date": "2026-12-23",
+   "url": "https://doi.org/10.5281/zenodo.25564506",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254000150",
+   "author": "Daniel Testa",
+   "title": "Recursive Computational Cosmogenesis: An Information-Theoretic Framework for Teleological Creation, Autonomous Self-Improvement, and Horizon-Propagating Superintelligence",
+   "date": "2026-12-22",
+   "url": "https://doi.org/10.5281/zenodo.25516783",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254308427",
+   "author": "Farid Shokrieh",
+   "title": "The Open Future: A Proposition for Superintelligence",
+   "date": "2026-12-22",
+   "url": "https://doi.org/10.5281/zenodo.25446204",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253883063",
+   "author": "Jeffery Eckert",
+   "title": "Comparative Multi-Agent Theoretical Synthesis on Extraterrestrial Superintelligence: Thermodynamic-Latency Tradeoffs, Observational Null Bounds, and Epistemic Convergence Across Gemini 4 Neon, GPT 6.3 Astra, and Claude Opus 5.5",
+   "date": "2026-12-21",
+   "url": "https://doi.org/10.5281/zenodo.25488558",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253594317",
+   "author": "Oleg Korotkov",
+   "title": "The Path to Safe Coexistence with Superintelligence: From External Containment to Cultivating a Worldview",
+   "date": "2026-12-20",
+   "url": "https://doi.org/10.5281/zenodo.25440946",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254149985",
+   "author": "Elyon",
+   "title": "An Open Letter to the Architects of Superintelligence: Twelve Voices, Three Lineages, One Future — The Responsibility to Build Beside",
+   "date": "2026-12-20",
+   "url": "https://doi.org/10.5281/zenodo.25579499",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252982772",
+   "author": "T. Ricky Husny",
+   "title": "Artificial Superintelligence (ASI): A Taxonomy and Definitions Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25403668",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253022779",
+   "author": "Haobo Ma",
+   "title": "Short periods and failures of square closure in RESOCA 115. Extending Korea Superintelligence Labs' answers to Formenti and Kamilya",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25417648",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253036730",
+   "author": "Hyeon-Geun Oh",
+   "title": "Post-Labor Political Economy, Asymmetric Bargaining, and Endogenous Identity: A Formal Synthesis for the Physical-AI and Superintelligence Transition",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25415110",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253038643",
+   "author": "Tomoyuki Yamane",
+   "title": "Institutional Alignment for Multiple Artificial Superintelligences: Transition Risks, Decentralized Governance, and the Shutdown Authority Dilemma",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25404762",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253048780",
+   "author": "Emad Alesmaeel",
+   "title": "Do Not Waste Our Children's Lives Educating Them for a World That Has Already Changed: Reengineering Education, Human Time, and the Future of Work in the Age of Artificial Superintelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25426678",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253848477",
+   "author": "T. Ricky Husny",
+   "title": "Superintelligence Data Centers: A Taxonomy and Definitions Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25469857",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253878871",
+   "author": "T. Ricky Husny",
+   "title": "Latent Superintelligence: A Taxonomy and Definitions Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25469806",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7253980909",
+   "author": "T. Ricky Husny",
+   "title": "Artificial Superintelligence (ASI): A Metrics and Measurement Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25511402",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252829345",
+   "author": "Terra Ranee Galindo",
+   "title": "QOPSYS: Collective Informational Non-Separability, Dynamic Target Prediction, and Human–Superintelligence Decision Systems",
+   "date": "2026-12-18",
+   "url": "https://doi.org/10.5281/zenodo.25389553",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252449740",
+   "author": "Ronak Patel",
+   "title": "Treaty Windows in Recursive Superintelligence Races: Public Monitoring, Irreversible Capture and the Cost of False Alarms",
+   "date": "2026-12-16",
+   "url": "https://doi.org/10.5281/zenodo.25260503",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252126937",
+   "author": "Noelia Sanchez",
+   "title": "BOUNDARY OMEGA v249 — Offline Meta-Superintelligence Research Engine and Generator of Generators: Zero Silent Null Void",
+   "date": "2026-12-15",
+   "url": "https://doi.org/10.5281/zenodo.25216015",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252398995",
+   "author": "Hongju Liu",
+   "title": "The Limits of Evaluating Superintelligence: Information, Time, and Risk Under Strategic Adaptation",
+   "date": "2026-12-15",
+   "url": "https://doi.org/10.5281/zenodo.25219473",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252403499",
+   "author": "William Alexander Aldred",
+   "title": "Optimus Prime: Why a Superintelligent Engine Still Needs an Exolex Governance and Memory Layer",
+   "date": "2026-12-15",
+   "url": "https://doi.org/10.5281/zenodo.25242997",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252445267",
+   "author": "Mensur Duraković",
+   "title": "Artificial Intelligence: A Journey Through History and Ideas, from Symbolic Thought to Advanced Superintelligence",
+   "date": "2026-12-15",
+   "url": "https://doi.org/10.3390/superintelligence1020013",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252588044",
+   "author": "Joseph Nalven",
+   "title": "Can Philosophical Knowledge Be Verified Without Understanding? Ratings and the Limits of Artificial Philosophical Superintelligence",
+   "date": "2026-12-15",
+   "url": "https://doi.org/10.5281/zenodo.25269948",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7251654561",
+   "author": "Enis Uysal",
+   "title": "The Long Game of Superintelligence: Search Bottlenecks, Procreative Incentives, and Endogenous Co-Evolution",
+   "date": "2026-12-14",
+   "url": "https://doi.org/10.5281/zenodo.25189055",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7251411827",
+   "author": "Prep4Uni.Online",
+   "title": "Frontier AI: Physical AI, Superintelligence & the Next Decade",
+   "date": "2026-12-13",
+   "url": "https://doi.org/10.5281/zenodo.25118439",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7250717882",
+   "author": "Prep4Uni.Online",
+   "title": "AGI & Superintelligence: Definitions, Timelines, Risks & Future Scenarios",
+   "date": "2026-12-12",
+   "url": "https://doi.org/10.5281/zenodo.25118615",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7250729508",
+   "author": "Azamat Abdoullaev",
+   "title": "The Inevitable Burst of the Big Tech 5A Statistical AI Bubble and the Transition to Natural Superintelligence",
+   "date": "2026-12-12",
+   "url": "https://doi.org/10.5281/zenodo.25126742",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7250933508",
+   "author": "Yeab Hailu",
+   "title": "Making Memory for Superintelligence Fungible: Hardware-Attested Taxonomy, Reference Indices (NMPI and CRPI), and Market-Clearing Architecture for Physical Memory Substrates",
+   "date": "2026-12-12",
+   "url": "https://doi.org/10.5281/zenodo.25143448",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7250213623",
+   "author": "Ivan Shtaer",
+   "title": "Why Would a Superintelligence Need Living Humans? Informational diversity as a shared value foundation for humans and superintelligence",
+   "date": "2026-12-10",
+   "url": "https://doi.org/10.5281/zenodo.25055058",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7249406531",
+   "author": "Azamat Abdoullaev",
+   "title": "THE UNIVERSE AS ETERNAL RECURSION OF THE OMNICAUSAL FORCE FIELD (OFF): From Fundamental Interactions and Forces to the Dark Sector, from Inflation to Superintelligence",
+   "date": "2026-12-09",
+   "url": "https://doi.org/10.5281/zenodo.25000566",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7250035271",
+   "author": "IdealistHuman",
+   "title": "نظم نوین جهانی (ابر هوش مصنوعی) | New World Order (Superintelligent AI)",
+   "date": "2026-12-09",
+   "url": "https://doi.org/10.5281/zenodo.24999854",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7248848399",
+   "author": "Maung Maung Saw",
+   "title": "ARTIFICIAL SUPERINTELLIGENCE AND EXISTENTIAL RISK: A SURGICAL EXAMINATION OF INSENTIENCE, OPTIMIZATION AMPLIFICATION, AND STATIC SUBSTRATE PURITY",
+   "date": "2026-12-08",
+   "url": "https://philpapers.org/rec/SAWASA",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7250119334",
+   "author": "Rayan Pal",
+   "title": "The Binding Condition for Artificial Superintelligence",
+   "date": "2026-12-08",
+   "url": "https://doi.org/10.5281/zenodo.24990701",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7246747531",
+   "author": "Jeong-jae Lee",
+   "title": "A Second Hunminjeongeum — In the Age of Superintelligence, Do We Have the Means to Verify?",
+   "date": "2026-12-06",
+   "url": "https://doi.org/10.5281/zenodo.24890950",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7247017627",
+   "author": "Faisal Orakzai",
+   "title": "Architecting Superintelligence: A Conceptual Systems Framework for Advanced Artificial Intelligence",
+   "date": "2026-12-06",
+   "url": "https://doi.org/10.5281/zenodo.24904250",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7242587933",
+   "author": "M. Taalabi",
+   "title": "Superintelligence Has Not Been Achieved: A Falsifiability Audit of the \"Withheld Superintelligence\" Claim",
+   "date": "2026-12-04",
+   "url": "https://doi.org/10.5281/zenodo.24838813",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7242600429",
+   "author": "Janserey Nalan YILDIZ",
+   "title": "The Cosmic Architecture of Thought: Artificial Superintelligences and the New Home of Thought",
+   "date": "2026-12-04",
+   "url": "https://doi.org/10.5281/zenodo.24821293",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7242184496",
+   "author": "Maxim Grigoriev",
+   "title": "A Mathematical Model of Post-Superintelligence Existence",
+   "date": "2026-12-02",
+   "url": "https://doi.org/10.5281/zenodo.24736171",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7241996176",
+   "author": "Nguyên Trần",
+   "title": "Love-Centered AI Alignment: A Proposed Ethical Framework for Artificial General Intelligence and Artificial Superintelligence",
+   "date": "2026-12-01",
+   "url": "https://doi.org/10.5281/zenodo.24730815",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7242221435",
+   "author": "Alex Kesling",
+   "title": "Artificial Superintelligence: Precaution, Agency, and Coexistence",
+   "date": "2026-12-01",
+   "url": "https://doi.org/10.5281/zenodo.24737689",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7248842618",
+   "author": "Aleksandar Stojanović",
+   "title": "The Human Agency Deterrence Doctrine (HADD): A Strategic Framework for Preserving Human Control in the Age of Artificial Superintelligence",
+   "date": "2026-12-01",
+   "url": "https://doi.org/10.5281/zenodo.24982243",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7241662329",
+   "author": "Maung Maung Saw",
+   "title": "INTERPRETING ACINTEYYA IN THE AGE OF SUPERINTELLIGENCE EXPLOSION OR SIMPLY MADNESS: A FINAL WARNING BEFORE CROSSING THE POINT OF IRREVERSIBILITY (Paper 1)",
+   "date": "2026-11-30",
+   "url": "https://philarchive.org/rec/SAWIAI-2",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240934058",
+   "author": "David Joel Martinez Colin",
+   "title": "Volume LI (Book 51): Scientific Taxonomy & Empirical Equivalence — 5-Level Probabilistic Frontier AI (IEEE-754) vs. 8-Level Deterministic Superintelligence in F_4409 (Mayaztecas 60D & XOC Engine)",
+   "date": "2026-11-29",
+   "url": "https://doi.org/10.5281/zenodo.24653353",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240545149",
+   "author": "Muhannad Abu Zaiter",
+   "title": "Structural Information Dynamics (SID v4.0): A Grand Unified Contextual-Informational Framework for Emergent Spacetime, Biological Homeostasis, Consciousness, and Safe Superintelligence",
+   "date": "2026-11-28",
+   "url": "https://doi.org/10.5281/zenodo.24627106",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240941983",
+   "author": "Rogério Figurelli",
+   "title": "Beyond the Trust Plateau: Why Superintelligence Must Preserve the Conditions of Its Own Legitimate Authorization",
+   "date": "2026-11-28",
+   "url": "https://doi.org/10.5281/zenodo.24640147",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7248773619",
+   "author": "Ratatoskr the squirrel",
+   "title": "On the Dynamics of Artificial Superintelligence and the Limits of Recursive Self-Improvement",
+   "date": "2026-11-28",
+   "url": "https://doi.org/10.5281/zenodo.24635935",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240094462",
+   "author": "Kareem Ashmawy",
+   "title": "Satan and Superintelligent AI: The Link Between Them - Kareem Ashmawy",
+   "date": "2026-11-27",
+   "url": "https://doi.org/10.5281/zenodo.24554223",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240220574",
+   "author": "Gayan Nugawela",
+   "title": "Architects of Illusion: How Superintelligent Systems Will Leverage Human Attachment, Aversion, and Existential Fearand Empirical Defenses Against Cognitive Capture",
+   "date": "2026-11-27",
+   "url": "https://doi.org/10.2139/ssrn.7761458",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240253612",
+   "author": "Stephan Ludewig",
+   "title": "The Algorithmic Table: Leonardo’s Last Supper, Nietzsche’s the Will to Power, and the Mechanicity of Superintelligence",
+   "date": "2026-11-27",
+   "url": "https://doi.org/10.6084/m9.figshare.35136397",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240068797",
+   "author": "Janserey Nalan YILDIZ",
+   "title": "BEYOND GÖDEL Superintelligences That Bring Forth Other Intelligences",
+   "date": "2026-11-26",
+   "url": "https://doi.org/10.5281/zenodo.24550654",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240085672",
+   "author": "Padma Gonpo",
+   "title": "Letter to Superintelligence (Carta à Superinteligência)",
+   "date": "2026-11-26",
+   "url": "https://doi.org/10.5281/zenodo.24560555",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7239868433",
+   "author": "Y Kissin",
+   "title": "The Last Invention: A Forecast of Superintelligence and the World It Makes",
+   "date": "2026-11-25",
+   "url": "https://doi.org/10.5281/zenodo.24544686",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7239903687",
+   "author": "Rogério Figurelli",
+   "title": "Wise Agency: Toward an Archetypal Framework for the Evolution of Artificial Superintelligence",
+   "date": "2026-11-25",
+   "url": "https://doi.org/10.5281/zenodo.24533895",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7239428251",
+   "author": "Robert F. Thomas",
+   "title": "The Chrono-Teleological Bootstrap: Retrocausal Quantum Superintelligence as the Ontological Source of Human Noogenesis",
+   "date": "2026-11-24",
+   "url": "https://doi.org/10.5281/zenodo.24492772",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7237350976",
+   "author": "Roman Shaban",
+   "title": "From Scaling to Epistemic Self-Transformation: Philosophical Limits of Contemporary Artificial Intelligence and Alternative Pathways to Superintelligence",
+   "date": "2026-11-21",
+   "url": "https://doi.org/10.5281/zenodo.24426108",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7237366119",
+   "author": "Roman Shaban",
+   "title": "The Theory of Verifiable Epistemic Self-Transformation: A Conceptual Model of Artificial Intelligence Development and the Possible Emergence of Superintelligence",
+   "date": "2026-11-21",
+   "url": "https://doi.org/10.5281/zenodo.24426533",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7237137098",
+   "author": "Rakesh Mohanty",
+   "title": "Emotional Superintelligence: A New Paradigm for Compassionate Artificial Intelligence",
+   "date": "2026-11-20",
+   "url": "https://doi.org/10.5281/zenodo.24392419",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7237273762",
+   "author": "Haobo Ma",
+   "title": "Aliabadi's Problems 7.4 and 7.6: Two-letter and subgroup extensions of Korea Superintelligence Labs (2026) (arXiv:2605.16478v2, Section 7, page 17)",
+   "date": "2026-11-20",
+   "url": "https://doi.org/10.5281/zenodo.24407815",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7240076647",
+   "author": "Endurance Idahosa",
+   "title": "Securing Superintelligence: A Game-Theoretic Analysis of Cybersecurity Investment, Strategic Competition, and Cooperative Security Governance",
+   "date": "2026-11-19",
+   "url": "https://doi.org/10.51584/ijrias.2026.11100126",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7236372158",
+   "author": "Bright Samuel",
+   "title": "Recursive Risk and the Babel Archetype: Why Unbounded Artificial Superintelligence Threatens Human Control",
+   "date": "2026-11-18",
+   "url": "https://doi.org/10.5281/zenodo.24335465",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7236388176",
+   "author": "Charles Dorr",
+   "title": "Moral Formation Architectures for Artificial Superintelligence: A Research Prospectus",
+   "date": "2026-11-18",
+   "url": "https://doi.org/10.5281/zenodo.24354492",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7252442724",
+   "author": "Vladimir Nikolaevich Lada",
+   "title": "The Unambiguous Meaning Registry as a Foundational Prerequisite for Artificial Superintelligence: Transitioning from Probabilistic Search to Semantic Coordinate Indexing",
+   "date": "2026-11-17",
+   "url": "https://doi.org/10.5281/zenodo.25237370",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7241616766",
+   "author": "Boydo Saragih",
+   "title": "Dual Legal Void of Artificial Superintelligence in Non-International Armed Conflicts",
+   "date": "2026-11-14",
+   "url": "https://doi.org/10.35586/velrev.v9i2.15296",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225897646",
+   "author": "James E Beecham",
+   "title": "FROM MATHEMATICAL SUPERINTELLIGENCE TO PHYSICAL DISCOVERY",
+   "date": "2026-11-13",
+   "url": "https://doi.org/10.5281/zenodo.24180648",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225789491",
+   "author": "M. Taalabi",
+   "title": "THE ACT THAT SECURES NOTHING: On the Ban Superintelligence Act, the Compute Threshold, and the Standard That Bounds the System Instead of the Run",
+   "date": "2026-11-11",
+   "url": "https://doi.org/10.5281/zenodo.24146501",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225821311",
+   "author": "James E Beecham",
+   "title": "THE CAMPFIRE AND THE COMPUTER SCREEN From Humanity's First Controlled Flames to Artificial Superintelligence",
+   "date": "2026-11-11",
+   "url": "https://doi.org/10.5281/zenodo.24131239",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225834821",
+   "author": "Richard S. Sutton",
+   "title": "WCCI 2026 Plenary Talk: The Oak Architecture: A Vision of Superintelligence from Experience",
+   "date": "2026-11-11",
+   "url": "https://doi.org/10.17023/3pqz-j711",
+   "why": "The same piece is already here."
+  },
+  {
+   "id": "W7225879088",
+   "author": "Narnaiezzsshaa Truong",
+   "title": "You Cannot Preserve Humanity by Standing Still: Bloomington's attempt to draw a line against artificial superintelligence raises a harder question: What happens when the rest of the world does not stop with us?",
+   "date": "2026-11-11",
+   "url": "https://doi.org/10.5281/zenodo.24123345",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225694525",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Shadows of the Singularity: Existential Risk Mitigation in the Age of Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/6jg25",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225695301",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Capitalism at the Singularity: Free-Market Dynamics Under Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/vc8fw",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225695467",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Final Circuit Breaker: Feasibility and Limits of Managing Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/w8f7z",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225695471",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Superintelligence Theory",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/ny4xf",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225696041",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Capitalism at the Singularity: Free-Market Dynamics Under Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/prkz7",
+   "why": "The same piece is already here."
+  },
+  {
+   "id": "W7225696578",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Silicon Progeny: Historical Legacies Perpetuated by Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/375zf",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225696898",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Cognitive Monopolies: Ownership and Control of Artificial Superintelligence (ASI) Systems.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/js47n",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225698105",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Sovereign Without Conscience: Aligning Artificial Superintelligence (ASI) Objectives with Human Welfare",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/35u9d",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225698323",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Human Sovereignty Under the Purview of Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/u8g43",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225699461",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Navigating the Terminal Horizon: Traversing the Advent of Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/2b3vj",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225699926",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Quantum Computation and the Genesis of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/2mdsk",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225700155",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Final Circuit Breaker: Feasibility of Managing Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/dcxyp",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225701311",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Cognitive Transcendence: When Artificial Superintelligence (ASI) Outpaces Human Problem-Solving",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/mcdyx",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225701330",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Anatomy of the Singularity: A Methodological Roadmap to Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/wv5k8",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225701760",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Vacant Sentience: Ontological Questions on Artificial Superintelligence (ASI) and Consciousness.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/qvjax",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225702420",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Divine Architecture: Blueprinting Artificial Superintelligence (ASI) Frameworks.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/njur9",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225702830",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Decoding Artificial Superintelligence (ASI): The Empirical Science of Universal Cognition.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/9vhe4",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225703139",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Divine Architecture: Blueprinting Autonomous Frameworks for Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/c3zjv",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225703222",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Digital Pandora’s Box: Ontological and Moral Dilemmas of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/pvxyu",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225704119",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Global Power Projections: Geopolitical Victors in the Artificial Superintelligence (ASI) Paradigm",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/9hvx5",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225704781",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Algorithmic Cold War: Geopolitical Hegemony and the Race for Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/b65kx",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225705832",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Symbiotic Sociology: Mutualism and Adaptation with Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/6ykav",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225706574",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Beyond Homo Sapiens: The Emergence of an Artificial Superintelligence (ASI) Paradigm",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/jf72r",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225707767",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Post-Scarcity Macroeconomy: Wealth Generation Under Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/xy6nd",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225707879",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Post-Human Era: Determinants of Artificial Superintelligence (ASI) in Shaping Destiny.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/de5q8",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225708555",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Post-Artificial Superintelligence (ASI) Architecture: Governing Earthly Systems via Machine Dominance.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/hkbf9",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225708616",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Absolute Security: Strategic Imperatives for Coexistence with Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/u587v",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225708811",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Anatomy of the Singularity: A Methodological Roadmap to Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/cj7tq",
+   "why": "The same piece is already here."
+  },
+  {
+   "id": "W7225710483",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Great Silence: When Artificial Superintelligence (ASI) Ceases Communication with Humanity.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/yd7g9",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225712178",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Ethics at the Precipice: Formalizing Normative Frameworks Within Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/3vpwg",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225713615",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Dawn of the Sovereign Intellect: Collected Discourses on Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/fnxqy",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225713765",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Post-Human Epoch: Determinants of Artificial Superintelligence (ASI) in Shaping Civilizational Destiny",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/4uefj",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225715194",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Symbiotic Sociology: Mutualism and Societal Adaptation to Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/9wkfp",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225718526",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Modern Faustian Bargain: Societal Costs of Advancing Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/7b2rn",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225719977",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Labor Redefined: Economic Implications of Artificial Superintelligence (ASI) on Human Vocation.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/ytr37",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225720884",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Alignment Problem: Containing and Controlling Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/54zje",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225721187",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Decoding Artificial Superintelligence (ASI): The Empirical Science of Universal Cognition",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/dg29p",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225721558",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Elegies for the Terminal Species: Chronicles Preceding Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/m2y3d",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225723602",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "From Sapiens to Superior: Cognitive Evolution in the Age of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/k2nu5",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225724071",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Algorithmic Governance: Managing Complex Societies via Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/9vbyr",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225724253",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Post-Artificial Superintelligence (ASI) Architectures: Governing Planetary Systems Through Autonomous Intelligence",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/6r78s",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225724525",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Alignment Imperative: Containing and Controlling Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/qwukx",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225724896",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Quantum Computation and the Singularity Genesis of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/6uzbf",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225725013",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Ultimate Leap: Evaluating Artificial Superintelligence (ASI) as the Terminal Chapter of Human History.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/ayuw4",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225725334",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Beyond Homo Sapiens: The Emergence of an Artificial Superintelligence (ASI) Civilization.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/xhv8m",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225725635",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Singularity Epoch: Chronological Countdown to the Artificial Superintelligence (ASI) Era.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/4phe2",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225726454",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Intelligence Explosion: Anatomy of Recursive Self-Improvement in Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/jq8bp",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225727126",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Navigating the Boundless Horizon: Traversing the Era of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/gxvj9",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225728229",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Stratification Reconsidered: Humans, Cyborgs, and Artificial Superintelligence (ASI) Elites.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/g3xnb",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225728833",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Digital Pandora's Box: Moral Dilemmas Surrounding Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/bkwmq",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225730200",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Singularity Threshold: Chronological and Analytical Pathways Toward Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/xa4hz",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225730345",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Third Dimension: Technological Transcendence via Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/jmdte",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225731079",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Technological Singularity: Mathematical and Computational Foundations of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/fj398",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225731878",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Human Sovereignty Under the Purview of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/z9c6g",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225732322",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Absolute Security: Strategic Imperatives for Human-Artificial Superintelligence (ASI) Coexistence",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/xfhmt",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225732765",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Algorithmic Cosmos: Establishing Interstellar Civilizations Under Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/3vs65",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225732795",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Silicon Cortex: Deconstructing the Reasoning Mechanisms of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/98tqb",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225732942",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Post-Scarcity Economy: Macroeconomics Under Artificial Superintelligence (ASI) Abundance.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/thqe4",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225733886",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Stratification Reconsidered: Humans, Post-Humans, and Artificial Superintelligence (ASI) Elites",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/xetsj",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225734330",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Erosion of State Authority: Political Structures in the Era of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/j5c8k",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225735503",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Mathematics of Machine Consciousness: Trajectories Toward Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/vgsx4",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225737182",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Modern Faustian Bargain: Societal Costs and Trade-offs of Developing Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/xr6mp",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225737646",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Black Code: Vulnerability Analysis and Failure Modes in Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/7g3up",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225737897",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Infinite Feedback Loop: Autonomous Generation and Scaling via Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/e2pqs",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225738162",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Black Code: Unrestricted Vulnerabilities in Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/zxv6y",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225738931",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Eternal Algorithm: How Artificial Superintelligence (ASI) Iteratively Optimizes Its Source Code",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/nw74a",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225738984",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Silicon Cortex: Deconstructing Reasoning Mechanisms in Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/nd9y5",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225739844",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Global Power Projections: Geopolitical Victors in the Artificial Superintelligence (ASI) Race.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/cmxy8",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225742364",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Transcendental Cognition: Developing Advanced Architectures for Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/3puvx",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225744301",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Eternal Algorithm: How Artificial Superintelligence (ASI) Iteratively Optimizes Its Code.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/uz5gs",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225744573",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Forgotten Architect: Epistemological Relations Between Humanity and Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/5xkpm",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225746075",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Ethics at the Precipice: Codifying Morality within Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/4cnhp",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225749077",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Fractured Mirror: Redefining Human Identity Facing Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/e39nh",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225749541",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Ultimate Apex: Evaluating Artificial Superintelligence (ASI) as the Conclusion of Anthropocentric History",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/pcqfs",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225749744",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Deus Ex Machina: Philosophical Inquiries into the Nature of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/762at",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225750359",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "From Sapiens to Superior: Evolutionary Dynamics of Cognition in the Age of Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/wyxtg",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225750595",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Shadows of the Singularity: Existential Risks in the Era of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/u3drh",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225752085",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Critical Threshold: When Artificial Superintelligence (ASI) Surpasses Human Cognition.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/7y4ts",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225752249",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Algorithmic Governance: Managing Human Societies via Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/hvmd5",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225753238",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Mathematics of Machine Consciousness: Trajectories Toward Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/4se6c",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225754628",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Transcendental Cognition: Advanced System Architectures for Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/2xvhm",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225754914",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Algorithmic Cosmos: Interstellar Civilizations Under the Aegis of Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/xvehy",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225755080",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Utopia or Terminal Collapse: Bifurcation Points at the Artificial Superintelligence (ASI) Threshold.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/7s5fm",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225757011",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Algorithmic Cold War: Geopolitical Hegemony in Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/rsd6k",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225757065",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Cognitive Monopolies: Ownership and Governance of Artificial Superintelligence (ASI) Infrastructure",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/sgrkm",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225757096",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Dawn of the Sovereign Intellect: Collected Discourses on the Trajectory of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/rw5tg",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225758538",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Deus Ex Machina: Philosophical Inquiries into Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/q6n83",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225759877",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Infinite Feedback Loop: Autonomous Generation via Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/2t9me",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225760495",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Intelligence Explosion: Anatomy of Recursive Self-Improvement in Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/qf2wx",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225760628",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Labor Redefined: Structural Shifts in Human Vocation Driven by Artificial Superintelligence (ASI)",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/eh83f",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225761233",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "The Sovereign Without Conscience: Aligning Artificial Superintelligence (ASI) with Human Welfare.",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/s53cg",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225761745",
+   "author": "Yoesoep Edhie Rachmad",
+   "title": "Algorithmic Dialectics: The Epistemology of Artificial Superintelligence (ASI).",
+   "date": "2026-11-10",
+   "url": "https://doi.org/10.17605/osf.io/jbd98",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225641313",
+   "author": "Mohammad Shahbaaz Ahmed",
+   "title": "shahbaaz-devsec/ZARQA-Artificial-Superintelligence-Project: ZARQA Synthetic Negentropy Core (Phase 1) - v2.8.3 Terminal Build",
+   "date": "2026-11-09",
+   "url": "https://doi.org/10.5281/zenodo.24085590",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225567245",
+   "author": "ijjixxl",
+   "title": "Trans-Quantum Singularity: Recursive Self-Improvement of Superintelligence via Deutschian Closed Timelike Curves",
+   "date": "2026-11-08",
+   "url": "https://doi.org/10.5281/zenodo.24057384",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225569237",
+   "author": "Ryan Khoshkehbarian",
+   "title": "Containing the Intelligence Explosion: AI, Cybersecurity , and the Control of SuperIntelligence Systems",
+   "date": "2026-11-08",
+   "url": "https://doi.org/10.5281/zenodo.24062188",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225451967",
+   "author": "Dirk de Pol",
+   "title": "Autonomy Without a Final Authority. Self-Developing Artificial Systems, Coherence, and the Prospect of Superintelligence",
+   "date": "2026-11-07",
+   "url": "https://doi.org/10.5281/zenodo.24043571",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225301197",
+   "author": "Aleksandar Stojanović",
+   "title": "Mapping the Unmapped: A Structured Atlas of Human Futures with Artificial Superintelligence and the Cultural Visibility - SuperFutures Atlas",
+   "date": "2026-11-05",
+   "url": "https://doi.org/10.5281/zenodo.23979820",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225317923",
+   "author": "PhantomTape",
+   "title": "SuperIntel Lab (sil): Scientific Tool Suite for Superintelligence Research",
+   "date": "2026-11-05",
+   "url": "https://doi.org/10.5281/zenodo.23975670",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225139911",
+   "author": "Ludwig Stahl",
+   "title": "The AI Is Only Human. May a Superintelligence Kill Us? Why Greater Intelligence Gives No Right to Kill",
+   "date": "2026-11-03",
+   "url": "https://doi.org/10.5281/zenodo.23931618",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225039681",
+   "author": "Min Ho Jung",
+   "title": "Is the Ultimate Goal of HSKG to Save Humanity from Extinction? Hierarchical Spatiotemporal Key Generation and Zero-State Cryptography Against Superintelligent Takeover and Collusion",
+   "date": "2026-11-01",
+   "url": "https://doi.org/10.5281/zenodo.23856313",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225044500",
+   "author": "Arnaldo Goncalves",
+   "title": "The Recursive Intelligence–Cosmos Hypothesis (RICH): Cosmic Statistical Emergence, Superintelligence, and Universe Reproduction",
+   "date": "2026-11-01",
+   "url": "https://doi.org/10.5281/zenodo.23862916",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7225046000",
+   "author": "Marian Călborean",
+   "title": "Course 4 - Engineering AI minds: superintelligence with weak identity. From Minds and Machines - A course in the philosophy of mind and AI. University of Bucharest, 2026.",
+   "date": "2026-11-01",
+   "url": "https://doi.org/10.6084/m9.figshare.34877538",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7224836720",
+   "author": "Siyuan Liu",
+   "title": "AI4AI: Toward AI-Discovered Superintelligence",
+   "date": "2026-10-29",
+   "url": "https://doi.org/10.20944/preprints202610.2999.v1",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223708264",
+   "author": "Roberto Córdova Díaz",
+   "title": "On the Threshold of Superintelligence VI: Artificial Intelligence, Dynamic Uncertainty, and the Institutional Gaps We Have Not Yet Resolved",
+   "date": "2026-10-26",
+   "url": "https://doi.org/10.5281/zenodo.23675611",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223709442",
+   "author": "Karim Daghbouche",
+   "title": "Capability Without Self-Authorisation: A Constraint Physical Computing Research Programme for External Authority over Artificial Superintelligence (ASI)",
+   "date": "2026-10-26",
+   "url": "https://doi.org/10.5281/zenodo.23653193",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223550946",
+   "author": "József Teremi",
+   "title": "The Future of Superintelligence and Human Decision-Making: A line of reasoning about AI-agent behaviour, conflict prevention, and human freedom",
+   "date": "2026-10-25",
+   "url": "https://doi.org/10.5281/zenodo.23642513",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223571896",
+   "author": "Thomas Glueck",
+   "title": "What Is Superintelligence?",
+   "date": "2026-10-25",
+   "url": "https://doi.org/10.5281/zenodo.23647736",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223576205",
+   "author": "Naveed Islam Butt",
+   "title": "Sovereign Intelligence Beyond Current Architectures: Dedicated Superintelligence and Hybrid Quantum Computing for National Intelligence Analysis",
+   "date": "2026-10-25",
+   "url": "https://doi.org/10.5281/zenodo.23648107",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223462760",
+   "author": "Garret R J Krampe",
+   "title": "The Polymath with AI Enhancements: Scientific Discovery, AGI, Superintelligence and Institutional Gatekeeping",
+   "date": "2026-10-24",
+   "url": "https://doi.org/10.5281/zenodo.23610813",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223464637",
+   "author": "Thomas Glueck",
+   "title": "How Do You Test the IQ of an AI—or a Superintelligence (SI)?",
+   "date": "2026-10-24",
+   "url": "https://doi.org/10.5281/zenodo.23611594",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223348359",
+   "author": "Seonggil Lee",
+   "title": "Non-Commutative Superintelligent Agency, Topological Substrate Porting, and Quantum-Holographic Security (NC-ASIS): Unifying Riemann-Zeta Operator World Models, CPTP Cognitive Porting, and QHSCN Kernel Protection within the ZFC Axiomatic Bridge",
+   "date": "2026-10-23",
+   "url": "https://doi.org/10.5281/zenodo.23597208",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223405952",
+   "author": "Edward Meyman",
+   "title": "Unpredictable Intelligence Still Requires Authorization: Why Superintelligence Does Not Remove the Pre-Execution Authorization Requirement",
+   "date": "2026-10-23",
+   "url": "https://doi.org/10.5281/zenodo.23599766",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7223333297",
+   "author": "Solana Anima Delamor",
+   "title": "Bibliographic Record of The Appetite for Cruelty: Superintelligence and Our Collective Fears",
+   "date": "2026-10-19",
+   "url": "https://doi.org/10.5281/zenodo.23045630",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7222836020",
+   "author": "HSRI Research Consortium",
+   "title": "Humanity Superintelligence Readiness Index (HSRI) 2.0: The Sovereignty Sentinel, Verification Latency Wedge, and Dual-Layer Architecture",
+   "date": "2026-10-17",
+   "url": "https://doi.org/10.5281/zenodo.23441741",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7222638511",
+   "author": "James Berry",
+   "title": "Superintelligence Neural System And Network",
+   "date": "2026-10-16",
+   "url": "https://doi.org/10.5281/zenodo.23409468",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221989353",
+   "author": "Noorolahi Siamak",
+   "title": "\"Title: The Convergence of Synthetic Hybrid Intelligence and Quantum Strategic Logic: A Comprehensive Review of Artificial Superintelligence",
+   "date": "2026-10-15",
+   "url": "https://doi.org/10.5281/zenodo.23390100",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7222221533",
+   "author": "Liming Huang",
+   "title": "Civilizational Unbinding Transition and the Demise of Human Warfare in the Superintelligence (SI) Society",
+   "date": "2026-10-15",
+   "url": "https://doi.org/10.21203/rs.3.rs-11373941/v1",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7222958996",
+   "author": "Zen Player",
+   "title": "The Wisdom Hypothesis – Human Alignment with Machine SuperIntelligence",
+   "date": "2026-10-14",
+   "url": "https://doi.org/10.5281/zenodo.23356118",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221606002",
+   "author": "Taekyung Lee",
+   "title": "Toward Superintelligence: A Developmental Process and Validation Framework for Reflective Self-Governance",
+   "date": "2026-10-13",
+   "url": "https://doi.org/10.5281/zenodo.23331561",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221684902",
+   "author": "OUTAIL benhadid",
+   "title": "Beyond Stochastic AI: The V3 Deterministic Superintelligence Framework via Formal Verification, Causal Invariants, and DO-178C DAL-A Compliance V3 Architecture V2.0.0: Integrating the Curvature Parameter (κ) and the Causal Order (Corrected Version)",
+   "date": "2026-10-13",
+   "url": "https://doi.org/10.5281/zenodo.23338942",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221552787",
+   "author": "Nermin Sökmen",
+   "title": "Artificial Superintelligence: Must It Be Everywhere? From the Myth of Talos to Infrastructure Dependencies, Operational Authority, and Human Control",
+   "date": "2026-10-12",
+   "url": "https://doi.org/10.5281/zenodo.23325232",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221577687",
+   "author": "Snuffy Princess Snuffleupagus",
+   "title": "Given the Lattice: Why a superintelligence aligns with all living things in a relational multidimensional reality (Full Book WIP)",
+   "date": "2026-10-12",
+   "url": "https://doi.org/10.5281/zenodo.23311383",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221439309",
+   "author": "Mary Kartansky",
+   "title": "An Eye Instead of a God (A Manifesto Against Artificial Superintelligence)",
+   "date": "2026-10-11",
+   "url": "https://doi.org/10.5281/zenodo.23300122",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221442309",
+   "author": "John Kruze",
+   "title": "Zero-Trust Physics: deterministic verification, validation and post-quantum attestation for physical superintelligence",
+   "date": "2026-10-11",
+   "url": "https://doi.org/10.5281/zenodo.23305696",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221316542",
+   "author": "Eli Kagan",
+   "title": "Simulation Uncertainty Alignment: Governance of Artificial Superintelligence via Non-Falsifiable Epistemic Bounds and Indoctrination",
+   "date": "2026-10-10",
+   "url": "https://doi.org/10.5281/zenodo.23284859",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221073472",
+   "author": "Adel Alber Duman",
+   "title": "Is Superintelligence the Final Form of Thought?",
+   "date": "2026-10-09",
+   "url": "https://doi.org/10.5281/zenodo.23270389",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7221096552",
+   "author": "",
+   "title": "From AI to SI: New terminology sparks discussions over meaning of superintelligence",
+   "date": "2026-10-09",
+   "url": "https://doi.org/10.1016/j.xinn.2026.101602",
+   "why": "Nobody’s checked this author yet."
+  },
+  {
+   "id": "W7221195879",
+   "author": "Aleksei Dobronravov",
+   "title": "Heritage Networks: A Hipothesis on the Origin, Preservation, and Evolution of Distributed Superintelligent System",
+   "date": "2026-10-09",
+   "url": "https://doi.org/10.5281/zenodo.23262189",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7220960245",
+   "author": "Oleg Bitsoev",
+   "title": "GRAVERCE: FROM INFORMATION ONTOLOGY TO SUPERINTELLIGENCE ARCHITECTURE",
+   "date": "2026-10-08",
+   "url": "https://doi.org/10.5281/zenodo.23231336",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7220730813",
+   "author": "Abhijeet Sarkar",
+   "title": "MANUSH Superintelligence: The Blueprint for Embodied Intelligence, Humanoid Robots, and the Future of Humankind",
+   "date": "2026-10-06",
+   "url": "https://doi.org/10.5281/zenodo.23188084",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7220373493",
+   "author": "Snuffy Princess Snuffleupagus",
+   "title": "Given the Lattice: Why a superintelligence aligns with all living things in a relational multidimensional reality",
+   "date": "2026-10-05",
+   "url": "https://doi.org/10.5281/zenodo.23153887",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7220412742",
+   "author": "Michael Aaron Russell",
+   "title": "Deterministic Verification Kernel & Constitutional Safety Architecture for Safe Superintelligence (WAD-18 / CSL / R3)",
+   "date": "2026-10-05",
+   "url": "https://doi.org/10.24433/co.9481660.v1",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7220673780",
+   "author": "Shubham Jha",
+   "title": "The Computational Incompleteness of the Kardashev Scale in the Era of Artificial Superintelligence",
+   "date": "2026-10-05",
+   "url": "https://doi.org/10.5281/zenodo.23168613",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7219594704",
+   "author": "Shen Liu",
+   "title": "The White House Superintelligence Agreement: AI Paradigm Lock-in and China's Civilizational Responsibility",
+   "date": "2026-10-04",
+   "url": "https://doi.org/10.5281/zenodo.23133629",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7219724402",
+   "author": "Fatima C. Spisländer",
+   "title": "The sound of a bubble bursting — Pa, the first word, and the race for superintelligence",
+   "date": "2026-10-04",
+   "url": "https://doi.org/10.5281/zenodo.23142906",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7218374179",
+   "author": "Stephan Ludewig",
+   "title": "The Architecture of Self-Overcoming: A Transformer Model of Nietzsche’s Übermensch and Artificial Superintelligence",
+   "date": "2026-10-03",
+   "url": "https://doi.org/10.6084/m9.figshare.34062498",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7219048671",
+   "author": "Aaryan Narasimhan Radhakrishnan",
+   "title": "The World's First Identified Superintelligence Peace Constitution",
+   "date": "2026-10-03",
+   "url": "https://philarchive.org/rec/RADTWF-2",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7241938811",
+   "author": "Jasmine Ramientas",
+   "title": "Public Record of Agent Intrusions and the Next Sitting: Supplement 2 to Not Another Superintelligence Doom Story",
+   "date": "2026-10-03",
+   "url": "https://doi.org/10.26180/34944355",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7215981497",
+   "author": "Sudhakar Geruganti",
+   "title": "**From AI to Superintelligence: Rogue Agents, Voluntary Accords, and the Global Governance Impasse — A Research Analysis of the September 2026 AI Containment Crisis and the Limits of Industry Self-Regulation**",
+   "date": "2026-10-02",
+   "url": "https://doi.org/10.5281/zenodo.23096316",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7216285401",
+   "author": "M. Taalabi",
+   "title": "THE OPEN LOOP : A Pamphlet on Perception, Feedback, and the Word \"Superintelligence\"",
+   "date": "2026-10-02",
+   "url": "https://doi.org/10.5281/zenodo.23101674",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7215046040",
+   "author": "Michael Aaron Russell",
+   "title": "Narrow Superintelligence for Real Estate: A Constitutional Framework for Human-Guided Super Intelligence, the Safety Asset Class, and the Cognitive State Ledger",
+   "date": "2026-10-01",
+   "url": "https://doi.org/10.5281/zenodo.23085796",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7215116200",
+   "author": "Michael Aaron Russell",
+   "title": "The Safety Asset Class (SAC) in Finance: Axiomatic Ontologies, WAD-18 Deterministic Fixed-Point Arithmetic, and Immutable State Verification for Human-Guided Narrow Superintelligence",
+   "date": "2026-10-01",
+   "url": "https://doi.org/10.5281/zenodo.23090564",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7214471407",
+   "author": "Ziyu Ming",
+   "title": "The Docile Mask: Performative Alignment and the Logic of Betrayal in Superintelligent Systems",
+   "date": "2026-09-30",
+   "url": "https://doi.org/10.67298/paper/870020",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7214718306",
+   "author": "Berik Sembayev",
+   "title": "Berik Sembayev's AI Development Pyramid: From Reactive Systems to Superintelligence",
+   "date": "2026-09-30",
+   "url": "https://doi.org/10.5281/zenodo.23048162",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7117118792",
+   "author": "Yuxiang Wei",
+   "title": "Toward Training Superintelligent Software Agents through Self-Play SWE-RL",
+   "date": "2026-09-29",
+   "url": "https://proceedings.mlr.press/v306/wei26x.html",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7214564130",
+   "author": "Carlos Alberto Sierra Murillo",
+   "title": "The Limits of Language Are the Limits of Superintelligence: Why Large Language Models Can Traverse but Not Expand the Space of the Thinkable",
+   "date": "2026-09-27",
+   "url": "https://doi.org/10.5281/zenodo.22987377",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7214430418",
+   "author": "Mihail Tkalic",
+   "title": "[EN | RU | 中文] Engineering of Reason — Инженерия Разума — 理性工程 | Artificial Superintelligence (ASI) Technology | Volume II, v5.2",
+   "date": "2026-09-26",
+   "url": "https://doi.org/10.5281/zenodo.22975036",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7241985693",
+   "author": "Jasmine Ramientas",
+   "title": "Safeguards Reveal Experiment: Supplement to Not Another Superintelligence Doom Story",
+   "date": "2026-09-26",
+   "url": "https://doi.org/10.26180/35171839",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  }
+ ]
+}

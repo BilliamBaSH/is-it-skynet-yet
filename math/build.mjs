@@ -15,6 +15,7 @@ import {
   isFresh,
   sourceOf,
   csv,
+  SIDES,
 } from './score.mjs';
 import { RULE, counted, person, talked } from './experts.mjs';
 import { progress } from './dataset.mjs';
@@ -51,6 +52,8 @@ export function load() {
     dataset: json('data/dataset.json', {}).dataset,
     paperLabels: json('data/paper-labels.json', {}),
     older: json('data/older-experts.json', []),
+    news: json('data/super-news.json', null),
+    superPieces: json('data/super-pieces.json', null),
     runs: fs.existsSync(dir)
       ? fs
           .readdirSync(dir)
@@ -96,6 +99,47 @@ export function windows(raw, m, today) {
   ];
 }
 
+// Superintelligence: news, plus free papers and essays. A title only gets a piece in. It counts once a person has read it, or every AI
+// named in the rule has, and says whether the piece claims superintelligence is here now. Until then it waits and has no answer.
+export function superNews(news, today, hidden = [], pieces = []) {
+  const read = [];
+  const waiting = [];
+  const seen = new Set();
+  const src = (p) =>
+    `${p.author}${p.more ? ` and ${p.more === 1 ? 'one other' : `${p.more} others`}` : ''}, ${p.where}`;
+  const free = pieces
+    .map((p) => ({ ...p, who: person(p), outlet: src(p) }))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  for (const x of news ? [...news.list, ...free] : []) {
+    if (x.date > today || hidden.includes(x.id)) continue;
+    const base = {
+      id: x.id,
+      sphere: 'news',
+      src: x.outlet,
+      date: x.date,
+      text: x.title,
+      url: x.url,
+      ...(x.who ? { free: true, basis: x.basis } : {}),
+      ...(x.paid ? { paid: x.paid } : {}),
+    };
+    const { person: me, ...ai } = x.calls || {};
+    const [one, two] = news.readers.map((r) => ai[r]);
+    const call = me
+      ? { side: me.side, why: me.why, by: 'person' }
+      : one && two
+        ? { side: one.side, why: one.why, second: two.side, why2: two.why, by: 'ai' }
+        : null;
+    if (!call) {
+      if (isFresh(x, today)) waiting.push(base);
+      continue;
+    }
+    if (![call.side, call.second ?? call.side].every((v) => SIDES.includes(v)) || (x.who && seen.has(x.who))) continue;
+    if (x.who) seen.add(x.who);
+    read.push({ ...base, ...call });
+  }
+  return { read, waiting };
+}
+
 // Data in, results out. No files, no clock, so tests can hand it any day they like.
 export function results(raw, today) {
   // Model answers: one item per answer, plus a total per model. The newest run of each model wins.
@@ -135,7 +179,8 @@ export function results(raw, today) {
   const talk = talked(raw.pieces, labels, raw.talk || {}, today, raw.rule, hidden);
   const both = two ? raw.pieces.filter((p) => isFresh(p, today) && labels[p.id]?.[one] && labels[p.id]?.[two]) : [];
   // The math counts everything from the last 90 days. Only the older ones, which don't count anyway, are cut to keep the page light.
-  const all = [...read, ...answers]
+  const news = superNews(raw.news, today, hidden, raw.superPieces?.pieces);
+  const all = [...read, ...news.read, ...answers]
     .filter((i) => !drop.has(i.id))
     .sort((a, b) => b.date.localeCompare(a.date))
     .map((i) => ({ ...i, from: sourceOf(i) }));
@@ -146,7 +191,10 @@ export function results(raw, today) {
   const d = { today, items, polls: raw.polls };
   const v = answer(d);
   const ms = v.meters;
-  const spots = places(d, raw.reads, waiting);
+  const spots = places(d, { ...raw.reads, ...(raw.news ? { news: { looked: raw.news.looked } } : {}) }, [
+    ...waiting,
+    ...news.waiting.map((x) => ({ from: 'news', ...x })),
+  ]);
 
   // A dated record of the word. The page lists every time it changed.
   const history = raw.history.filter((x) => x.date !== today);
@@ -187,6 +235,21 @@ export function results(raw, today) {
         : {}),
       ...(talk ? { talk } : {}),
     },
+    news: raw.news
+      ? {
+          rule: raw.news.rule,
+          approved: raw.news.approved,
+          outlets: raw.news.outlets.map((o) => o.name),
+          waiting: news.waiting,
+          silent: (raw.superPieces?.pieces || []).filter(
+            (p) =>
+              isFresh(p, today) &&
+              !hidden.includes(p.id) &&
+              raw.news.readers.every((r) => p.calls?.[r]) &&
+              raw.news.readers.some((r) => !SIDES.includes(p.calls[r].side)),
+          ).length,
+        }
+      : null,
     waiting: {
       n: waiting.length,
       list: waiting

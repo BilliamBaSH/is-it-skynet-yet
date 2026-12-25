@@ -1001,7 +1001,9 @@
      "high": 56760,
      "label": "With different time guesses for two of the tasks",
      "level": "elevated",
-     "place": 56.00377719894641
+     "place": 56.00377719894641,
+     "lowPlace": 46.95417677950763,
+     "highPlace": 95.07657557432721
     },
     {
      "min": 1920,
@@ -1009,11 +1011,15 @@
      "high": 7200,
      "label": "With the hardest results counted as four times longer",
      "level": "elevated",
-     "place": 57.22706232293572
+     "place": 57.22706232293572,
+     "lowPlace": 46.033259338938066,
+     "highPlace": 75.37472886316522
     }
    ],
    "level": "high",
-   "place": 60
+   "place": 60,
+   "lowPlace": 46.033259338938066,
+   "highPlace": 100
   },
   "aside": "It also says today’s best public models reach up to 27 hours on just the tasks a computer can grade.",
   "catch": "METR changed its test twice and we joined the results. GPT-3.5 is from the first version, GPT-6 Astra is from a blend with the newest, and the rest are from the one between. We left out Claude Mythos Preview, because METR could only say “likely at least 16 hours.”",
@@ -1044,7 +1050,12 @@
     "says": "a work month or more",
     "level": "severe"
    }
-  ]
+  ],
+  "pace": {
+   "months": 3.61,
+   "low": 2.08,
+   "high": 4.94
+  }
  },
  "press": {
   "source": "Is AI Conscious Yet?, by Konstantin Kaufmann",

@@ -50,7 +50,14 @@ export function scaleRead(d) {
 // One decimal, and no “.0”.
 export const one = (x) => String(+x.toFixed(1));
 const spheres = (used) =>
-  join(used.map((m) => ({ people: 'polls', experts: 'the experts', models: 'the models' })[m.key]));
+  join(
+    used.map(
+      (m) =>
+        ({ people: 'polls', experts: 'the experts', news: 'the superintelligence pieces', models: 'the models' })[
+          m.key
+        ],
+    ),
+  );
 
 export function bar(c, label) {
   const t = c.yes + c.unsure + c.no;
@@ -71,6 +78,8 @@ export function meterRows(d) {
   const note = {
     people: (m) => `${m.n.toLocaleString('en-US')} US adults, ${m.asOf}, asked if any AI today is “sentient”`,
     experts: (m) => `${m.n} ${m.n === 1 ? 'piece' : 'pieces'} in the last ${windowDays} days, one per person`,
+    news: (m) =>
+      `${m.n} ${m.n === 1 ? 'article or paper' : 'articles and papers'} read from the last ${windowDays} days, ${d.news?.waiting.length || 0} waiting. Do they say superintelligence is here now?`,
     models: (m) =>
       m.n || askedAIs(d)
         ? `I asked a few${m.n ? '' : ' by hand'}. That doesn’t count toward the word.`
@@ -79,7 +88,7 @@ export function meterRows(d) {
   return ms
     .map(
       (m) =>
-        `<button class="meter" type="button" data-sphere="${m.key}" ${m.key === 'people' || !m.n ? 'data-to="' + (m.key === 'people' ? 'years' : 'models') + '"' : ''}><b>${m.name}</b>${m.n ? bar(m, m.name) : `<span class="bar empty">${m.key === 'experts' ? 'Nothing new enough' : 'No answers yet'}</span>`}<small>${note[m.key](m)}${m.n && !m.counts && m.key !== 'models' ? ` Needs ${minItems} to count.` : ''}</small></button>`,
+        `<button class="meter" type="button" data-sphere="${m.key}" ${m.key === 'people' || (!m.n && m.key !== 'news') ? 'data-to="' + (m.key === 'people' ? 'years' : 'models') + '"' : ''}><b>${m.name}</b>${m.n ? bar(m, m.name) : `<span class="bar empty">${m.key === 'news' && d.news?.waiting.length ? 'Not read yet' : m.key === 'experts' || m.key === 'news' ? 'Nothing new enough' : 'No answers yet'}</span>`}<small>${note[m.key](m)}${m.n && !m.counts && m.key !== 'models' ? ` Needs ${minItems} to count.` : ''}</small></button>`,
     )
     .join('');
 }
@@ -99,7 +108,7 @@ export const paid = (i) => (i.paid ? `<p class="why"><b>Works for an AI company:
 const split2 = (i) =>
   i.second && i.second !== i.side ? `<p class="why">The second reader said ${SAID[i.second]}: ${esc(i.why2)}</p>` : '';
 export function item(i) {
-  return `<li class="item"><i class="chip ${i.side}">${i.side === 'unsure' ? 'Not sure' : i.side === 'yes' ? 'Yes' : 'No'}</i><div><b>${esc(i.text)}</b><p>${esc(i.src)}, ${day(i.date)}${i.old ? ', too old to count now' : ''}</p>${i.why ? `<p class="why">${esc(i.why)}</p>` : ''}${paid(i)}${split2(i)}<p><a class="real" href="${esc(i.url)}" rel="noopener nofollow">${i.from === 'experts' ? 'Read it, free' : 'Read the whole answer'}</a></p></div></li>`;
+  return `<li class="item"><i class="chip ${i.side}">${i.side === 'unsure' ? 'Not sure' : i.side === 'yes' ? 'Yes' : 'No'}</i><div><b>${esc(i.text)}</b><p>${esc(i.src)}, ${day(i.date)}${i.old ? ', too old to count now' : ''}</p>${i.why ? `<p class="why">${esc(i.why)}</p>` : ''}${paid(i)}${split2(i)}<p><a class="real" href="${esc(i.url)}" rel="noopener nofollow">${i.from === 'experts' || i.free ? 'Read it, free' : i.from === 'news' && !i.free ? `Read it at ${esc(i.src)}` : 'Read the whole answer'}</a></p></div></li>`;
 }
 export function list(d, f, max) {
   const hits = search(d.items, f);
@@ -235,10 +244,10 @@ const spell = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'sev
 
 export function working(d) {
   const { ms, v, used } = facts(d);
-  const what = { experts: 'pieces', models: 'answers' };
+  const what = { experts: 'pieces', news: 'pieces', models: 'answers' };
   const row = (m) => {
     if (!m.counts || m.score == null)
-      return `<tr class="off"><th scope="row">${m.name}</th><td colspan="3">${m.key === 'models' ? (m.n || askedAIs(d) ? 'I asked them just to show what they say. Never counted.' : 'Nobody’s asked them yet. Left out.') : m.n ? `${m.n} so far. Left out until there are ${d.rule.minItems}.` : 'Nothing fresh. Left out.'}</td></tr>`;
+      return `<tr class="off"><th scope="row">${m.name}</th><td colspan="3">${m.key === 'models' ? (m.n || askedAIs(d) ? 'I asked them just to show what they say. Never counted.' : 'Nobody’s asked them yet. Left out.') : m.n ? `${m.n} so far. Left out until there are ${d.rule.minItems}.` : m.key === 'news' && d.news?.waiting.length ? `${d.news.waiting.length} found, none read yet. Left out.` : 'Nothing fresh. Left out.'}</td></tr>`;
     const [a, b] = m.range;
     return `<tr><th scope="row">${m.name}</th><td>${m.key === 'people' ? `${m.yes} of every 100 adults` : `${m.yes} of ${m.n} ${what[m.key]}`}</td><td class="num">${m.score.toFixed(1)}</td><td class="num">${m.key === 'people' ? `${Math.round(a)} to ${Math.round(b)}` : 'Not a poll'}</td></tr>`;
   };
@@ -315,19 +324,26 @@ export function placeTable(d) {
   const how = {
     polls: 'Typed in by hand when a new one comes out.',
     experts: `A script searches ${join(d.experts.sources.map((s) => src(s.url, esc(s.who))))} and checks each author’s earlier work.`,
+    news: 'Claude looks for headlines with a web search, and a script finds free papers and essays the way it does for the experts. Where an outlet doesn’t let AIs read its articles, they wait for a person.',
     models: askedAIs(d) ? 'Asked by hand, just to show what they say. It never counts.' : 'Nobody’s asked them yet.',
   };
   return `<div class="stacks"><table><thead><tr><th>Place</th><th>How it gets here</th><th>Last looked</th><th class="num">Counting</th><th class="num">Waiting</th></tr></thead>
 <tbody>${d.places.map((p) => `<tr><td><b>${p.name}</b></td><td>${p.key === 'models' && p.fresh ? 'Each one gets the same question 20 times.' : how[p.key]}</td><td data-l="Last looked">${p.looked || p.read ? when(p.looked || p.read) : 'Not yet'}</td><td class="num" data-l="Counting">${p.key === 'polls' ? '1 poll' : p.fresh}</td><td class="num" data-l="Waiting">${p.waiting || 0}</td></tr>`).join('')}</tbody></table></div>
-<p class="fine">Only the last ${d.rule.windowDays} days count. “Waiting” means a script found it and no AI has read it yet, so it doesn’t count.</p>
+<p class="fine">Only the last ${d.rule.windowDays} days count. “Waiting” means it’s been found but not read yet, so it doesn’t count.</p>
 ${
   d.waiting.list.length
     ? `<details><summary>Newest ones waiting</summary>
 <ul class="recipe">${d.waiting.list.map((i) => `<li>${src(i.url, esc(i.text))} <span class="fine">${esc(i.src)}, ${day(i.date, false)}</span></li>`).join('')}</ul></details>`
     : ''
 }
-${expertRule(d)}`;
+${expertRule(d)}${newsRule(d)}`;
 }
+
+export const newsRule = (d) =>
+  d.news
+    ? `<details id="newsrule"><summary>How superintelligence counts</summary><ul class="dots">${d.news.rule.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>The outlets are ${join(d.news.outlets.map(esc))}.</p></details>`
+    : '';
+
 // Who counts as an expert, what we search for, and how much that leaves out.
 export function expertRule(d) {
   const e = d.experts;

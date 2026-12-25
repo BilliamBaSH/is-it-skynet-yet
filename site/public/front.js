@@ -69,7 +69,10 @@ function tryScore(n) {
   const say = top.querySelector('.say');
   // Hold the height, so the scale doesn't slide out from under a thumb.
   say.style.minHeight = today ? '' : say.style.minHeight || `${say.offsetHeight}px`;
-  $('scoreh').textContent = today ? 'Today’s score' : 'Just trying it';
+  $('scoreh').textContent = today ? 'Do people think it’s conscious?' : 'Just trying it';
+  $('flag').textContent = d.levels[i].name;
+  $('flag').style.background = l.bg;
+  $('flag').style.color = l.fg;
   $('score').textContent = n.toFixed(1);
   $('word').textContent = l.word;
   top.style.background = l.bg;

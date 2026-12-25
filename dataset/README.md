@@ -2,9 +2,9 @@
 
 A list of 10,749 papers, preprints, books and chapters whose title or summary talks about AI and consciousness. It's a student project by BilliamBaSH, made for "Is it Skynet yet?" (https://is-it-skynet-yet.pages.dev). No researcher has checked it.
 
-**Who did what:** I'm BilliamBaSH, and "I" in here is me. Scripts collected the papers and wrote the files. Claude, an AI made by Anthropic, wrote the scripts and most of this guide, and it's sorting the papers. Astra, an AI made by OpenAI, reviewed the dataset on Dec 24, 2026. Its own sorting goes in the `astra` column of `sorted.csv`, and it says `not read` until it gets to a paper. Gemini, an AI made by Google, started sorting on Dec 25, 2026, in the `gemini` column. All it does here is sort papers.
+**Who did what:** I'm BilliamBaSH, and "I" in here is me. Scripts collected the papers and wrote the files. Claude, an AI made by Anthropic, wrote the scripts and most of this guide, and it sorted the papers. Astra, an AI made by OpenAI, reviewed the dataset on Dec 24, 2026. It sorted the papers too, and so did Gemini, an AI made by Google. Each one has its own column in `sorted.csv`. All Gemini does here is sort papers.
 
-**Version:** 2026-12-24. The sorting is still going, so `sorted.csv` grows.
+**Version:** the papers were collected on 2026-12-24. All three AIs finished sorting the close matches on 2026-12-25.
 
 ## Read this first
 
@@ -44,7 +44,7 @@ They all open in Excel and Google Sheets. They're UTF-8.
 
 ## How the papers are sorted
 
-`sorted.csv` has `id`, `date`, `title` and `link`, then a column for each AI: `claude` is Claude Opus 5.6, made by Anthropic, `astra` is GPT-6.3 Astra, made by OpenAI, and `gemini` is Gemini Helium on high, made by Google. Each one got the same rules and never saw the others' answers. `not read` means that AI hasn't gotten to it.
+`sorted.csv` has `id`, `date`, `title` and `link`, then a column for each AI: `claude` is Claude Opus 5.6, made by Anthropic, `astra` is GPT-6.3 Astra, made by OpenAI, and `gemini` is Gemini Helium on high, made by Google. Each one got the same rules and never saw the others' answers. If it says `not read`, that AI hasn't gotten to it.
 
 | Label | When |
 |---|---|
