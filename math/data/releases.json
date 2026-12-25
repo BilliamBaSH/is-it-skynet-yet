@@ -1,0 +1,91 @@
+[
+ {
+  "date": "2022-11-30",
+  "name": "ChatGPT",
+  "lab": "OpenAI",
+  "big": true,
+  "id": "chatgpt",
+  "url": "https://en.wikipedia.org/wiki/ChatGPT"
+ },
+ {
+  "date": "2023-03-14",
+  "name": "GPT-4",
+  "lab": "OpenAI",
+  "big": true,
+  "id": "gpt-4",
+  "url": "https://en.wikipedia.org/wiki/GPT-4"
+ },
+ {
+  "date": "2024-03-04",
+  "name": "Claude 3",
+  "lab": "Anthropic",
+  "big": false,
+  "id": "claude-3"
+ },
+ {
+  "date": "2024-05-13",
+  "name": "GPT-4o",
+  "lab": "OpenAI",
+  "big": false,
+  "id": "gpt-4o"
+ },
+ {
+  "date": "2025-02-24",
+  "name": "Claude 3.7",
+  "lab": "Anthropic",
+  "big": false,
+  "id": "claude-3-7"
+ },
+ {
+  "date": "2025-08-07",
+  "name": "GPT-5",
+  "lab": "OpenAI",
+  "big": true,
+  "id": "gpt-5",
+  "url": "https://openai.com/index/introducing-gpt-5/"
+ },
+ {
+  "date": "2025-11-24",
+  "name": "Claude 4.5",
+  "lab": "Anthropic",
+  "big": false,
+  "id": "claude-4-5"
+ },
+ {
+  "date": "2026-07-24",
+  "name": "Claude Opus 5",
+  "lab": "Anthropic",
+  "big": false,
+  "id": "claude-opus-5"
+ },
+ {
+  "date": "2026-09-03",
+  "name": "GPT-6",
+  "lab": "OpenAI",
+  "big": true,
+  "id": "gpt-6",
+  "url": "https://semafor.com/article/09/03/2026/openai-begins-phased-rollout-of-gpt-6-astra-model"
+ },
+ {
+  "date": "2026-09-30",
+  "name": "Gemini 4",
+  "lab": "Google",
+  "big": false,
+  "id": "gemini-4"
+ },
+ {
+  "date": "2026-12-11",
+  "name": "GPT-6.3",
+  "lab": "OpenAI",
+  "big": false,
+  "id": "gpt-6-3"
+ },
+ {
+  "date": "2026-12-21",
+  "name": "Claude 5.6",
+  "lab": "Anthropic",
+  "big": true,
+  "id": "claude-5-6",
+  "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+ }
+]

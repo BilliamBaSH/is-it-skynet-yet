@@ -1,0 +1,27 @@
+{
+ "Tom Cochrane": {
+  "ok": true,
+  "why": "Teaches philosophy at Flinders University and wrote The Emotional Mind, a book on the philosophy of mind.",
+  "url": "https://researchnow.flinders.edu.au/en/persons/tom-cochrane-2/"
+ },
+ "Ted Lechterman": {
+  "ok": true,
+  "why": "Holds the UNESCO Chair in AI Ethics and Governance at IE University.",
+  "url": "https://www.ie.edu/university/about/faculty/theodore-lechterman/"
+ },
+ "Roger J. Kreuz": {
+  "ok": true,
+  "why": "Psychology professor at the University of Memphis. OpenAlex files three of his earlier papers under AI.",
+  "url": "https://openalex.org/A5069317697"
+ },
+ "J. Mark Bishop": {
+  "ok": true,
+  "why": "OpenAlex keeps his earlier papers, most of them on neural networks, under John Mark Bishop.",
+  "url": "https://openalex.org/A5020811661"
+ },
+ "Stephen Hart": {
+  "ok": false,
+  "why": "The only earlier paper OpenAlex lists is about robots, from 2005. We couldn’t tell if it’s the same Stephen Hart.",
+  "url": "https://openalex.org/A5110537026"
+ }
+}

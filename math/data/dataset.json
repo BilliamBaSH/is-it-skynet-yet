@@ -1,0 +1,121 @@
+{
+ "note": "Counts from the big paper search in dataset/README.md. node math/dataset.mjs keeps the sorted papers up to date.",
+ "dataset": {
+  "asOf": "2026-12-24",
+  "collected": 10749,
+  "close": 4524,
+  "onTopic": [
+   2200,
+   3900
+  ],
+  "sources": [
+   {
+    "who": "OpenAlex",
+    "url": "https://openalex.org/"
+   },
+   {
+    "who": "arXiv",
+    "url": "https://arxiv.org/"
+   }
+  ],
+  "byYear": [
+   [
+    2018,
+    171,
+    81
+   ],
+   [
+    2019,
+    247,
+    113
+   ],
+   [
+    2020,
+    273,
+    92
+   ],
+   [
+    2021,
+    263,
+    91
+   ],
+   [
+    2022,
+    330,
+    111
+   ],
+   [
+    2023,
+    631,
+    247
+   ],
+   [
+    2024,
+    824,
+    263
+   ],
+   [
+    2025,
+    2233,
+    946
+   ],
+   [
+    2026,
+    5777,
+    2580
+   ]
+  ],
+  "file": "dataset/papers.csv",
+  "sample": 200,
+  "columns": [
+   [
+    "title",
+    "The title"
+   ],
+   [
+    "authors",
+    "Up to 20 names"
+   ],
+   [
+    "date",
+    "The day it came out. Some sources only know the year and put January 1"
+   ],
+   [
+    "type",
+    "Article, preprint, book chapter and so on"
+   ],
+   [
+    "where",
+    "The journal, publisher or archive"
+   ],
+   [
+    "link",
+    "Where to read it, free if there’s a free copy"
+   ],
+   [
+    "doi",
+    "The paper’s permanent ID, if it has one"
+   ],
+   [
+    "match",
+    "Close, if it has a phrase like “AI consciousness.” Loose, if both ideas only turn up somewhere"
+   ],
+   [
+    "licence",
+    "What the free copy’s license says you can do with it"
+   ],
+   [
+    "abstract_shared",
+    "Whether I’m allowed to share its summary, and if not, why"
+   ]
+  ],
+  "gaps": [
+   "Lots of false matches. “Privacy-conscious AI” gets in, and so do papers about people in a coma.",
+   "English only.",
+   "The same paper under a new title counts twice.",
+   "Many were never reviewed by anybody. About a third of the close matches are on Zenodo, where people upload their own work.",
+   "2026 looks bigger than it may be. Some of that is more interest, and some is more people uploading things."
+  ],
+  "guide": "dataset/README.md"
+ }
+}

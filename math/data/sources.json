@@ -1,0 +1,193 @@
+{
+ "checked": "2026-12-23",
+ "list": [
+  {
+   "what": "Polls, 2021 and 2026",
+   "who": "Sentience Institute, 2026 release",
+   "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "The 2026 poll’s 17%, a second place",
+   "who": "Digital Minds Newsletter",
+   "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
+   "link": "opened",
+   "note": "Opened Dec 24. It repeats the 17%, not the rest of the split."
+  },
+  {
+   "what": "Poll, 2023, and its wording",
+   "who": "Anthis and others, arXiv",
+   "url": "https://arxiv.org/html/2407.08867v3",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Polls, 2024, both panels",
+   "who": "Sentience Institute, 2024 survey",
+   "url": "https://www.sentienceinstitute.org/aims-survey-2024",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Poll, 2025",
+   "who": "Pauketat, Ladak and Anthis, survey files, version 5 (CC BY 4.0)",
+   "url": "https://data.mendeley.com/datasets/x5689yhv2n/5",
+   "link": "opened",
+   "note": "Claude’s own sum from AIMS_wave1-5.xlsx: question F1, year 2025, added up with the file’s weights. The same sum gives the published 18%, 18.8% and 17% for 2021, 2023 and 2024."
+  },
+  {
+   "what": "“They already have,” Apr 2025",
+   "who": "YouGov",
+   "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "“They already have,” early Jul 2026",
+   "who": "YouGov, full results",
+   "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results.pdf",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "“They already have,” mid Jul 2026",
+   "who": "YouGov, full results",
+   "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_Reasoning_Ability_poll_results.pdf",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Plants beat AI, Mar 2026",
+   "who": "Carneades.org",
+   "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "How Carneades.org asked",
+   "who": "Carneades.org, method",
+   "url": "https://www.carneades.org/post/national-survey-of-philosophical-viewpoints-march-2026",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "105 people at an AI conference",
+   "who": "LessWrong",
+   "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be",
+   "link": "opened",
+   "note": "Its table says 12% yes. Its summary says 9%."
+  },
+  {
+   "what": "The evidence line, 13 views of consciousness",
+   "who": "Rethink Priorities, arXiv",
+   "url": "https://arxiv.org/abs/2601.17060",
+   "link": "opened",
+   "note": "Jan 2026, about 2024’s AI. The score for each view is only in a chart, so Claude read which way each one went from the text."
+  },
+  {
+   "what": "What AI can do, latest",
+   "who": "METR, November 2026 update",
+   "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "What AI can do, 2022 to early 2026",
+   "who": "METR’s results, listed on Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/METR",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Press articles a year",
+   "who": "Is AI Conscious Yet?",
+   "url": "https://isaiconsciousyet.com/timeline",
+   "link": "opened",
+   "note": "Their count. Nobody here recounted it."
+  },
+  {
+   "what": "OpenAI’s rules for its models",
+   "who": "Digital Minds newsletter",
+   "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
+   "link": "opened",
+   "note": "Secondhand, so it says “reportedly.”"
+  },
+  {
+   "what": "The color chart",
+   "who": "Homeland Security Advisory System, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Homeland_Security_Advisory_System",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Launch day, ChatGPT",
+   "who": "wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/ChatGPT",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Launch day, GPT-4",
+   "who": "wikipedia.org",
+   "url": "https://en.wikipedia.org/wiki/GPT-4",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Launch day, GPT-5",
+   "who": "openai.com",
+   "url": "https://openai.com/index/introducing-gpt-5/",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Launch day, GPT-6",
+   "who": "semafor.com",
+   "url": "https://semafor.com/article/09/03/2026/openai-begins-phased-rollout-of-gpt-6-astra-model",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Launch day, Claude 5.6",
+   "who": "claude.com",
+   "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+   "link": "opened",
+   "note": ""
+  },
+  {
+   "what": "Opening quote, Pollan",
+   "who": "Atmos",
+   "url": "https://atmos.earth/science-and-nature/michael-pollan-ai-will-never-have-the-sentience-of-animals",
+   "link": "opened",
+   "note": "Word for word."
+  },
+  {
+   "what": "Opening quote, Caviola",
+   "who": "The Conversation, via DT Next",
+   "url": "https://www.dtnext.in/edit/ai-consciousness-the-next-great-divide",
+   "link": "opened",
+   "note": "Word for word."
+  },
+  {
+   "what": "Opening quote, Hinton",
+   "who": "Big Technology",
+   "url": "https://www.bigtechnology.com/p/nobel-prize-winner-geoffrey-hinton",
+   "link": "opened"
+  },
+  {
+   "what": "Expert papers, and what each author published before",
+   "who": "OpenAlex",
+   "url": "https://openalex.org/",
+   "link": "opened",
+   "note": "Free to use (CC0)."
+  },
+  {
+   "what": "Expert essays",
+   "who": "The Conversation",
+   "url": "https://theconversation.com/",
+   "link": "opened",
+   "note": ""
+  }
+ ]
+}

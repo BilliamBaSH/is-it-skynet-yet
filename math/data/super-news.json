@@ -1,0 +1,93 @@
+{
+ "approved": "2026-12-25",
+ "looked": "2026-12-25T13:10Z",
+ "rule": [
+  "News: it’s from an outlet I approved, and the headline or web address says “superintelligence” or “superintelligent.”",
+  "Papers and essays: the title or address says the same thing, anyone can read it for free, and the author passes the same check as my experts. Each person counts once, with their latest one.",
+  "It’s from the last 90 days. The title only gets it in the door. It never decides the answer.",
+  "Then somebody reads it for one thing: does it say superintelligence is here now? Here is a yes. Not yet, never or just hype is a no. Can’t tell is a not sure. If it doesn’t say, it stays out.",
+  "Claude and Astra each read it alone, and each one’s answer is worth half. For papers that’s usually the title and the summary. If an outlet doesn’t let AIs read its articles, I read it, or it waits.",
+  "Stories about the government’s name for AI, “Super Intelligence,” are out. So are newsletters, videos and Forbes contributor posts."
+ ],
+ "readers": [
+  "claude",
+  "astra"
+ ],
+ "outlets": [
+  {
+   "name": "The Wall Street Journal",
+   "domain": "wsj.com"
+  },
+  {
+   "name": "Reuters",
+   "domain": "reuters.com"
+  },
+  {
+   "name": "ESPN",
+   "domain": "espn.com"
+  },
+  {
+   "name": "Forbes",
+   "domain": "forbes.com"
+  },
+  {
+   "name": "Financial Times",
+   "domain": "ft.com"
+  },
+  {
+   "name": "The Economist",
+   "domain": "economist.com"
+  },
+  {
+   "name": "Bloomberg",
+   "domain": "bloomberg.com"
+  },
+  {
+   "name": "National Geographic",
+   "domain": "nationalgeographic.com"
+  },
+  {
+   "name": "Popular Mechanics",
+   "domain": "popularmechanics.com"
+  },
+  {
+   "name": "Psychology Today",
+   "domain": "psychologytoday.com"
+  },
+  {
+   "name": "Scientific American",
+   "domain": "scientificamerican.com"
+  },
+  {
+   "name": "New Scientist",
+   "domain": "newscientist.com"
+  },
+  {
+   "name": "Axios",
+   "domain": "axios.com"
+  }
+ ],
+ "list": [
+  {
+   "id": "news-2026-12-24-superintelligence-were-not-ready",
+   "outlet": "Axios",
+   "title": "Superintelligence is here, and we’re not ready",
+   "date": "2026-12-24",
+   "url": "https://www.axios.com/2026/12/24/superintelligence-were-not-ready"
+  },
+  {
+   "id": "news-2026-12-16-china-ai-race-superintelligence-safety",
+   "outlet": "Axios",
+   "title": "AI’s “beat China” doctrine is starting to crack as the U.S. lead widens",
+   "date": "2026-12-16",
+   "url": "https://www.axios.com/2026/12/16/china-ai-race-superintelligence-safety"
+  },
+  {
+   "id": "news-2026-12-13-anthropic-monopoly-ai-race-superintelligence",
+   "outlet": "Axios",
+   "title": "The AI race’s ultimate endgame: One company",
+   "date": "2026-12-13",
+   "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
+  }
+ ]
+}

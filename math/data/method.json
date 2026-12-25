@@ -1,0 +1,91 @@
+{
+ "version": "0.9.2",
+ "date": "2026-12-25",
+ "changes": [
+  {
+   "version": "0.9.2",
+   "date": "2026-12-25",
+   "what": "Free papers and essays about superintelligence can count now, next to the news. The news outlets don’t let AIs read their articles, so this gives Claude and Astra something they’re allowed to read. It uses the same author check as my experts. The first search found 237, and 21 passed. Claude and Astra both found an answer in 5 of them, and all 5 say it isn’t here yet. The group needs 10, so it doesn’t count yet. The score and the word stayed the same."
+  },
+  {
+   "version": "0.9.1",
+   "date": "2026-12-25",
+   "what": "A superintelligence headline only gets an article in the door now. It doesn’t count as anything until somebody reads it and says if it claims superintelligence is here now, isn’t, or can’t be told. I changed it the same morning because counting every one as a yes meant that group could never say no. The 3 headlines so far are from an outlet that doesn’t let AIs read its articles, so they’re waiting. The score and the word stayed the same."
+  },
+  {
+   "version": "0.9",
+   "date": "2026-12-25",
+   "what": "News about superintelligence can count now, and every headline counts as a yes. That was my call. I think talk about super AI is talk about consciousness, even when the article never says so. It works like the other groups, so it sits out until there are 10. There were 3 when I added it, so the score stayed at 8.5 and so did the word. Once it counts, it can only push the score up."
+  },
+  {
+   "version": "0.8",
+   "date": "2026-12-25",
+   "what": "Astra, an AI from another company, read the same 83 pieces without seeing Claude’s answers. A piece needs an answer from both to count now, and each one’s answer is worth half. They agreed on 67. That took the count from 35 pieces to 30. Astra called one piece a yes, but Claude found no answer in it, so it doesn’t count. The index stayed at 8.5 and so did the word. Where they disagreed, the page shows what they said to each other, and that never changes the score."
+  },
+  {
+   "version": "0.7",
+   "date": "2026-12-24",
+   "what": "The AIs’ own answers can’t count now, however many there are. The page already said they never do, but the code would have let them in at 10. None had gotten in, so the score and the word stayed the same."
+  },
+  {
+   "version": "0.6",
+   "date": "2026-12-24",
+   "what": "The rule always said a university or lab job counts, but the script only looked for earlier papers. Now it checks the job printed on the paper too, if OpenAlex knows the place. That let in 2 more pieces, and 1 of them has an answer: not sure. The index stayed at 8.5 and so did the word. The site also shows the experts over 1 and 3 years, which don’t feed the score, and has the list of papers a script has been collecting."
+  },
+  {
+   "version": "0.5",
+   "date": "2026-12-24",
+   "what": "Experts replaced the news. The 13 outlets had about 3 articles that could count, most sit behind a paywall, and their terms bar programs from reading them. So now it counts free papers and essays by people who study minds, brains or AI, once each. I changed it because the old rule came up short, and we wrote the new one down before working out any score. The index went from 17.0 to 8.5, because none of the 34 pieces says yes. The word stayed the same."
+  },
+  {
+   "version": "0.4",
+   "date": "2026-12-24",
+   "what": "The news now comes only from 13 outlets picked by a rule, and only news counts. Opinion pieces get their own number. That took out 12 of the 13 articles that counted, so the news sits out until there are 10 again and the word rests on the poll. The index went from 16.2 to 17.0. The word stayed the same. The first search of the 13 came back empty, but the index the script used barely carries some of them, so that isn’t proof they wrote nothing."
+  },
+  {
+   "version": "0.3",
+   "date": "2026-12-24",
+   "what": "X and Reddit came out. X can ban an account for letting a program gather posts, and Reddit doesn’t allow gathering them without permission. So the index is now the average of the poll and the news, and that moved the word from “Maybe a little.” to “Not right now.”"
+  },
+  {
+   "version": "0.2",
+   "date": "2026-12-24",
+   "what": "The three shares come first now, and we call their average an index. Anything without proof to show came off the front. New finds wait until they’ve been read, so a word list can’t move the answer. None of this moved the word."
+  },
+  {
+   "version": "0.1",
+   "date": "2026-12-23",
+   "what": "The first one. Average the share that says yes in polls, social media and the news."
+  }
+ ],
+ "poke": [
+  {
+   "what": "The average",
+   "why": "A poll of 1,344 adults and a small pile of papers and essays each get half the say. Nothing in statistics says that’s the right split."
+  },
+  {
+   "what": "Who’s an expert",
+   "why": "One earlier paper on anything in AI is enough, and building chatbots doesn’t make somebody an expert on minds. People who write about this pick themselves, so it isn’t what experts think in general. A few authors may be mixed up with somebody who has the same name."
+  },
+  {
+   "what": "The sorting",
+   "why": "An AI reads the summary of each paper, not all of it. It could have blind spots, and some pieces are about the company that made it. No person has checked a single one."
+  },
+  {
+   "what": "The superintelligence group",
+   "why": "It goes by whether an article or paper says superintelligence is here now. I treat that as the same question as whether AI is conscious, and that’s my view. Plenty of people split them up: being smarter than us is one thing and feeling something is another. Most of the papers are by people who study AI, so some of them can count here and with the experts too."
+  },
+  {
+   "what": "The cutoffs",
+   "why": "There are five steps of 20 points, and they only got picked because 20 is a round number. {cutoff}"
+  },
+  {
+   "what": "The question",
+   "why": "The poll asks about “sentient.” Experts mostly say “conscious.” The score treats them as the same thing, and philosophers don’t."
+  },
+  {
+   "what": "Who’s counted",
+   "why": "US adults, and experts who write in English and let anybody read it free. A few pieces the rule left out lean toward yes, like one by a law and ethics researcher that accepts AI is conscious for the sake of argument. Their authors have no earlier paper in the four fields that the script could find."
+  }
+ ]
+}

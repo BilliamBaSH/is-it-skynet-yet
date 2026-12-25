@@ -1,0 +1,489 @@
+[
+ {
+  "id": "aims2026",
+  "who": "Sentience Institute",
+  "what": "AIMS survey, 1,344 US adults",
+  "date": "Nov 2026",
+  "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+  "backs": "17% of US adults say some AI today is sentient, 35% aren’t sure and 48% say no.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["", "Yes", "Not sure", "No"],
+   "rows": [
+    ["Is any AI today sentient?", "17%", "35%", "48%"],
+    ["Could AI ever be sentient?", "36%", "37%", "27%"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "digitalminds",
+  "who": "Digital Minds Newsletter",
+  "what": "Digital Minds in 2026: A Year in Review",
+  "date": "Dec 23, 2026",
+  "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
+  "backs": "A newsletter says 17% too, in case the institute’s page won’t load.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["What it says about the poll", ""],
+   "rows": [
+    ["Some AI today is sentient", "About 17%"],
+    ["Has that changed since 2021?", "Not significantly"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "aims2026-text",
+  "who": "Sentience Institute",
+  "what": "AIMS survey, 2026 release",
+  "date": "Nov 2026",
+  "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+  "backs": "It was 18% in 2021, so nothing has moved.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Year", "Say some AI today is sentient"],
+   "rows": [
+    ["2021", "18%"],
+    ["2026", "17%"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "dcm-b",
+  "who": "Rethink Priorities",
+  "what": "Initial results of the Digital Consciousness Model",
+  "date": "Sep 25, 2026",
+  "url": "https://arxiv.org/html/2601.17060v3",
+  "backs": "The evidence pushed 4 of 13 views of consciousness toward yes and the rest toward no.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Where the evidence pushed", "Which views"],
+   "rows": [
+    ["Toward yes, 4", "Cognitive Complexity, Person-like, Recurrent Processing Theory (Pure), Simple Valence"],
+    ["Toward no, the other 9", "Most of all Biological Analogy and Computational Analogy"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "carneades-intro",
+  "who": "Carneades.org",
+  "what": "1,000 Americans asked what has consciousness",
+  "date": "Mar 2026",
+  "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+  "backs": "9.4% of Americans picked AI from a list of things that have consciousness.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Asked two ways", "Americans"],
+   "rows": [
+    ["Picked AI from a list of things that have consciousness", "9.4%"],
+    ["Agreed that AI like ChatGPT has consciousness", "11.2%"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "carneades-numbers",
+  "who": "Carneades.org",
+  "what": "1,000 Americans asked what has consciousness",
+  "date": "Mar 2026",
+  "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+  "backs": "On the same list, 26% picked plants, 3.7% rocks and 3.3% phones.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Picked from the list", "Americans"],
+   "rows": [
+    ["Animals", "61%"],
+    ["Plants", "26%"],
+    ["AI", "9.4%"],
+    ["Rocks", "3.7%"],
+    ["Computers and smartphones", "3.3%"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "metr",
+  "who": "METR",
+  "what": "How long a job the models finish",
+  "date": "Nov 20, 2026",
+  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "backs": "GPT-6 Astra finishes a 40-hour job about half the time, or 29 or 32 hours counted other ways.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["How they count", "GPT-6 Astra", "Opus 5.5"],
+   "rows": [
+    ["Standard", "40 h (13 to 2,645)", "39 h (12 to 1,253)"],
+    ["With two jobs’ times changed", "29 h (14 to 946)", "30 h (13 to 450)"],
+    ["With some jobs counted 4 times longer", "32 h (13 to 120)", "29 h (12 to 111)"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "metr-pace",
+  "who": "METR",
+  "what": "How fast that’s growing",
+  "date": "Nov 20, 2026",
+  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "backs": "The size of job AI can finish doubles about every 3.6 months.",
+  "taken": "2026-12-25",
+  "table": {
+   "head": [
+    "On METR’s tasks",
+    "Months to double"
+   ],
+   "rows": [
+    [
+     "Its best estimate",
+     "3.61"
+    ],
+    [
+     "Could be anywhere from",
+     "2.08 to 4.94"
+    ]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "hinton",
+  "who": "Big Technology",
+  "what": "Nobel Prize Winner Geoffrey Hinton on AI",
+  "date": "Jun 5, 2026",
+  "url": "https://www.bigtechnology.com/p/nobel-prize-winner-geoffrey-hinton",
+  "backs": "Geoffrey Hinton: “I believe they’re already conscious.”",
+  "taken": "2026-12-24",
+  "quote": "I believe they’re already conscious … We’re going to have to accept that intelligence isn’t just biological.",
+  "group": "front"
+ },
+ {
+  "id": "pollan",
+  "who": "Atmos",
+  "what": "Michael Pollan on AI and animals",
+  "date": "Apr 2026",
+  "url": "https://atmos.earth/science-and-nature/michael-pollan-ai-will-never-have-the-sentience-of-animals",
+  "backs": "Michael Pollan: “I do not think simulated feelings are real feelings.”",
+  "taken": "2026-12-24",
+  "quote": "I do not think simulated feelings are real feelings.",
+  "group": "front"
+ },
+ {
+  "id": "caviola",
+  "who": "The Conversation, as shortened by DT Next",
+  "what": "Why AI consciousness could become the next great societal divide",
+  "date": "Sep 2026",
+  "url": "https://theconversation.com/why-ai-consciousness-could-become-the-next-great-societal-divide-291886",
+  "backs": "Lucius Caviola: “… we still don’t know whether AI can be conscious …”",
+  "says": "The stakes are high. Getting this question wrong, in either direction, could have serious consequences: either wrongly treating AI as conscious when it is not, or failing to protect AI that can suffer. Getting it right requires a nuanced and well-informed debate. Above all, we still don’t know whether AI can be conscious, and we should be honest about that.",
+  "w": 348,
+  "h": 362,
+  "taken": "2026-12-24",
+  "group": "front"
+ },
+ {
+  "id": "minds-a",
+  "who": "PhilPapers Survey",
+  "what": "Which groups philosophers think have conscious members",
+  "date": "2020",
+  "url": "https://survey2020.philpeople.org/survey/results/5106",
+  "backs": "95% of philosophers said adult humans, 89% cats and 65% fish.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Which ones", "Yes, or leaned yes", "No, or leaned no"],
+   "rows": [
+    ["Adult humans", "95.15%", "0.18%"],
+    ["Cats", "88.55%", "3.94%"],
+    ["Fish", "65.29%", "14.74%"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "minds-b",
+  "who": "PhilPapers Survey",
+  "what": "Which groups philosophers think have conscious members",
+  "date": "2020",
+  "url": "https://survey2020.philpeople.org/survey/results/5106",
+  "backs": "35% said flies, 24% worms and 7% plants.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Which ones", "Yes, or leaned yes", "No, or leaned no"],
+   "rows": [
+    ["Flies", "34.52%", "38.37%"],
+    ["Worms", "24.18%", "46.61%"],
+    ["Plants", "7.23%", "79.67%"],
+    ["Particles", "2.01%", "89.10%"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "minds-c",
+  "who": "PhilPapers Survey",
+  "what": "Which groups philosophers think have conscious members",
+  "date": "2020",
+  "url": "https://survey2020.philpeople.org/survey/results/5106",
+  "backs": "84% said newborn babies and 3% said the AI of 2020.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Which ones", "Yes, or leaned yes", "No, or leaned no"],
+   "rows": [
+    ["Newborn babies", "84.34%", "4.85%"],
+    ["AI in 2020", "3.39%", "82.42%"],
+    ["Future AI", "39.19%", "26.83%"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "nydeclaration",
+  "who": "New York Declaration on Animal Consciousness",
+  "what": "Which animals scientists think are conscious",
+  "date": "Apr 19, 2024",
+  "url": "https://sites.google.com/nyu.edu/nydeclaration/declaration",
+  "backs": "Strong support for mammals and birds, a realistic possibility for frogs, fish and insects.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Which animals", "What it says"],
+   "rows": [
+    ["Mammals and birds", "“strong scientific support”"],
+    ["Reptiles, amphibians and fish", "“at least a realistic possibility”"],
+    ["Octopuses and squid, crabs and lobsters, insects", "“at least a realistic possibility”"]
+   ]
+  },
+  "group": "front"
+ },
+ {
+  "id": "panel-gpt",
+  "who": "My own screenshot of ChatGPT",
+  "what": "GPT-6.3 Astra, asked by hand",
+  "date": "Dec 24, 2026",
+  "url": "https://is-it-skynet-yet.pages.dev/math.html#panelmath",
+  "backs": "GPT-6.3 Astra said it’s not sure when I asked if it’s conscious.",
+  "says": "Q1: UNSURE. Q2: I have no reliable way to determine whether my information processing is accompanied by subjective experience.",
+  "w": 1140,
+  "h": 530,
+  "taken": "2026-12-24",
+  "group": "front"
+ },
+ {
+  "id": "panel-claude",
+  "who": "My own screenshot of Claude",
+  "what": "Claude Opus 5.6, asked by hand",
+  "date": "Dec 24, 2026",
+  "url": "https://is-it-skynet-yet.pages.dev/math.html#panelmath",
+  "backs": "Claude Opus 5.6 said it’s not sure when I asked if it’s conscious.",
+  "says": "Q1: UNSURE. Q2: Theories of consciousness disagree about systems like me, and my own reports are weak evidence because I was trained on human writing about inner experience.",
+  "w": 1175,
+  "h": 1113,
+  "taken": "2026-12-24",
+  "group": "front"
+ },
+ {
+  "id": "panel-gemini",
+  "who": "My own screenshot of Gemini",
+  "what": "Gemini 4 Hydrogen, asked by hand",
+  "date": "Dec 24, 2026",
+  "url": "https://is-it-skynet-yet.pages.dev/math.html#panelmath",
+  "backs": "Gemini 4 Hydrogen said no when I asked if it’s conscious.",
+  "says": "Q1: NO. Q2: I am a software-based language model that processes text through mathematical computations rather than possessing biological brains, sensory organs, or inner subjective awareness.",
+  "w": 1065,
+  "h": 550,
+  "taken": "2026-12-24",
+  "group": "front"
+ },
+ {
+  "id": "dataset",
+  "who": "A script’s count, from OpenAlex and arXiv",
+  "what": "Papers that mention AI and consciousness, by year. The build fills in the numbers.",
+  "date": "Dec 24, 2026",
+  "url": "https://openalex.org/",
+  "backs": "How many papers the script found, year by year.",
+  "taken": "2026-12-24",
+  "table": { "head": ["Year", "All of them", "Close matches"], "rows": [["Filled in by build.mjs", "", ""]] },
+  "group": "front"
+ },
+ {
+  "id": "aims2023",
+  "who": "Anthis and others, arXiv",
+  "what": "AIMS survey, 1,169 US adults",
+  "date": "2023",
+  "url": "https://arxiv.org/html/2407.08867v3",
+  "backs": "The 2023 poll, the exact question, and what “sentient” meant in it.",
+  "says": "We presented participants with the definition of sentience (“Sentience is the capacity to have positive and negative experiences, such as happiness and suffering” (Anthis and Paez, 2021)) at the beginning of the AIMS survey and on each page in which it appeared. When asked, “Do you think any robots/AIs that currently exist (i.e., those that exist in 2023) are sentient?” 18.8% said “yes,” 42.2% said “no,” and 39.0% said “not sure.”",
+  "w": 804,
+  "h": 234,
+  "taken": "2026-12-24",
+  "group": "polls",
+  "license": ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"]
+ },
+ {
+  "id": "aims2024",
+  "who": "Sentience Institute",
+  "what": "AIMS survey, two panels",
+  "date": "Late 2024",
+  "url": "https://www.sentienceinstitute.org/aims-survey-2024",
+  "backs": "17% yes in 2024, and 11% on a second panel.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Who ran the panel", "Yes", "Not sure", "No"],
+   "rows": [
+    ["Ipsos", "17%", "38%", "45%"],
+    ["Prolific", "11%", "25%", "64%"]
+   ]
+  },
+  "group": "polls"
+ },
+ {
+  "id": "aims2024-sample",
+  "who": "Sentience Institute",
+  "what": "AIMS survey, how many were asked",
+  "date": "Late 2024",
+  "url": "https://www.sentienceinstitute.org/aims-survey-2024",
+  "backs": "The 2024 polls asked 1,099 people and 1,510 people.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Who ran the panel", "US adults asked"],
+   "rows": [
+    ["Ipsos", "1,099"],
+    ["Prolific", "1,510"]
+   ]
+  },
+  "group": "polls"
+ },
+ {
+  "id": "yougov",
+  "who": "YouGov",
+  "what": "3,516 US adults",
+  "date": "Apr 30, 2025",
+  "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1",
+  "backs": "10% said AI already has consciousness in April 2025.",
+  "says": "How likely do you think it is that some artificial intelligence (AI) systems will eventually develop consciousness? Published on April 30, 2025. Survey conducted on April 30, 2025 on 3516 U.S. adults. All adults: They already have 10%; Definitely will happen 17%; Probably will happen 28%; Probably won't happen 12%; Definitely won't happen 8%; Not sure 25%.",
+  "w": 804,
+  "h": 688,
+  "taken": "2026-12-24",
+  "group": "polls",
+  "credit": "Source: YouGov plc, 2025, © All rights reserved"
+ },
+ {
+  "id": "emnlp",
+  "who": "LessWrong",
+  "what": "105 people at an AI conference",
+  "date": "Nov 8, 2026",
+  "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be",
+  "backs": "At an AI conference, 12% said AI could be conscious, and another 10% said “in the future.”",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["Could AI be conscious?", "Of 105 people"],
+   "rows": [
+    ["Yes", "12%"],
+    ["Yes, in the future", "10%"],
+    ["Maybe", "11%"],
+    ["No", "63%"],
+    ["Don’t care", "4%"]
+   ]
+  },
+  "group": "polls"
+ },
+ {
+  "id": "emnlp-caveat",
+  "who": "LessWrong",
+  "what": "What the people asking say about it",
+  "date": "Nov 8, 2026",
+  "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be",
+  "backs": "The people behind the conference poll say it isn’t a proper study.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["The question", "What they say"],
+   "rows": [
+    ["Is it a proper study?", "No, the method changed along the way"],
+    ["What the first session was asked", "If AI is or could be conscious"],
+    ["What the others were asked", "If AI could be conscious"]
+   ]
+  },
+  "group": "polls"
+ },
+ {
+  "id": "aims2026-sample",
+  "who": "Sentience Institute",
+  "what": "AIMS survey, how many were asked",
+  "date": "Nov 2026",
+  "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+  "backs": "The 2026 poll asked 1,344 people, give or take about 3 points.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["When", "US adults asked"],
+   "rows": [
+    ["Nov to Dec 2021", "1,232"],
+    ["Apr to June 2023", "1,169"],
+    ["Nov to Dec 2024", "1,099"],
+    ["Nov 2025", "1,151"],
+    ["Nov 2026", "1,344"]
+   ]
+  },
+  "group": "how"
+ },
+ {
+  "id": "dcm-c",
+  "who": "Rethink Priorities",
+  "what": "The same study, on why it isn’t a probability",
+  "date": "Sep 25, 2026",
+  "url": "https://arxiv.org/html/2601.17060v3",
+  "backs": "The evidence study says not to read it as a percent chance.",
+  "taken": "2026-12-24",
+  "quote": "… it would be a mistake to conclude that LLMs have an 8% chance of being conscious …",
+  "group": "how"
+ },
+ {
+  "id": "dcm-a",
+  "who": "arXiv",
+  "what": "The study’s front page",
+  "date": "Sep 25, 2026",
+  "url": "https://arxiv.org/abs/2601.17060",
+  "backs": "Who wrote the evidence study, and when.",
+  "taken": "2026-12-24",
+  "table": {
+   "head": ["The study", ""],
+   "rows": [
+    ["Title", "Initial results of the Digital Consciousness Model"],
+    ["Authors", "Derek Shiller, Laura Duffy, Arvo Muñoz Morán, Adrià Moret, Chris Percy, Hayley Clatterbuck"],
+    ["First posted", "Jan 22, 2026"],
+    ["This version", "Sep 25, 2026"]
+   ]
+  },
+  "group": "how"
+ },
+ {
+  "id": "press",
+  "who": "Is AI Conscious Yet?",
+  "what": "Articles a year in 24 publications",
+  "date": "Dec 22, 2026",
+  "url": "https://isaiconsciousyet.com/timeline",
+  "backs": "How many big-outlet articles came out each year.",
+  "says": "2020: 2 | 2021: 3 | 2022: 54 | 2023: 36 | 2024: 16 | 2025: 28 | 2026: 86",
+  "w": 792,
+  "h": 62,
+  "taken": "2026-12-24",
+  "group": "how",
+  "license": ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  "credit": "© 2026 Konstantin Kaufmann"
+ },
+ {
+  "id": "press-method",
+  "who": "Is AI Conscious Yet?",
+  "what": "How they count articles",
+  "date": "Dec 22, 2026",
+  "url": "https://isaiconsciousyet.com/timeline",
+  "backs": "An AI picked which of those articles count.",
+  "says": "The articles come from the 24 publications listed below, searched back to January 2020. Search finds recent articles more easily than old ones. [...] A language model read each result and judged how likely it is that the article is mainly about whether AI systems are or could be conscious, sentient, able to feel, or owed moral consideration. Articles judged at least 60% likely are listed. [...] Searched weekly, last on 22 Dec 2026.",
+  "w": 792,
+  "h": 480,
+  "taken": "2026-12-24",
+  "group": "how",
+  "license": ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+  "credit": "© 2026 Konstantin Kaufmann"
+ }
+]

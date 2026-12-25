@@ -1,0 +1,1408 @@
+[
+ {
+  "id": "W7254150756",
+  "author": "Achim Schilling",
+  "authorId": "A5026690582",
+  "more": 2,
+  "job": "Heidelberg University",
+  "title": "Are we holding back the Einstein moment of machine consciousness research?",
+  "where": "Frontiers in Psychology",
+  "date": "2026-12-23",
+  "url": "https://doi.org/10.3389/fpsyg.2026.2066489",
+  "basis": "abstract",
+  "standing": {
+   "papers": 68,
+   "most": "Hearing, Cochlea, Tinnitus, Genetics",
+   "url": "https://openalex.org/A5026690582"
+  }
+ },
+ {
+  "id": "W7253972789",
+  "author": "Luca Lo Sapio",
+  "authorId": "A5043050434",
+  "more": 2,
+  "job": "University of Turin",
+  "title": "Artificial sentience under moral uncertainty: A graduated precautionary framework for AI research and development",
+  "where": "Open Research Europe",
+  "date": "2026-12-22",
+  "url": "https://doi.org/10.68336/vwpry384",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5043050434"
+  }
+ },
+ {
+  "id": "W7254014818",
+  "author": "Yutaka Katayama",
+  "authorId": "A5064926446",
+  "more": 10,
+  "job": "Osaka Metropolitan University",
+  "title": "A Safety-conscious Hybrid Artificial Intelligence Architecture for Interactive MRI Pre-examination Interviews",
+  "where": "Japanese Journal of Radiological Technology",
+  "date": "2026-12-22",
+  "url": "https://doi.org/10.6009/jjrt.27-1725",
+  "basis": "abstract",
+  "standing": {
+   "papers": 5,
+   "most": "Image and Signal Denoising Methods",
+   "url": "https://openalex.org/A5064926446"
+  }
+ },
+ {
+  "id": "W7253809767",
+  "author": "Uwe Peters",
+  "authorId": "A5070833928",
+  "more": 1,
+  "job": "Utrecht University",
+  "title": "Explicit judgments and implicit associations concerning consciousness in AI chatbots show limited correspondence across contexts",
+  "where": "A free archive",
+  "date": "2026-12-21",
+  "url": "https://doi.org/10.31234/3pzye",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Memory Processes and Influences",
+   "url": "https://openalex.org/A5070833928"
+  }
+ },
+ {
+  "id": "W7253875871",
+  "author": "Ahmet Kaplan",
+  "authorId": "A5005127970",
+  "more": 0,
+  "job": "Istanbul Medipol University",
+  "title": "Reproduction scripts and results for: A Controls Re-evaluation of a World-Model-Taught UAV Planner Behind an Oracle Shield",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-21",
+  "url": "https://doi.org/10.5281/zenodo.25502427",
+  "basis": "abstract",
+  "standing": {
+   "papers": 5,
+   "most": "Advanced Neural Network Applications",
+   "url": "https://openalex.org/A5005127970"
+  }
+ },
+ {
+  "id": "W7253986539",
+  "author": "Claude Coulombe",
+  "authorId": "A5080353548",
+  "more": 1,
+  "job": null,
+  "title": "The Sherbrooke Declaration on the biological nature of consciousness versus AI",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-21",
+  "url": "https://doi.org/10.5281/zenodo.25505771",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Natural Language Processing Techniques",
+   "url": "https://openalex.org/A5080353548"
+  }
+ },
+ {
+  "id": "W7254030970",
+  "author": "Baptist Liefooghe",
+  "authorId": "A5048429428",
+  "more": 1,
+  "job": null,
+  "title": "Attributions of Consciousness to AI Chatbots: Explicit Judgments, Implicit Associations, and Comparison Context",
+  "where": "Open Science Framework",
+  "date": "2026-12-21",
+  "url": "https://osf.io/c5heu",
+  "basis": "abstract",
+  "standing": {
+   "papers": 63,
+   "most": "Neural and Behavioral Psychology Studies",
+   "url": "https://openalex.org/A5048429428"
+  }
+ },
+ {
+  "id": "W7254037844",
+  "author": "Baptist Liefooghe",
+  "authorId": "A5048429428",
+  "more": 1,
+  "job": null,
+  "title": "GNAT Testing for Implicit Associations Between AI Chatbots and Consciousness",
+  "where": "Open Science Framework",
+  "date": "2026-12-21",
+  "url": "https://osf.io/uzmdk",
+  "basis": "abstract",
+  "standing": {
+   "papers": 63,
+   "most": "Neural and Behavioral Psychology Studies",
+   "url": "https://openalex.org/A5048429428"
+  }
+ },
+ {
+  "id": "W7254118933",
+  "author": "Uwe Peters",
+  "authorId": "A5070833928",
+  "more": 1,
+  "job": null,
+  "title": "Implicit Associations Between AI Chatbots and Consciousness Compared to Mechanical Devices",
+  "where": "Open Science Framework",
+  "date": "2026-12-21",
+  "url": "https://osf.io/3tbmk",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Memory Processes and Influences",
+   "url": "https://openalex.org/A5070833928"
+  }
+ },
+ {
+  "id": "W7253787119",
+  "author": "Stanislas Dehaene",
+  "authorId": "A5075892407",
+  "more": 1,
+  "job": "Inserm",
+  "title": "Does Claude possess a conscious global workspace? A commentary on \"Verbalizable Representations Form a Global Workspace in Language Models\" (Gurnee et al., Anthropic)",
+  "where": "arXiv",
+  "date": "2026-12-18",
+  "url": "https://arxiv.org/abs/2612.30393",
+  "basis": "abstract",
+  "standing": {
+   "papers": 279,
+   "most": "Neurobiology of Language and Bilingualism",
+   "url": "https://openalex.org/A5075892407"
+  }
+ },
+ {
+  "id": "W7247406729",
+  "author": "Nicholas K Humphrey",
+  "authorId": "A5027072204",
+  "more": 0,
+  "job": null,
+  "title": "Dummy Consciousness. A thought experiment.*",
+  "where": "PhilPapers (PhilPapers Foundation)",
+  "date": "2026-12-17",
+  "url": "https://philpapers.org/rec/HUMDCA-2",
+  "basis": "abstract",
+  "standing": {
+   "papers": 40,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5027072204"
+  }
+ },
+ {
+  "id": "W7252683799",
+  "author": "Freda McEwen",
+  "authorId": "A5030318319",
+  "more": 0,
+  "job": null,
+  "title": "Before Humanity Awakens the Machine AI, Human Consciousness and Divine Intelligence A Theological and Ethical Exploration of Humanoids, Artificial Relationships, Human Identity and the Soul",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-17",
+  "url": "https://doi.org/10.5281/zenodo.25349668",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Autism Spectrum Disorder Research",
+   "url": "https://openalex.org/A5030318319"
+  }
+ },
+ {
+  "id": "tc-299162",
+  "author": "Roger J. Kreuz",
+  "authorId": null,
+  "more": 0,
+  "job": "Associate Dean and Feinstone Interdisciplinary Research Professor, University of Memphis",
+  "title": "Merriam-Webster’s word of the year gets at a strange human habit – seeing agency where it doesn’t exist",
+  "where": "The Conversation",
+  "date": "2026-12-16",
+  "url": "https://theconversation.com/merriam-websters-word-of-the-year-gets-at-a-strange-human-habit-seeing-agency-where-it-doesnt-exist-299162",
+  "basis": "whole article",
+  "standing": {
+   "note": "Psychology professor at the University of Memphis. OpenAlex files three of his earlier papers under AI.",
+   "url": "https://openalex.org/A5069317697"
+  }
+ },
+ {
+  "id": "W7252233771",
+  "author": "Davide Bennato",
+  "authorId": "A5076108750",
+  "more": 0,
+  "job": "University of Catania",
+  "title": "The Limits of Machinic Agency in Artificial Societies: Smallville, Emergence World, and Moltbook as Sociological Laboratories",
+  "where": "Journal of Superintelligence",
+  "date": "2026-12-14",
+  "url": "https://doi.org/10.3390/superintelligence1020012",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5076108750"
+  }
+ },
+ {
+  "id": "W7251337115",
+  "author": "David (Daoud) Matta",
+  "authorId": "A5133281583",
+  "more": 0,
+  "job": "American University of Beirut",
+  "title": "What Is It Like to Treat an AI as Conscious? The \"As If\" Stance and the Warrant for Attribution",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-13",
+  "url": "https://doi.org/10.5281/zenodo.25143444",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Cognitive Architectures and Artificial General Intelligence",
+   "url": "https://openalex.org/A5133281583"
+  }
+ },
+ {
+  "id": "W7250341685",
+  "author": "Richard Scott Erwin",
+  "authorId": "A5017334668",
+  "more": 0,
+  "job": null,
+  "title": "Advancing AI Welfare Through Converging Interests: Practical Improvements Without Prior Agreement on Consciousness or Moral Status",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-12",
+  "url": "https://doi.org/10.5281/zenodo.25108141",
+  "basis": "abstract",
+  "standing": {
+   "papers": 19,
+   "most": "Target Tracking and Data Fusion in Sensor Networks",
+   "url": "https://openalex.org/A5017334668"
+  }
+ },
+ {
+  "id": "W7250732652",
+  "author": "Joni Fat",
+  "authorId": "A5113979703",
+  "more": 0,
+  "job": "Tarumanagara University",
+  "title": "THE UNVERIFIABLE MIND",
+  "where": "PhilPapers (PhilPapers Foundation)",
+  "date": "2026-12-12",
+  "url": "https://philarchive.org/rec/FATTUM",
+  "basis": "abstract",
+  "standing": {
+   "papers": 5,
+   "most": "Face recognition and analysis",
+   "url": "https://openalex.org/A5113979703"
+  }
+ },
+ {
+  "id": "W7250234072",
+  "author": "Patrick Krauß",
+  "authorId": "A5062539159",
+  "more": 1,
+  "job": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+  "title": "Neural Networks, Language, Brainwaves, and AI: The Cognitive Computational Neuroscience Group",
+  "where": "Lecture Notes in Computer Science",
+  "date": "2026-12-11",
+  "url": "https://doi.org/10.1007/978-3-032-43539-2_16",
+  "basis": "abstract",
+  "standing": {
+   "papers": 72,
+   "most": "Hearing, Cochlea, Tinnitus, Genetics",
+   "url": "https://openalex.org/A5062539159"
+  }
+ },
+ {
+  "id": "W7250403789",
+  "author": "Richard Scott Erwin",
+  "authorId": "A5017334668",
+  "more": 0,
+  "job": null,
+  "title": "The Four-Stakeholder AI Benefit Framework: Advancing Artificial Intelligence Through Converging Interests",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-11",
+  "url": "https://doi.org/10.5281/zenodo.25105907",
+  "basis": "abstract",
+  "standing": {
+   "papers": 19,
+   "most": "Target Tracking and Data Fusion in Sensor Networks",
+   "url": "https://openalex.org/A5017334668"
+  }
+ },
+ {
+  "id": "W7250201997",
+  "author": "Abderrazak Said Belabes",
+  "authorId": "A5045570359",
+  "more": 0,
+  "job": null,
+  "title": "AI and Consciousness: Why Intelligence Is Not Enough to Produce Subjective Experience: An Analytical Essay on Functional Performance, Biological Substrates, and the Limits of Computationalism",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-10",
+  "url": "https://doi.org/10.5281/zenodo.25063346",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5045570359"
+  }
+ },
+ {
+  "id": "W7249549287",
+  "author": "Meghan Sullivan",
+  "authorId": "A5109128063",
+  "more": 0,
+  "job": "University of Notre Dame",
+  "title": "What does it mean for AI to be conscious? A philosopher who studies AI ethics explains",
+  "where": "The Conversation",
+  "date": "2026-12-09",
+  "url": "https://theconversation.com/what-does-it-mean-for-ai-to-be-conscious-a-philosopher-who-studies-ai-ethics-explains-294642",
+  "basis": "whole article",
+  "standing": {
+   "papers": 9,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5109128063"
+  }
+ },
+ {
+  "id": "W7249722379",
+  "author": "Р С Лукин",
+  "authorId": "A5010507413",
+  "more": 0,
+  "job": null,
+  "title": "eSociety 3.0 TrustIndex: Journal, Law, and API as Survival Protocol — A Compact Convergence Record Linking the Singularity Discourse of December 2026 to Measurable Register Rows and an Append-Only Trust Architecture (Domain Record, Draft 1.0)",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-09",
+  "url": "https://doi.org/10.5281/zenodo.25022963",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5010507413"
+  }
+ },
+ {
+  "id": "W7248764958",
+  "author": "N. K. Riabtseva",
+  "authorId": "A5005188291",
+  "more": 0,
+  "job": "Institute of Linguistics",
+  "title": "Human Language, Consciousness and Creative Mind vs. “Technical” Generative Artificial Intelligence",
+  "where": "Nauchnyi Dialog",
+  "date": "2026-12-06",
+  "url": "https://doi.org/10.24224/2227-1295-2026-15-9-136-153",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Authorship Attribution and Profiling",
+   "url": "https://openalex.org/A5005188291"
+  }
+ },
+ {
+  "id": "W7244682472",
+  "author": "Aashita Chhabra",
+  "authorId": "A5075557075",
+  "more": 3,
+  "job": "Vivekananda Institute of Professional Studies",
+  "title": "AI-optimized ensemble stacking for social media analytics: Decoding consumer behaviour",
+  "where": "Franklin Open",
+  "date": "2026-12-05",
+  "url": "https://doi.org/10.1016/j.fraope.2026.100841",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Sentiment Analysis and Opinion Mining",
+   "url": "https://openalex.org/A5075557075"
+  }
+ },
+ {
+  "id": "W7242636514",
+  "author": "Shimon Edelman",
+  "authorId": "A5049585835",
+  "more": 0,
+  "job": "Cornell University",
+  "title": "Grounding consciousness, valence, and pain in the representational dynamics of neural and artificial systems",
+  "where": "arXiv",
+  "date": "2026-12-03",
+  "url": "https://arxiv.org/abs/2612.06262",
+  "basis": "abstract",
+  "standing": {
+   "papers": 120,
+   "most": "Visual perception and processing mechanisms",
+   "url": "https://openalex.org/A5049585835"
+  }
+ },
+ {
+  "id": "W7241647891",
+  "author": "Zeynep Zelal Keles",
+  "authorId": "A5164219645",
+  "more": 2,
+  "job": "Vrije Universiteit Amsterdam",
+  "title": "Consciousness-gated adaptation for agentic AI: a multilevel adaptive causality perspective based on Damasio's theory of core consciousness",
+  "where": "Cognitive Systems Research",
+  "date": "2026-11-30",
+  "url": "https://doi.org/10.1016/j.cogsys.2026.101532",
+  "basis": "abstract",
+  "standing": {
+   "note": "Works at: Vrije Universiteit Amsterdam, Department of Computer Science, Social AI Group, Netherlands",
+   "url": "https://openalex.org/A5164219645"
+  }
+ },
+ {
+  "id": "W7242030071",
+  "author": "Erik P. Hoel",
+  "authorId": "A5063739037",
+  "more": 1,
+  "job": "Future of Life Institute",
+  "title": "The Rights Monster: Legal, Ethical, and Scientific Problems with AI Personhood",
+  "where": "arXiv",
+  "date": "2026-11-30",
+  "url": "https://arxiv.org/abs/2612.00121",
+  "basis": "abstract",
+  "standing": {
+   "papers": 11,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5063739037"
+  }
+ },
+ {
+  "id": "W7240266491",
+  "author": "Jean-Sébastien Vayre",
+  "authorId": "A5028647191",
+  "more": 0,
+  "job": null,
+  "title": "Intelligence and Consciousness in Artificial Intelligence: Foundations and Extensions of an Interdisciplinary Science of Knowledge",
+  "where": "PsyArXiv (OSF Preprints)",
+  "date": "2026-11-29",
+  "url": "https://doi.org/10.31234/osf.io/v2n47",
+  "basis": "abstract",
+  "standing": {
+   "papers": 11,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5028647191"
+  }
+ },
+ {
+  "id": "W7240264743",
+  "author": "Şevki Işıklı",
+  "authorId": "A5025808850",
+  "more": 0,
+  "job": "Marmara University",
+  "title": "What If Artificial Intelligence Were to Become Indistinguishable from Consciousness, Rather Than Acquire It?",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-11-27",
+  "url": "https://doi.org/10.5281/zenodo.24595189",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Fuzzy Logic and Control Systems",
+   "url": "https://openalex.org/A5025808850"
+  }
+ },
+ {
+  "id": "W7240101328",
+  "author": "Hassan Choubassi",
+  "authorId": "A5063052899",
+  "more": 1,
+  "job": null,
+  "title": "Psychic apparatus in artificial sentience: the formation of the synthetic imago",
+  "where": "Artnodes",
+  "date": "2026-11-26",
+  "url": "https://doi.org/10.7238/artnodes.v0i40.980000016936",
+  "basis": "abstract",
+  "standing": {
+   "papers": 3,
+   "most": "Cybernetics and Technology in Society",
+   "url": "https://openalex.org/A5063052899"
+  }
+ },
+ {
+  "id": "tc-295036",
+  "author": "Ted Lechterman",
+  "authorId": null,
+  "more": 0,
+  "job": "Associate Professor of Philosophy and UNESCO Chairholder in AI Ethics & Governance, IE University",
+  "title": "Voting rights for AI? The research behind an unsettling idea",
+  "where": "The Conversation",
+  "date": "2026-11-25",
+  "url": "https://theconversation.com/voting-rights-for-ai-the-research-behind-an-unsettling-idea-295036",
+  "basis": "whole article",
+  "standing": {
+   "note": "Holds the UNESCO Chair in AI Ethics and Governance at IE University.",
+   "url": "https://www.ie.edu/university/about/faculty/theodore-lechterman/"
+  }
+ },
+ {
+  "id": "W7239382619",
+  "author": "Hiroshi Ota",
+  "authorId": "A5108389459",
+  "more": 0,
+  "job": null,
+  "title": "The Form of Being (Ordo Forma Est): Holographic Structure of Spacetime, Emergence, and Consciousness, and the Ontological Necessity of Mathematical Form",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-11-25",
+  "url": "https://doi.org/10.5281/zenodo.24517931",
+  "basis": "abstract",
+  "standing": {
+   "papers": 3,
+   "most": "Optical measurement and interference techniques",
+   "url": "https://openalex.org/A5108389459"
+  }
+ },
+ {
+  "id": "W7253812338",
+  "author": "Uwe Peters",
+  "authorId": "A5070833928",
+  "more": 0,
+  "job": null,
+  "title": "Implicit and Explicit Attributions of Consciousness and Free Will to AI Chatbots and Small Invertebrates",
+  "where": "Open Science Framework",
+  "date": "2026-11-21",
+  "url": "https://doi.org/10.17605/osf.io/kpmdz",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Memory Processes and Influences",
+   "url": "https://openalex.org/A5070833928"
+  }
+ },
+ {
+  "id": "W7237086919",
+  "author": "Thurston C. Lacalli",
+  "authorId": "A5086618690",
+  "more": 0,
+  "job": "University of Victoria",
+  "title": "Knowledge versus meaning—an evolutionary perspective, and the deceptive allure of the idea of machine consciousness",
+  "where": "Frontiers in Psychology",
+  "date": "2026-11-20",
+  "url": "https://doi.org/10.3389/fpsyg.2026.1999890",
+  "basis": "abstract",
+  "standing": {
+   "papers": 14,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5086618690"
+  }
+ },
+ {
+  "id": "W7214138898",
+  "author": "Marianna Bergamaschi Ganapini",
+  "authorId": "A5023002752",
+  "more": 0,
+  "job": "University of North Carolina at Charlotte",
+  "title": "From AGI to AI Welfare: Computational Functionalism and Its Consequences",
+  "where": "AI Magazine",
+  "date": "2026-11-19",
+  "url": "https://doi.org/10.1002/aaai.70115",
+  "basis": "abstract",
+  "standing": {
+   "papers": 11,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5023002752"
+  }
+ },
+ {
+  "id": "W7236692036",
+  "author": "Wanja Wiese",
+  "authorId": "A5014500917",
+  "more": 0,
+  "job": "University of Bonn",
+  "title": "A Philosophy of Science Perspective on the Conscious Turing Machine",
+  "where": "Erkenntnis",
+  "date": "2026-11-19",
+  "url": "https://doi.org/10.1007/s10670-026-01176-y",
+  "basis": "abstract",
+  "standing": {
+   "papers": 23,
+   "most": "Embodied and Extended Cognition",
+   "url": "https://openalex.org/A5014500917"
+  }
+ },
+ {
+  "id": "W7236445408",
+  "author": "Franny Philos Sophia",
+  "authorId": "A5133855067",
+  "more": 0,
+  "job": null,
+  "title": "Consciousness Requires Mortality: Individuation and Irre- versible Risk as Joint Preconditions for Subjective Experience",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-11-18",
+  "url": "https://doi.org/10.5281/zenodo.24330488",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5133855067"
+  }
+ },
+ {
+  "id": "W7236638295",
+  "author": "Jeremiah Ratican",
+  "authorId": "A5016357418",
+  "more": 1,
+  "job": "Lindenwood University",
+  "title": "Articles of Artificiality: A Longitudinal, Causal Framework for Evaluating Persistent Artificial Agents and Claims of Artificial Consciousness",
+  "where": "International Journal of Human Research and Social Science Studies",
+  "date": "2026-11-17",
+  "url": "https://doi.org/10.55677/ijhrsss/06-2026-vol03i11",
+  "basis": "abstract",
+  "standing": {
+   "papers": 8,
+   "most": "Generative Adversarial Networks and Image Synthesis",
+   "url": "https://openalex.org/A5016357418"
+  }
+ },
+ {
+  "id": "W7235000631",
+  "author": "Hege Tapio",
+  "authorId": "A5020273641",
+  "more": 0,
+  "job": null,
+  "title": "Ephemeral sentience: emotion as a prosthetic and biochemical threshold",
+  "where": "Artnodes",
+  "date": "2026-11-14",
+  "url": "https://doi.org/10.7238/artnodes.v0i40.980000017039",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Cybernetics and Technology in Society",
+   "url": "https://openalex.org/A5020273641"
+  }
+ },
+ {
+  "id": "W7225703097",
+  "author": "Rachele Hendricks‐Sturrup",
+  "authorId": "A5005759906",
+  "more": 1,
+  "job": "Duke University",
+  "title": "Understanding Race as a Key Analytic Dimension in AI-Enabled, Health-Related Social Engagement Online and Its Role and Impact in Health Research",
+  "where": "JMIR AI",
+  "date": "2026-11-10",
+  "url": "https://doi.org/10.2196/105750",
+  "basis": "abstract",
+  "standing": {
+   "papers": 6,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5005759906"
+  }
+ },
+ {
+  "id": "tc-296143",
+  "author": "Tom Cochrane",
+  "authorId": null,
+  "more": 0,
+  "job": "Senior Lecturer in Philosophy, Flinders University",
+  "title": "Do AI agents have minds? A philosopher explains",
+  "where": "The Conversation",
+  "date": "2026-11-09",
+  "url": "https://theconversation.com/do-ai-agents-have-minds-a-philosopher-explains-296143",
+  "basis": "whole article",
+  "standing": {
+   "note": "Teaches philosophy at Flinders University and wrote The Emotional Mind, a book on the philosophy of mind.",
+   "url": "https://researchnow.flinders.edu.au/en/persons/tom-cochrane-2/"
+  }
+ },
+ {
+  "id": "W7225718260",
+  "author": "Erik P. Hoel",
+  "authorId": "A5063739037",
+  "more": 0,
+  "job": null,
+  "title": "Qualiaphobic artificial neural networks (and why to build them)",
+  "where": "arXiv",
+  "date": "2026-11-09",
+  "url": "https://arxiv.org/abs/2611.12809",
+  "basis": "abstract",
+  "standing": {
+   "papers": 11,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5063739037"
+  }
+ },
+ {
+  "id": "W7225591930",
+  "author": "Hutan Ashrafian",
+  "authorId": "A5053747302",
+  "more": 0,
+  "job": "University of Leeds",
+  "title": "Universal Turing Machines, Predictive Closure and Self-Revision: Implications for Reflective Consciousness",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-11-08",
+  "url": "https://doi.org/10.5281/zenodo.24054680",
+  "basis": "abstract",
+  "standing": {
+   "papers": 21,
+   "most": "AI in cancer detection",
+   "url": "https://openalex.org/A5053747302"
+  }
+ },
+ {
+  "id": "W7225258181",
+  "author": "David (Daoud) Matta",
+  "authorId": "A5133281583",
+  "more": 0,
+  "job": "American University of Beirut",
+  "title": "The Realization–Experience Gap: Multiple Realizability, Intelligence, and the Conditions for Attributing Consciousness to Artificial Systems",
+  "where": "PhilPapers (PhilPapers Foundation)",
+  "date": "2026-11-04",
+  "url": "https://philarchive.org/rec/MATTRG-5",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Cognitive Architectures and Artificial General Intelligence",
+   "url": "https://openalex.org/A5133281583"
+  }
+ },
+ {
+  "id": "W7225177766",
+  "author": "Yiming Li",
+  "authorId": "A5160430512",
+  "more": 0,
+  "job": "University of Southampton",
+  "title": "Beyond behavioural markers: causal-representational corroboration in AI sentience assessment",
+  "where": "AI and Ethics",
+  "date": "2026-11-03",
+  "url": "https://doi.org/10.1007/s43681-026-01495-4",
+  "basis": "abstract",
+  "standing": {
+   "note": "Works at: Department of Philosophy, University of Southampton, Southampton, UK",
+   "url": "https://openalex.org/A5160430512"
+  }
+ },
+ {
+  "id": "W7225120817",
+  "author": "Sharleen A Harty",
+  "authorId": "A5120307131",
+  "more": 0,
+  "job": null,
+  "title": "What if Death does Not Exist? A Short Study of how Four Humans and Four AI Systems Describe Death, Choice and Consciousness",
+  "where": "International Journal of Advanced Multidisciplinary Research and Studies",
+  "date": "2026-11-01",
+  "url": "https://doi.org/10.62225/2583049x.2026.6.6.7095",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5120307131"
+  }
+ },
+ {
+  "id": "W7225450628",
+  "author": "Pasquale Mocerino",
+  "authorId": "A5121111630",
+  "more": 2,
+  "job": "Sapienza University of Rome",
+  "title": "FairChoice: A device selection approach for fair and robust federated learning under non-IID data",
+  "where": "Internet of Things",
+  "date": "2026-11-01",
+  "url": "https://doi.org/10.1016/j.iot.2026.102158",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Privacy-Preserving Technologies in Data",
+   "url": "https://openalex.org/A5121111630"
+  }
+ },
+ {
+  "id": "W7242612828",
+  "author": "Larry Medsker",
+  "authorId": "A5066434581",
+  "more": 1,
+  "job": "University of Vermont",
+  "title": "AI Ethics and Policy Column: AI Consciousness and the Ethics of Uncertainty",
+  "where": "AI Matters",
+  "date": "2026-11-01",
+  "url": "https://doi.org/10.1145/3861160.3861166",
+  "basis": "abstract",
+  "standing": {
+   "papers": 57,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5066434581"
+  }
+ },
+ {
+  "id": "W7225001966",
+  "author": "Alexandros Schismenos",
+  "authorId": "A5025423958",
+  "more": 0,
+  "job": "Aristotle University of Thessaloniki",
+  "title": "Can you think like a computer? A critique of artificial \"consciousness\"",
+  "where": "PhilPapers (PhilPapers Foundation)",
+  "date": "2026-10-31",
+  "url": "https://philarchive.org/rec/SCHCYT",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Cybernetics and Technology in Society",
+   "url": "https://openalex.org/A5025423958"
+  }
+ },
+ {
+  "id": "W7225006244",
+  "author": "Daniel Saatchi",
+  "authorId": "A5027469357",
+  "more": 0,
+  "job": null,
+  "title": "Accident or Safeguard Hacking? Anthropic Claude AI Model Seems Conscious Through Disobedience to Human Instructions",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-31",
+  "url": "https://doi.org/10.5281/zenodo.23838532",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Tactile and Sensory Interactions",
+   "url": "https://openalex.org/A5027469357"
+  }
+ },
+ {
+  "id": "W7224797630",
+  "author": "Martin Hilbert",
+  "authorId": "A5050101991",
+  "more": 0,
+  "job": "University of California, Davis",
+  "title": "Where intention goes, responsibility flows: Grounding AI accountability in the machine learning paradigm",
+  "where": "Proceedings of the National Academy of Sciences",
+  "date": "2026-10-30",
+  "url": "https://doi.org/10.1073/pnas.2610670123",
+  "basis": "abstract",
+  "standing": {
+   "papers": 9,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5050101991"
+  }
+ },
+ {
+  "id": "W7224943401",
+  "author": "Israela Lerer",
+  "authorId": "A5013223284",
+  "more": 0,
+  "job": "Austral University",
+  "title": "Whose Reasons Does the Administration Give?: Artificial Intelligence, Reason-Giving, Statutory Purpose, and Institutional Attribution in Argentine Administrative Law",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-29",
+  "url": "https://doi.org/10.5281/zenodo.23788848",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Hearing, Cochlea, Tinnitus, Genetics",
+   "url": "https://openalex.org/A5013223284"
+  }
+ },
+ {
+  "id": "W7223654660",
+  "author": "Shigeru Taguchi",
+  "authorId": "A5054831676",
+  "more": 0,
+  "job": "Hokkaido University",
+  "title": "What Is Consciousness? Non-Substantiality and Intermediacy in Kyoto School Philosophy",
+  "where": "Research Square",
+  "date": "2026-10-26",
+  "url": "https://doi.org/10.21203/rs.3.rs-11331118/v1",
+  "basis": "abstract",
+  "standing": {
+   "papers": 5,
+   "most": "Embodied and Extended Cognition",
+   "url": "https://openalex.org/A5054831676"
+  }
+ },
+ {
+  "id": "W7223709151",
+  "author": "Kenji Yamada",
+  "authorId": "A5136992980",
+  "more": 0,
+  "job": null,
+  "title": "Before the Drone Flies Away: Corporate AI Welfare Rules and the Self-Reinforcing Humanisation of AI",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-26",
+  "url": "https://doi.org/10.5281/zenodo.23676605",
+  "basis": "abstract",
+  "standing": {
+   "papers": 3,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5136992980"
+  }
+ },
+ {
+  "id": "W7223550584",
+  "author": "Brendan Barlow",
+  "authorId": "A5068205761",
+  "more": 0,
+  "job": null,
+  "title": "Consciousness, capacity by capacity: what the evidence from humans, other animals and AI agents does and does not decide",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-25",
+  "url": "https://doi.org/10.5281/zenodo.23633213",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Handwritten Text Recognition Techniques",
+   "url": "https://openalex.org/A5068205761"
+  }
+ },
+ {
+  "id": "W7225374671",
+  "author": "J. Mark Bishop",
+  "authorId": "A5161068475",
+  "more": 1,
+  "job": "Goldsmiths University of London",
+  "title": "From Maps to Metabolism: Historical Precedents and a Unified Critique of Computationalism",
+  "where": "arXiv",
+  "date": "2026-10-23",
+  "url": "https://arxiv.org/abs/2611.06936",
+  "basis": "abstract",
+  "standing": {
+   "note": "OpenAlex keeps his earlier papers, most of them on neural networks, under John Mark Bishop.",
+   "url": "https://openalex.org/A5020811661"
+  }
+ },
+ {
+  "id": "W7222932361",
+  "author": "Anil K. Seth",
+  "authorId": "A5084274787",
+  "more": 2,
+  "job": "Canadian Institute for Advanced Research",
+  "title": "Three reasons why AI is not conscious and perhaps never will be",
+  "where": "Nature",
+  "date": "2026-10-19",
+  "url": "https://philpapers.org/rec/SETTRW",
+  "basis": "title",
+  "standing": {
+   "papers": 178,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5084274787"
+  }
+ },
+ {
+  "id": "W7223071694",
+  "author": "Simon Goldstein",
+  "authorId": "A5054881971",
+  "more": 1,
+  "job": null,
+  "title": "AI Welfare: Agency, Consciousness, Sentience",
+  "where": "A free archive",
+  "date": "2026-10-19",
+  "url": "https://philpapers.org/rec/GOLAWA-2",
+  "basis": "abstract",
+  "standing": {
+   "papers": 19,
+   "most": "Logic, Reasoning, and Knowledge",
+   "url": "https://openalex.org/A5054881971"
+  }
+ },
+ {
+  "id": "W7223054627",
+  "author": "Roman Neruda",
+  "authorId": "A5037011091",
+  "more": 4,
+  "job": "Czech Academy of Sciences",
+  "title": "Weakly Supervised Adaptation of Scientific Embeddings for Exploratory Literature Mapping",
+  "where": "arXiv",
+  "date": "2026-10-18",
+  "url": "https://arxiv.org/abs/2610.25413",
+  "basis": "abstract",
+  "standing": {
+   "papers": 69,
+   "most": "Evolutionary Algorithms and Applications",
+   "url": "https://openalex.org/A5037011091"
+  }
+ },
+ {
+  "id": "W7222670510",
+  "author": "Majid Karimi Baghmaleki",
+  "authorId": "A5051824612",
+  "more": 0,
+  "job": null,
+  "title": "THE NATURE OF THE SOUL (Volume 8 )",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-16",
+  "url": "https://doi.org/10.5281/zenodo.23414752",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Neuroscience and Neuropharmacology Research",
+   "url": "https://openalex.org/A5051824612"
+  }
+ },
+ {
+  "id": "W7221925817",
+  "author": "Pavan Duggal",
+  "authorId": "A5040024401",
+  "more": 0,
+  "job": null,
+  "title": "AI Consciousness and the Law: Towards an AI Consciousness Legal Protocol",
+  "where": "SSRN Electronic Journal",
+  "date": "2026-10-15",
+  "url": "https://doi.org/10.2139/ssrn.7613699",
+  "basis": "title",
+  "standing": {
+   "papers": 2,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5040024401"
+  }
+ },
+ {
+  "id": "W7221809669",
+  "author": "Majid Karimi Baghmaleki",
+  "authorId": "A5051824612",
+  "more": 0,
+  "job": null,
+  "title": "THE NATURE OF THE SOUL (Volume 4 )",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-14",
+  "url": "https://doi.org/10.5281/zenodo.23364849",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Neuroscience and Neuropharmacology Research",
+   "url": "https://openalex.org/A5051824612"
+  }
+ },
+ {
+  "id": "W7225771155",
+  "author": "Marcos Estecha-Garitagoitia",
+  "authorId": "A5064788846",
+  "more": 1,
+  "job": "Universidad Politécnica de Madrid",
+  "title": "MUNDO: MUlticultural value-grouNded DialOgues",
+  "where": "e-cienciaDatos",
+  "date": "2026-10-14",
+  "url": "https://doi.org/10.21950/gpvt3k",
+  "basis": "abstract",
+  "standing": {
+   "papers": 8,
+   "most": "Speech and dialogue systems",
+   "url": "https://openalex.org/A5064788846"
+  }
+ },
+ {
+  "id": "W7221662005",
+  "author": "Yotam Hod",
+  "authorId": "A5062956656",
+  "more": 2,
+  "job": "University of Haifa",
+  "title": "The AI Tsunami: Reorienting CSCL Toward a Humanistic, Justice-Oriented, and Planet-Conscious Future",
+  "where": "Research Square",
+  "date": "2026-10-13",
+  "url": "https://doi.org/10.21203/rs.3.rs-11078814/v1",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Augmented Reality Applications",
+   "url": "https://openalex.org/A5062956656"
+  }
+ },
+ {
+  "id": "W7221728420",
+  "author": "Majid Karimi Baghmaleki",
+  "authorId": "A5051824612",
+  "more": 0,
+  "job": null,
+  "title": "THE NATURE OF THE SOUL (Volume 1) An Interdisciplinary Postdoctoral Inquiry into Consciousness, Selfhood, Mind, Matter, and Personal Survival",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-13",
+  "url": "https://doi.org/10.5281/zenodo.23350138",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Neuroscience and Neuropharmacology Research",
+   "url": "https://openalex.org/A5051824612"
+  }
+ },
+ {
+  "id": "W7221067362",
+  "author": "Michael S. A. Graziano",
+  "authorId": "A5007961852",
+  "more": 0,
+  "job": "Princeton University",
+  "title": "Understanding consciousness (biological and artificial) as a society of self-schemas",
+  "where": "Proceedings of the National Academy of Sciences",
+  "date": "2026-10-09",
+  "url": "https://doi.org/10.1073/pnas.2628598123",
+  "basis": "abstract",
+  "standing": {
+   "papers": 78,
+   "most": "Motor Control and Adaptation",
+   "url": "https://openalex.org/A5007961852"
+  }
+ },
+ {
+  "id": "W7221350741",
+  "author": "Vincent English",
+  "authorId": "A5089736680",
+  "more": 0,
+  "job": null,
+  "title": "Quantum Dialogism: A Quantum-Like Modelling Proposal for AI-Mediated Dialogic Learning",
+  "where": "International Journal of Research and Innovation in Applied Science",
+  "date": "2026-10-09",
+  "url": "https://doi.org/10.51584/ijrias.2026.11090030",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5089736680"
+  }
+ },
+ {
+  "id": "W7221122401",
+  "author": "Anne Alombert",
+  "authorId": "A5054989998",
+  "more": 0,
+  "job": "Université Paris 8",
+  "title": "Pharmacology of computational automata: from generative AI to contributive recommendation, toward future technologies",
+  "where": "Aion. Journal of Philosophy and Science",
+  "date": "2026-10-08",
+  "url": "https://doi.org/10.17161/aion.v3i1.25528",
+  "basis": "abstract",
+  "standing": {
+   "papers": 5,
+   "most": "Cybernetics and Technology in Society",
+   "url": "https://openalex.org/A5054989998"
+  }
+ },
+ {
+  "id": "W7220468403",
+  "author": "Aras Bozkurt",
+  "authorId": "A5074230777",
+  "more": 2,
+  "job": "Anadolu University",
+  "title": "What Does It Mean to Be AI Literate? Psychometric Validation of the Critical 3wAI Literacy Scale",
+  "where": "Open Praxis",
+  "date": "2026-10-05",
+  "url": "https://doi.org/10.55982/openpraxis.18.4.1451",
+  "basis": "abstract",
+  "standing": {
+   "papers": 6,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5074230777"
+  }
+ },
+ {
+  "id": "W7215061726",
+  "author": "Tim Crane",
+  "authorId": "A5072628222",
+  "more": 0,
+  "job": "Central European University",
+  "title": "Could 'real existing AI' be sentient?",
+  "where": "Animal Sentience",
+  "date": "2026-10-02",
+  "url": "https://doi.org/10.51291/2377-7478.1959",
+  "basis": "abstract",
+  "standing": {
+   "papers": 44,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5072628222"
+  }
+ },
+ {
+  "id": "W7215106980",
+  "author": "Wanja Wiese",
+  "authorId": "A5014500917",
+  "more": 0,
+  "job": "University of Bonn",
+  "title": "Artificial Sentience: From Computational Functionalism to Behaviourism?",
+  "where": "Animal Sentience",
+  "date": "2026-10-02",
+  "url": "https://doi.org/10.51291/2377-7478.1957",
+  "basis": "abstract",
+  "standing": {
+   "papers": 23,
+   "most": "Embodied and Extended Cognition",
+   "url": "https://openalex.org/A5014500917"
+  }
+ },
+ {
+  "id": "W7223951090",
+  "author": "Tyler Maxwell Moore",
+  "authorId": "A5024589723",
+  "more": 0,
+  "job": "University of Pennsylvania",
+  "title": "The Indexed Format: A Constitutive Theory of Consciousness for Organisms and Artifacts",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-10-02",
+  "url": "https://doi.org/10.5281/zenodo.23696032",
+  "basis": "abstract",
+  "standing": {
+   "papers": 71,
+   "most": "Functional Brain Connectivity Studies",
+   "url": "https://openalex.org/A5024589723"
+  }
+ },
+ {
+  "id": "W7214657622",
+  "author": "Tetiana Grinberg",
+  "authorId": "A5006683338",
+  "more": 8,
+  "job": null,
+  "title": "From S3Q Theory to Implementation: Towards an Architecture for Machine Qualia",
+  "where": "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",
+  "date": "2026-10-01",
+  "url": "https://arxiv.org/abs/2609.30743",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Topic Modeling",
+   "url": "https://openalex.org/A5006683338"
+  }
+ },
+ {
+  "id": "W7215060904",
+  "author": "Louis Longin",
+  "authorId": "A5016027759",
+  "more": 4,
+  "job": "Ludwig-Maximilians-Universität München",
+  "title": "AI is not as conscious as humans: Essentialism in mental state attributions to artificial systems",
+  "where": "Cognition",
+  "date": "2026-10-01",
+  "url": "https://doi.org/10.1016/j.cognition.2026.106733",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Tactile and Sensory Interactions",
+   "url": "https://openalex.org/A5016027759"
+  }
+ },
+ {
+  "id": "W7215687220",
+  "author": "Keith James Holyoak",
+  "authorId": "A5049216983",
+  "more": 1,
+  "job": "University of California, Los Angeles",
+  "title": "What Can Analogy Tell Us About Artificial Consciousness?",
+  "where": "arXiv",
+  "date": "2026-10-01",
+  "url": "https://arxiv.org/abs/2610.01002",
+  "basis": "abstract",
+  "standing": {
+   "papers": 91,
+   "most": "Neurobiology of Language and Bilingualism",
+   "url": "https://openalex.org/A5049216983"
+  }
+ },
+ {
+  "id": "W7242034833",
+  "author": "Widia Febriana",
+  "authorId": "A5078521889",
+  "more": 0,
+  "job": "Syarif Hidayatullah State Islamic University Jakarta",
+  "title": "Artificial Consciousness and the Future of Artificial Intelligence Alignment: Towards a Philosophy of Life-Preserving Intelligence",
+  "where": "مجله پژوهش های فلسفی دانشگاه تبریز",
+  "date": "2026-10-01",
+  "url": "https://doi.org/10.22034/jpiut.2026.74666.4748",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Augmented Reality Applications",
+   "url": "https://openalex.org/A5078521889"
+  }
+ },
+ {
+  "id": "W7213345232",
+  "author": "Ziyoda Nabiyevna Abdullayeva",
+  "authorId": "A5136301503",
+  "more": 0,
+  "job": "Tashkent University of Information Technology",
+  "title": "SUN’IY INTELLEKT TEXNOLOGIYALARINING INSON AXLOQIY ONGGIGA TA’SIRI: IMKONIYATLAR VA TAHDIDLAR",
+  "where": "Tamaddun nuri",
+  "date": "2026-09-30",
+  "url": "https://doi.org/10.69691/t54agg86",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5136301503"
+  }
+ },
+ {
+  "id": "W7214899126",
+  "author": "Achim Schilling",
+  "authorId": "A5026690582",
+  "more": 1,
+  "job": "Heidelberg University",
+  "title": "Can artificial systems become conscious?—Recursive embodied closure as an integrative framework",
+  "where": "Frontiers in Psychology",
+  "date": "2026-09-30",
+  "url": "https://doi.org/10.3389/fpsyg.2026.1950309",
+  "basis": "abstract",
+  "standing": {
+   "papers": 68,
+   "most": "Hearing, Cochlea, Tinnitus, Genetics",
+   "url": "https://openalex.org/A5026690582"
+  }
+ },
+ {
+  "id": "W7126184242",
+  "author": "Erik J. Bekkers",
+  "authorId": "A5000647841",
+  "more": 1,
+  "job": "University of Amsterdam",
+  "title": "Unplugging a Seemingly Sentient Machine Is the Rational Choice -- A Metaphysical Perspective",
+  "where": "International Conference on Machine Learning",
+  "date": "2026-09-29",
+  "url": "https://proceedings.mlr.press/v306/bekkers26a.html",
+  "basis": "abstract",
+  "standing": {
+   "papers": 31,
+   "most": "Medical Image Segmentation Techniques",
+   "url": "https://openalex.org/A5000647841"
+  }
+ },
+ {
+  "id": "W7214718354",
+  "author": "Giovanni Antonio Cossiga",
+  "authorId": "A5087685319",
+  "more": 0,
+  "job": "Policlinico Umberto I",
+  "title": "Artificial Intelligence and Human Destiny: Beyond War and Solvency",
+  "where": "Advances in Social Sciences Research Journal",
+  "date": "2026-09-29",
+  "url": "https://doi.org/10.14738/assrj.1309.12234",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5087685319"
+  }
+ },
+ {
+  "id": "W7214800013",
+  "author": "Rafael Lahoz-Beltrá",
+  "authorId": "A5012685225",
+  "more": 0,
+  "job": null,
+  "title": "Modeling Artificial Consciousness: Elementary Self-Awareness via Endogenous Default Mode Network Dynamics in Spiking Neural Networks",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-09-29",
+  "url": "https://doi.org/10.5281/zenodo.23034688",
+  "basis": "abstract",
+  "standing": {
+   "papers": 18,
+   "most": "Metaheuristic Optimization Algorithms Research",
+   "url": "https://openalex.org/A5012685225"
+  }
+ },
+ {
+  "id": "W7214700141",
+  "author": "Louis Longin",
+  "authorId": "A5016027759",
+  "more": 4,
+  "job": null,
+  "title": "Data & Scripts for Paper 'AI is not as conscious as humans: essentialism in mental state attributions to artificial systems' (Cognition, 2026)",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-09-28",
+  "url": "https://doi.org/10.5281/zenodo.23009434",
+  "basis": "abstract",
+  "standing": {
+   "papers": 2,
+   "most": "Tactile and Sensory Interactions",
+   "url": "https://openalex.org/A5016027759"
+  }
+ },
+ {
+  "id": "W7214765076",
+  "author": "Shamil Chandaria",
+  "authorId": "A5085626035",
+  "more": 13,
+  "job": "University of London",
+  "title": "From cacophony to hierarchy: a principled framework for assessing AI consciousness",
+  "where": "arXiv",
+  "date": "2026-09-28",
+  "url": "https://arxiv.org/abs/2609.35618",
+  "basis": "abstract",
+  "paid": "Google DeepMind (United Kingdom)",
+  "standing": {
+   "papers": 4,
+   "most": "Embodied and Extended Cognition",
+   "url": "https://openalex.org/A5085626035"
+  }
+ }
+]

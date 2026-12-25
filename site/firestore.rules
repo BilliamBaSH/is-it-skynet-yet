@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function isMod() { return request.auth != null && exists(/databases/$(db)/documents/admins/$(me())); }
+    function floorOpen() { return get(/databases/$(db)/documents/config/site).data.get('open', true); }
+
+    // One vote per visitor. It only saves together with its own tally, so nobody can add to one without the other.
+    // A visitor can save 20 times, so one person can't use up everybody's free day.
+    match /votes/{uid} {
+      allow get: if request.auth != null && me() == uid;
+      allow create: if ok(request.resource.data) && request.resource.data.flips == 0 && request.resource.data.saves == 1;
+      allow update: if ok(request.resource.data)
+        && request.resource.data.flips == resource.data.flips + (request.resource.data.ai != resource.data.ai ? 1 : 0)
+        && request.resource.data.saves == resource.data.saves + 1 && request.resource.data.saves <= 20;
+      function ok(v) {
+        let t = getAfter(/databases/$(db)/documents/tallies/$(v.era + '_' + string(v.shard))).data;
+        return request.auth != null && me() == uid
+          && v.keys().hasOnly(['ai', 'home', 'trust', 'era', 'shard', 'flips', 'saves', 'at']) && v.keys().hasAll(['ai', 'home', 'trust', 'era', 'shard', 'flips', 'saves', 'at'])
+          && v.ai in ['yes', 'no', 'unsure'] && v.trust in ['', 'yes', 'no', 'unsure'] && v.at == request.time
+          && v.era is string && v.era.matches('^[a-z0-9-]{1,40}$') && v.shard is int && v.shard >= 0 && v.shard < 10
+          && v.home.keys().hasOnly(['you', 'baby', 'dog', 'bee', 'cow', 'chicken', 'frog']) && v.home.size() == 7
+          && v.home.you is bool && v.home.baby is bool && v.home.dog is bool && v.home.bee is bool && v.home.cow is bool && v.home.chicken is bool && v.home.frog is bool
+          && t.last == uid && t.lastAt == request.time;
+      }
+    }
+
+    // Counters. Each write has to add exactly what that visitor's vote changed.
+    match /tallies/{id} {
+      allow read: if true;
+      allow create, update: if request.auth != null && adds(getAfter(/databases/$(db)/documents/votes/$(me())).data);
+      function was(k) { return resource == null ? 0 : resource.data.get(k, 0); }
+      function up(k, now, before) { return request.resource.data[k] == was(k) + (now ? 1 : 0) - (before ? 1 : 0); }
+      function adds(v) {
+        let had = exists(/databases/$(db)/documents/votes/$(me()));
+        let old = had ? get(/databases/$(db)/documents/votes/$(me())).data : {'ai': '', 'trust': '', 'era': '', 'flips': 0, 'home': {'you': false, 'baby': false, 'dog': false, 'bee': false, 'cow': false, 'chicken': false, 'frog': false}};
+        let same = old.era == v.era;
+        let t = request.resource.data;
+        return id == v.era + '_' + string(v.shard) && t.last == me() && t.lastAt == request.time && v.at == request.time
+          && t.keys().hasOnly(['last', 'lastAt', 'n', 'yes', 'no', 'unsure', 'tyes', 'tno', 'tunsure', 'flips', 'you', 'baby', 'dog', 'bee', 'cow', 'chicken', 'frog'])
+          && up('n', true, same) && t.flips == was('flips') + v.flips - old.flips
+          && up('yes', v.ai == 'yes', same && old.ai == 'yes') && up('no', v.ai == 'no', same && old.ai == 'no') && up('unsure', v.ai == 'unsure', same && old.ai == 'unsure')
+          && up('tyes', v.trust == 'yes', same && old.trust == 'yes') && up('tno', v.trust == 'no', same && old.trust == 'no') && up('tunsure', v.trust == 'unsure', same && old.trust == 'unsure')
+          && up('you', v.home.you, same && old.home.you) && up('baby', v.home.baby, same && old.home.baby) && up('dog', v.home.dog, same && old.home.dog)
+          && up('bee', v.home.bee, same && old.home.bee) && up('cow', v.home.cow, same && old.home.cow)
+          && up('chicken', v.home.chicken, same && old.home.chicken) && up('frog', v.home.frog, same && old.home.frog);
+      }
+    }
+
+    // Arguments. Nothing is public until a moderator approves it. Three reports pull it back down.
+    match /args/{id} {
+      allow read: if resource.data.status == 'live' || isMod() || (request.auth != null && resource.data.by == me());
+      allow create: if isMod() || (request.auth != null && !exists(/databases/$(db)/documents/args/$(id)) && fresh(request.resource.data));
+      allow update: if isMod() || moved() || reported();
+      allow delete: if isMod() || (request.auth != null && resource.data.by == me());
+      function fresh(a) {
+        return id == me() + '_' + a.pair && a.by == me()
+          && a.keys().hasOnly(['text', 'side', 'pair', 'by', 'status', 'moved', 'reports', 'at'])
+          && a.pair in ['ai', 'bee-ai', 'frog-ai', 'chicken-ai', 'cow-ai', 'dog-ai', 'you']
+          && a.text is string && a.text.size() >= 10 && a.text.size() <= 240
+          && !a.text.matches('(?is).*(https?:|www\\.|@|\\.(com|net|org|io|ru|me)\\b).*')
+          && a.status == 'pending' && a.moved == 0 && a.reports == 0 && a.at == request.time
+          && (!exists(/databases/$(db)/documents/config/site) || floorOpen())
+          && get(/databases/$(db)/documents/votes/$(me())).data.ai == a.side;
+      }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function moved() {
+        return request.auth != null && resource.data.status == 'live' && changed().hasOnly(['moved'])
+          && request.resource.data.moved == resource.data.moved + 1
+          && !exists(/databases/$(db)/documents/args/$(id)/moved/$(me())) && existsAfter(/databases/$(db)/documents/args/$(id)/moved/$(me()))
+          && get(/databases/$(db)/documents/votes/$(me())).data.ai != resource.data.side;
+      }
+      function reported() {
+        let n = resource.data.reports + 1;
+        return request.auth != null && resource.data.status == 'live' && changed().hasOnly(['reports', 'status'])
+          && request.resource.data.reports == n
+          && request.resource.data.status == (n >= 3 && !resource.data.get('cleared', false) ? 'held' : 'live')
+          && !exists(/databases/$(db)/documents/args/$(id)/reports/$(me())) && existsAfter(/databases/$(db)/documents/args/$(id)/reports/$(me()));
+      }
+      match /moved/{uid} {
+        allow create: if request.auth != null && me() == uid && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+          && getAfter(/databases/$(db)/documents/args/$(id)).data.moved == get(/databases/$(db)/documents/args/$(id)).data.moved + 1;
+      }
+      match /reports/{uid} {
+        allow create: if request.auth != null && me() == uid && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+          && getAfter(/databases/$(db)/documents/args/$(id)).data.reports == get(/databases/$(db)/documents/args/$(id)).data.reports + 1;
+      }
+    }
+
+    // "You got this wrong" notes. Five a visitor, and only a moderator can read them.
+    match /feedback/{id} {
+      allow read, delete: if isMod();
+      allow create: if request.auth != null && id.matches(me() + '_[0-4]') && note(request.resource.data);
+      function note(f) {
+        return f.keys().hasOnly(['text', 'version', 'by', 'at']) && f.by == me() && f.at == request.time
+          && f.text is string && f.text.size() >= 10 && f.text.size() <= 1000 && f.version is string && f.version.size() <= 12;
+      }
+    }
+
+    match /config/site { allow read: if true; allow write: if isMod(); }
+    match /admins/{uid} { allow get: if request.auth != null && me() == uid; }
+  }
+}

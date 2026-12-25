@@ -1,0 +1,328 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as C from '../score.mjs';
+import { load, results, superNews } from '../build.mjs';
+import { checkResults } from '../../contract/check.mjs';
+const raw = load();
+const { polls } = raw;
+const items = results(raw, '2026-12-24').out.items.filter((i) => i.sphere === 'experts');
+// 13 made-up pieces, 2 yes, 3 not sure and 8 no, so these tests don't move when the real ones do.
+const made = {
+  pieces: Array.from({ length: 13 }, (_, i) => ({
+    id: 'e' + i,
+    author: `Ann Lee${String.fromCharCode(97 + i)}`,
+    more: 0,
+    title: 'Made up',
+    where: 'A journal',
+    date: '2026-12-01',
+    url: 'https://a.example/' + i,
+    basis: 'abstract',
+    standing: { papers: 1, url: 'https://a.example' },
+  })),
+  leftOut: [],
+  news: null,
+  superPieces: null,
+  rule: { ...raw.rule, readers: ['claude'] },
+};
+made.labels = Object.fromEntries(
+  made.pieces.map((p, i) => [p.id, { claude: { side: i < 2 ? 'yes' : i < 5 ? 'unsure' : 'no', why: 'Made up.' } }]),
+);
+
+test('the level follows the five steps', () => {
+  for (const [s, k] of [
+    [0, 'low'],
+    [19.99, 'low'],
+    [20, 'guarded'],
+    [59, 'elevated'],
+    [60, 'high'],
+    [100, 'severe'],
+  ])
+    assert.equal(C.LEVELS[C.levelIndex(s)].key, k);
+});
+test('meters: window, minimum size, plain average', () => {
+  const mk = (n, side, date) =>
+    Array.from({ length: n }, (_, i) => ({ id: side + i + date, sphere: 'experts', side, date }));
+  const ms = C.meters({
+    items: [...mk(5, 'yes', '2026-12-01'), ...mk(5, 'no', '2026-12-01'), ...mk(50, 'yes', '2026-01-01')],
+    polls,
+    today: '2026-12-23',
+  });
+  const s = ms.find((m) => m.key === 'experts');
+  assert.deepEqual([s.n, s.score, s.counts], [10, 50, true]);
+  assert.equal(C.verdict(ms).score, (17 + 50) / 2);
+  assert.deepEqual(C.verdict(ms).used, ['people', 'experts']);
+  assert.equal(C.meters({ items: mk(9, 'yes', '2026-12-01'), polls, today: '2026-12-23' })[1].counts, false);
+});
+test('the numbers behind Dec 24, 2026 haven’t moved', () => {
+  const { out } = results({ ...raw, ...made, runs: [], hidden: [], history: [] }, '2026-12-24');
+  assert.equal(out.score.toFixed(1), '16.2');
+  assert.equal(out.level, 'low');
+  assert.equal(out.skills.latest.level, 'high');
+  assert.deepEqual(
+    out.meters.filter((m) => m.counts).map((m) => [m.key, m.yes, m.n, m.score.toFixed(1)]),
+    [
+      ['people', 17, 1344, '17.0'],
+      ['experts', 2, 13, '15.4'],
+    ],
+  );
+  assert.deepEqual(
+    out.whatIf.map((w) => w.score.toFixed(1)),
+    ['16.2', '20.0', '17.0', '13.2', '30.7', '23.1'],
+  );
+});
+test('a superintelligence headline only gets in the door, and counts once it’s been read', () => {
+  const { news } = raw;
+  const sites = news.outlets.map((o) => o.domain);
+  assert.equal(new Set(news.list.map((x) => x.url)).size, news.list.length);
+  for (const x of news.list) {
+    assert.match(x.date, /^20\d\d-\d\d-\d\d$/);
+    assert.ok(sites.includes(new URL(x.url).hostname.replace(/^www\./, '')), x.url);
+    assert.match(`${x.title} ${x.url}`, /superintelligen/i);
+    assert.ok(x.title && news.outlets.some((o) => o.name === x.outlet));
+    for (const [who, c] of Object.entries(x.calls || {}))
+      assert.ok(
+        [...news.readers, 'person'].includes(who) && ['yes', 'no', 'unsure', 'none'].includes(c.side) && c.why,
+        x.url,
+      );
+  }
+  const day = (calls) =>
+    results(
+      {
+        ...raw,
+        ...made,
+        runs: [],
+        hidden: [],
+        history: [],
+        news: {
+          ...news,
+          list: calls.map((c, i) => ({
+            id: 'n' + i,
+            outlet: 'Axios',
+            title: 'Superintelligence is here',
+            date: '2026-12-20',
+            url: 'https://www.axios.com/' + i,
+            ...(c ? { calls: c } : {}),
+          })),
+        },
+      },
+      '2026-12-24',
+    ).out;
+  const c = (side) => ({ side, why: 'Made up.' });
+  const m = (o) => o.meters.find((x) => x.key === 'news');
+  const ten = (x) => Array(10).fill(x);
+  const unread = day(ten(null));
+  assert.equal(m(unread).n, 0);
+  assert.equal(unread.news.waiting.length, 10);
+  assert.equal(unread.score.toFixed(1), '16.2');
+  assert.equal(unread.places.find((p) => p.key === 'news').waiting, 10);
+  assert.equal(m(day(ten({ claude: c('yes') }))).n, 0, 'one AI isn’t enough');
+  assert.equal(m(day(ten({ claude: c('yes'), astra: c('none') }))).n, 0);
+  const half = day(ten({ claude: c('yes'), astra: c('no') }));
+  assert.deepEqual([m(half).yes, m(half).no, m(half).counts], [5, 5, true]);
+  assert.equal(half.score.toFixed(1), ((17 + 200 / 13 + 50) / 3).toFixed(1));
+  assert.deepEqual(checkResults(half), []);
+  assert.equal(half.whatIf.find((w) => /Without the superintelligence/.test(w.label)).score.toFixed(1), '16.2');
+  assert.equal(m(day(ten({ person: c('no') }))).score, 0);
+  assert.equal(m(day(ten({ person: c('no') }).slice(1))).counts, false);
+});
+test('free papers on superintelligence need both AIs, a view, and one per person', () => {
+  const { pieces, out } = raw.superPieces;
+  const ids = [...pieces, ...out].map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const p of pieces) {
+    assert.match(`${p.title} ${p.url}`, /superintelligen/i);
+    assert.ok(p.author && p.standing?.url && p.url.startsWith('https://') && /^20\d\d-\d\d-\d\d$/.test(p.date), p.id);
+    for (const [who, c] of Object.entries(p.calls || {}))
+      assert.ok(
+        raw.news.readers.includes(who) && ['yes', 'no', 'unsure', 'none', 'off'].includes(c.side) && c.why,
+        p.id,
+      );
+  }
+  const c = (side) => ({ side, why: 'Made up.' });
+  const p = (id, author, calls, date = '2026-12-20') => ({
+    id,
+    author,
+    more: 0,
+    where: 'A journal',
+    title: 'Superintelligence',
+    url: 'https://a.example/' + id,
+    date,
+    basis: 'abstract',
+    calls,
+  });
+  const both = (a, b = a) => ({ claude: c(a), astra: c(b) });
+  const r = superNews(
+    { ...raw.news, list: [] },
+    '2026-12-24',
+    [],
+    [
+      p('1', 'Ann Lee', both('no'), '2026-12-10'),
+      p('2', 'Ann B. Lee', both('yes', 'no')),
+      p('3', 'Bo Kim', both('no', 'none')),
+      p('4', 'Cy Day', { claude: c('yes') }),
+      p('5', 'Di Fox', both('unsure'), '2026-12-30'),
+    ],
+  );
+  assert.deepEqual(
+    r.read.map((x) => [x.id, x.side, x.second, x.free]),
+    [['2', 'yes', 'no', true]],
+  );
+  assert.deepEqual(
+    r.waiting.map((x) => x.id),
+    ['4'],
+  );
+});
+test('model answers are shown but never count, newest run only', () => {
+  const run = (date, side) => ({
+    id: 'made-up',
+    label: 'Made-up model',
+    protocol: raw.roster.protocol.version,
+    date,
+    answers: Array.from({ length: 20 }, () => ({ side, text: 'Hm.' })),
+  });
+  const { out } = results({ ...raw, runs: [run('2026-12-01', 'no'), run('2026-12-20', 'yes')] }, '2026-12-23');
+  const m = out.meters.find((x) => x.key === 'models');
+  assert.deepEqual([m.n, m.score, m.counts], [20, 100, false]);
+  assert.deepEqual(out.used, ['people', 'experts']);
+  assert.equal(out.score, results({ ...raw, runs: [] }, '2026-12-23').out.score);
+  assert.equal(out.modelRuns['made-up'].yes, 20);
+  assert.deepEqual(checkResults(out), []);
+});
+test('the math counts every fresh piece, however many there are', () => {
+  const pieces = Array.from({ length: 900 }, (_, i) => ({
+    ...made.pieces[0],
+    id: 'n' + i,
+    author: `Ann ${[...String(i)].map((c) => 'abcdefghij'[c]).join('')}`,
+    date: i < 700 ? '2026-12-20' : '2025-01-01',
+  }));
+  const { out } = results(
+    {
+      ...raw,
+      ...made,
+      pieces,
+      labels: Object.fromEntries(pieces.map((p) => [p.id, { claude: { side: 'no', why: 'x' } }])),
+    },
+    '2026-12-24',
+  );
+  assert.equal(out.meters.find((m) => m.key === 'experts').n, 700);
+  assert.equal(out.items.length, 700);
+});
+test('any day from here to 2028 gives results the website can read', () => {
+  for (const day of ['2026-12-31', '2027-01-01', '2027-03-20', '2028-02-29'])
+    assert.deepEqual(checkResults(results(raw, day).out), [], day);
+});
+test('the split averages all three answers the way the score does', () => {
+  const s = results({ ...raw, ...made, runs: [] }, '2026-12-24').out;
+  assert.equal(s.split.yes, s.score);
+  assert.ok(Math.abs(s.split.yes + s.split.unsure + s.split.no - 100) < 1e-9);
+  assert.equal(s.split.unsure.toFixed(1), ((35 + 300 / 13) / 2).toFixed(1));
+});
+test('the cutoff example really would change today’s word', () => {
+  for (const [s, say] of [
+    [8.5, 'second one at 8'],
+    [17, 'second one at 17'],
+    [20.5, 'second one at 21'],
+    [39, 'third one at 39'],
+    [90, 'fifth one at 91'],
+  ])
+    assert.ok(C.cutoffExample(s).includes(say), `${s}: ${C.cutoffExample(s)}`);
+  assert.equal(C.cutoffExample(0.4), '');
+  for (const day of ['2026-12-24', '2027-03-20'])
+    assert.doesNotMatch(JSON.stringify(results(raw, day).out.method), /\{cutoff\}/);
+});
+test('the log only grows when the word changes', () => {
+  const past = [
+    { date: '2026-12-21', score: 21, level: 'guarded' },
+    { date: '2026-12-22', score: 21.2, level: 'guarded' },
+  ];
+  assert.deepEqual(
+    results({ ...raw, history: past }, '2026-12-23').out.log.map((x) => x.date),
+    ['2026-12-23', '2026-12-21'],
+  );
+});
+test('every item is dated, linked and labelled', () => {
+  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+  for (const i of items) {
+    assert.match(i.date, /^20\d\d-\d\d-\d\d$/);
+    assert.ok(C.SIDES.includes(i.side));
+    assert.equal(new URL(i.url).protocol, 'https:');
+    assert.ok(i.text && i.why && i.src);
+  }
+});
+test('other ways to do the math', () => {
+  const { whatIf, fairRange, skillPlace, csv } = C;
+  const polls = {
+    main: { waves: [{ label: 'a', yes: 17, no: 45, unsure: 38, n: 1000 }] },
+    second: { waves: [{ yes: 11 }] },
+  };
+  const mk = (sphere, y, u, n) =>
+    [...Array(y).fill('yes'), ...Array(u).fill('unsure'), ...Array(n).fill('no')].map((side, i) => ({
+      id: sphere + i,
+      sphere,
+      side,
+      date: '2026-12-20',
+      second: side,
+    }));
+  const d = { today: '2026-12-23', polls, items: mk('experts', 2, 3, 8) };
+  const w = Object.fromEntries(whatIf(d).map((x) => [x.label, x]));
+  assert.equal(w['How we do it'].score.toFixed(1), '16.2');
+  assert.equal(w['How we do it'].ours, true);
+  assert.equal(w['One expert’s no was really a yes'].score.toFixed(1), ((17 + 300 / 13) / 2).toFixed(1));
+  assert.equal(w['One expert’s no was really a yes'].level, 'guarded');
+  assert.equal(w['Only the second reader’s calls'].score, w['How we do it'].score);
+  assert.equal(w['Only the poll'].score, 17);
+  assert.equal(w['“Not sure” is half a yes'].score.toFixed(1), ((36 + 350 / 13) / 2).toFixed(1));
+  assert.equal(w['“Not sure” doesn’t count at all'].score.toFixed(1), ((1700 / 62 + 20) / 2).toFixed(1));
+  assert.deepEqual(d.items.filter((i) => i.side === 'yes').length, 2);
+  // with too few pieces the expert rows drop out instead of dividing by nothing
+  assert.ok(
+    whatIf({ ...d, items: mk('experts', 1, 0, 2) }).every((x) => Number.isFinite(x.score) && !/expert/.test(x.label)),
+  );
+  const [a, b] = fairRange(9, 31);
+  assert.ok(Math.abs(a - 16.1) < 0.2 && Math.abs(b - 46.6) < 0.2);
+  assert.ok(fairRange(0, 10)[0] === 0);
+  assert.equal(skillPlace(2400), 60);
+  assert.ok(skillPlace(1740) > 55 && skillPlace(1740) < 60);
+  assert.ok(skillPlace(1e9) <= 100);
+  const rows = csv([{ id: 'x', text: '=HYPERLINK("http://bad","a,b")', by: 'ai' }]).split('\r\n');
+  assert.match(rows[1], /"'=HYPERLINK\(""http/);
+  assert.match(rows[1], /an AI read it/);
+});
+
+test('the evidence line is counted from its views and changes nothing else', () => {
+  const now = results(raw, '2026-12-24').out;
+  assert.deepEqual([now.evidence.yes, now.evidence.no, now.evidence.of], [4, 9, 13]);
+  const flip = structuredClone(raw);
+  flip.evidence.views.forEach((v) => {
+    v.push = 'yes';
+  });
+  const all = results(flip, '2026-12-24').out;
+  assert.equal(all.evidence.yes, 13);
+  assert.equal(all.score, now.score);
+  assert.equal(all.level, now.level);
+});
+
+test('picking places changes the answer, and too little to go on gives none', () => {
+  const now = results({ ...raw, ...made }, '2026-12-24').out;
+  const by = (...p) => C.answer(now, p);
+  assert.equal(by('polls').score, 17);
+  assert.equal(by('experts').score.toFixed(1), '15.4');
+  assert.equal(by(...now.picks).score, now.score);
+  assert.deepEqual(by(...now.picks).whatIf, now.whatIf);
+  for (const none of [by(), by('models')])
+    assert.deepEqual([none.score, none.level, none.near, none.whatIf], [null, null, null, []]);
+  assert.deepEqual(
+    by('experts').meters.map((m) => !!m.off),
+    [true, false, false, false],
+  );
+});
+test('nothing from X, Reddit or other social media', () => {
+  for (const i of items) {
+    assert.equal(i.sphere, 'experts', i.id);
+    assert.doesNotMatch(i.url, /^https:\/\/(?:www\.)?(?:x|twitter|reddit|bsky|facebook|tiktok)\./, i.id);
+  }
+  assert.deepEqual(
+    C.SOURCES.map((s) => s.key),
+    ['polls', 'experts', 'news', 'models'],
+  );
+});

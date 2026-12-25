@@ -1,0 +1,136 @@
+import { hours } from './core.js';
+import { list, years, span, itemTable } from './render.js';
+import { $, d, store } from './shared.js';
+
+let shown = 8;
+const filter = { q: '', side: 'all', sphere: 'all' };
+
+// ---------- links into a part that's closed open it first
+function reveal(id) {
+  const spot = id && $(id);
+  if (!spot || !$('mathpage').contains(spot)) return;
+  for (let x = spot; x; x = x.parentElement) if (x.tagName === 'DETAILS') x.open = true;
+  spot.scrollIntoView();
+}
+
+addEventListener('hashchange', () => reveal(location.hash.slice(1)));
+// Tapping the same link twice doesn't change the address, so taps count too.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && !e.defaultPrevented) reveal(a.getAttribute('href').slice(1));
+});
+
+// ---------- what did we get wrong
+$('fb').onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $('fbtext').value.trim();
+  if (text.length < 10) {
+    $('fbmsg').textContent = 'Give it a few more words.';
+    return;
+  }
+  $('fbmsg').textContent = 'Sending…';
+  try {
+    await store.feedback(text, d.method.version);
+    $('fbtext').value = '';
+    $('fbmsg').textContent = d.live
+      ? 'Got it. Thank you, really.'
+      : `Kept on this device, because this is a preview. On the live site it goes to ${d.site.credit}.`;
+  } catch (err) {
+    console.error(err);
+    $('fbmsg').textContent = err.many
+      ? 'That’s five from you already. Thank you, I’ve got plenty to fix.'
+      : 'That didn’t send. Copy your text and try again tomorrow.';
+  }
+};
+
+// ---------- chart
+let W = 0;
+
+function drawYears() {
+  const w = Math.min(1160, Math.floor($('chart').clientWidth || 340));
+  if (w === W) return;
+  W = w;
+  $('chart').innerHTML = years(d, w);
+  const svg = $('chart').firstElementChild;
+  const cur = svg.querySelector('.cur');
+  const at = (x) => {
+    const { t0, t1 } = span(d);
+    const t = new Date(Math.min(Date.parse(d.today), t0 + (Math.max(0, Math.min(w, x)) / w) * (t1 - t0)));
+    const iso = t.toISOString().slice(0, 10);
+    const px = (w * (t - t0)) / (t1 - t0);
+    const sk = d.skills.points.filter((p) => p.date <= iso).at(-1);
+    const be = d.polls.main.waves.filter((p) => p.date <= iso).at(-1);
+    const re = d.releases.filter((r) => r.date <= iso).at(-1);
+    cur.setAttribute('x1', px);
+    cur.setAttribute('x2', px);
+    cur.setAttribute('visibility', 'visible');
+    $('readout').textContent =
+      `${t.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}${re ? `, after ${re.name}` : ''}. ${sk ? `Best task length: ${hours(sk.min)} (${sk.name}).` : 'No model measured yet.'} ${be ? `Last poll: ${be.yes}% said yes.` : 'No poll yet.'} Press: ${d.press.years[iso.slice(0, 4)] == null ? 'not counted yet for that year.' : `${d.press.years[iso.slice(0, 4)]} articles that year.`}`;
+  };
+  svg.onpointermove = svg.onpointerdown = (e) => at(e.clientX - svg.getBoundingClientRect().left);
+}
+
+new ResizeObserver(drawYears).observe($('chart'));
+
+// ---------- receipts
+function drawList() {
+  const r = list(d, filter, shown);
+  const asked = d.items.some((i) => i.sphere === 'models');
+  $('items').innerHTML = r.html;
+  $('hits').textContent =
+    filter.sphere === 'models' && !asked
+      ? 'This list has no AI answers. Look under “How I asked the AIs.”'
+      : filter.sphere === 'news' && !r.n && filter.side === 'all' && !filter.q
+        ? 'None of these have been read yet, so none of them count.'
+        : `${r.n} ${r.n === 1 ? 'match' : 'matches'}`;
+  $('more').hidden = r.n <= shown;
+}
+
+function pick(id, v) {
+  filter[id] = v;
+  shown = 8;
+  for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === v);
+  drawList();
+}
+
+for (const id of ['side', 'sphere'])
+  $(id).onclick = (e) => {
+    const b = e.target.closest('[data-v]');
+    if (b) pick(id, b.dataset.v);
+  };
+$('q').oninput = (e) => {
+  filter.q = e.target.value;
+  shown = 8;
+  drawList();
+};
+$('more').onclick = () => {
+  shown += 12;
+  drawList();
+};
+$('meters').onclick = (e) => {
+  const m = e.target.closest('.meter');
+  if (!m) return;
+  if (m.dataset.to) reveal(m.dataset.to);
+  else {
+    pick('sphere', m.dataset.sphere);
+    $('receipts').scrollIntoView();
+  }
+};
+
+// ---------- for the data nerds
+$('allitems').ontoggle = () => {
+  if ($('allitems').open && !$('allrows').innerHTML) $('allrows').innerHTML = itemTable(d);
+};
+if ($('take'))
+  $('take').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(d.csv);
+      $('takemsg').textContent = `Copied ${d.items.length} rows. Paste them into a file that ends in .csv.`;
+    } catch {
+      $('takemsg').textContent = 'Couldn’t copy here. The live site has a download instead.';
+    }
+  };
+
+drawYears();
+drawList();
+reveal(location.hash.slice(1));

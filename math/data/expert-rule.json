@@ -1,0 +1,34 @@
+{
+ "approved": "2026-12-24",
+ "rule": [
+  "The author has published research, or has a university or lab job, in consciousness science, neuroscience, philosophy of mind or AI.",
+  "Anyone can read it for free.",
+  "It’s from the last 90 days.",
+  "It says whether today’s AI is conscious. “Nobody knows” is an answer too.",
+  "Each person counts once, with their latest piece. A piece with several authors counts under the first one.",
+  "Anyone paid by an AI company gets marked. Everybody else is counted the same way."
+ ],
+ "readers": ["claude", "astra"],
+ "readerNames": { "claude": "Claude Opus 5.6, made by Anthropic", "astra": "GPT-6.3 Astra, made by OpenAI" },
+ "search": {
+  "phrases": ["AI consciousness", "conscious AI", "AI is conscious", "AI is not conscious", "AI sentience", "machine consciousness", "artificial consciousness", "LLM consciousness"],
+  "titles": ["(consciousness OR conscious) AND (AI OR LLM OR \"language models\")", "(consciousness OR conscious) AND (artificial OR machine OR machines OR chatbots)", "(sentience OR sentient) AND (AI OR artificial OR machine OR LLM)"],
+  "feeds": ["consciousness-1923", "ai-chatbots-134023", "large-language-models-130671", "artificial-intelligence-ai-90"]
+ },
+ "fields": {
+  "what": "An earlier paper counts if it came out in a journal or at a conference and OpenAlex files it under neuroscience, AI, computer vision, or one of three philosophy topics about minds.",
+  "field": ["28"],
+  "subfield": ["1702", "1707"],
+  "topic": ["T10258", "T11997", "T13308"]
+ },
+ "jobs": {
+  "what": "A university or lab job counts if the paper names a department or lab in one of these fields, and OpenAlex knows the place it’s in. A lab only its own author has heard of doesn’t count.",
+  "place": ["universit", "institut", "college", "laborator", "lab", "academy", "school", "faculty", "department", "center", "centre", "hochschule", "école"],
+  "field": ["philosoph", "neuro", "cognitive", "brain", "consciousness", "artificial intelligence", "AI", "machine learning", "computer science", "informatics", "computing", "robotic"]
+ },
+ "companies": ["Google", "DeepMind", "Alphabet", "OpenAI", "Anthropic", "Microsoft", "Meta AI", "Meta (", "Facebook", "xAI", "Amazon", "Apple", "NVIDIA", "IBM", "Mistral", "Cohere", "Hugging Face", "DeepSeek", "Baidu", "Alibaba", "Tencent", "ByteDance", "Huawei", "Samsung", "Sony"],
+ "sources": [
+  { "what": "Papers, abstracts and who wrote them", "who": "OpenAlex", "url": "https://openalex.org/" },
+  { "what": "Essays by people with university jobs", "who": "The Conversation", "url": "https://theconversation.com/" }
+ ]
+}

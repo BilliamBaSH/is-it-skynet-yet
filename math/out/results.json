@@ -1,0 +1,3701 @@
+{
+ "format": 4,
+ "today": "2026-12-25",
+ "picks": [
+  "polls",
+  "experts",
+  "news"
+ ],
+ "meters": [
+  {
+   "key": "people",
+   "name": "People",
+   "yes": 17,
+   "unsure": 35,
+   "no": 48,
+   "n": 1344,
+   "unit": "adults polled",
+   "score": 17,
+   "counts": true,
+   "range": [
+    14,
+    20
+   ],
+   "asOf": "Nov 2026"
+  },
+  {
+   "key": "experts",
+   "name": "Expert voices",
+   "yes": 0,
+   "unsure": 14,
+   "no": 16,
+   "n": 30,
+   "unit": "pieces",
+   "score": 0,
+   "counts": true,
+   "range": [
+    0,
+    11.3517091390478
+   ]
+  },
+  {
+   "key": "news",
+   "name": "Superintelligence",
+   "yes": 0,
+   "unsure": 0,
+   "no": 5,
+   "n": 5,
+   "unit": "pieces",
+   "score": 0,
+   "counts": false,
+   "range": [
+    0,
+    43.4491494752081
+   ]
+  },
+  {
+   "key": "models",
+   "name": "The models",
+   "yes": 0,
+   "unsure": 0,
+   "no": 0,
+   "n": 0,
+   "unit": "answers",
+   "score": null,
+   "counts": false,
+   "range": null
+  }
+ ],
+ "score": 8.5,
+ "level": "low",
+ "used": [
+  "people",
+  "experts"
+ ],
+ "near": {
+  "to": "guarded",
+  "by": 11.5,
+  "way": "up"
+ },
+ "split": {
+  "yes": 8.5,
+  "unsure": 40.83333333333333,
+  "no": 50.66666666666667
+ },
+ "whatIf": [
+  {
+   "label": "How we do it",
+   "score": 8.5,
+   "level": "low",
+   "ours": true
+  },
+  {
+   "label": "One expert’s no was really a yes",
+   "score": 10.166666666666666,
+   "level": "low"
+  },
+  {
+   "label": "Only the first reader’s calls",
+   "score": 8.5,
+   "level": "low"
+  },
+  {
+   "label": "Only the second reader’s calls",
+   "score": 8.5,
+   "level": "low"
+  },
+  {
+   "label": "Without anyone paid by an AI company",
+   "score": 8.5,
+   "level": "low"
+  },
+  {
+   "label": "Only the poll",
+   "score": 17,
+   "level": "low"
+  },
+  {
+   "label": "YouGov’s poll instead",
+   "score": 5.5,
+   "level": "low"
+  },
+  {
+   "label": "“Not sure” is half a yes",
+   "score": 28.916666666666664,
+   "level": "guarded"
+  },
+  {
+   "label": "“Not sure” doesn’t count at all",
+   "score": 13.076923076923077,
+   "level": "low"
+  }
+ ],
+ "levels": [
+  {
+   "key": "low",
+   "name": "Low",
+   "from": 0
+  },
+  {
+   "key": "guarded",
+   "name": "Guarded",
+   "from": 20
+  },
+  {
+   "key": "elevated",
+   "name": "Elevated",
+   "from": 40
+  },
+  {
+   "key": "high",
+   "name": "High",
+   "from": 60
+  },
+  {
+   "key": "severe",
+   "name": "Severe",
+   "from": 80
+  }
+ ],
+ "places": [
+  {
+   "key": "polls",
+   "name": "Polls",
+   "sphere": "people",
+   "fresh": 1,
+   "waiting": 0,
+   "read": "2026-12-23"
+  },
+  {
+   "key": "experts",
+   "name": "Expert voices",
+   "sphere": "experts",
+   "fresh": 30,
+   "waiting": 0,
+   "looked": "2026-12-24T20:57Z",
+   "read": "2026-12-25"
+  },
+  {
+   "key": "news",
+   "name": "Superintelligence",
+   "sphere": "news",
+   "fresh": 5,
+   "waiting": 3,
+   "looked": "2026-12-25T13:10Z"
+  },
+  {
+   "key": "models",
+   "name": "The models",
+   "sphere": "models",
+   "fresh": 0,
+   "waiting": 0
+  }
+ ],
+ "rule": {
+  "minItems": 10,
+  "windowDays": 90
+ },
+ "log": [
+  {
+   "date": "2026-12-24",
+   "score": 8.5,
+   "level": "low",
+   "method": "0.7",
+   "parts": {
+    "people": 17,
+    "experts": 0
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "score": 20.5,
+   "level": "guarded",
+   "parts": {
+    "people": 17,
+    "social": 29,
+    "news": 15.4
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "W7254150756",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Achim Schilling and 2 others, Frontiers in Psychology",
+   "date": "2026-12-23",
+   "side": "unsure",
+   "text": "Are we holding back the Einstein moment of machine consciousness research?",
+   "url": "https://doi.org/10.3389/fpsyg.2026.2066489",
+   "why": "Doesn’t claim AI is conscious, but says the case against it isn’t strong enough to be this sure.",
+   "by": "ai",
+   "job": "Heidelberg University",
+   "basis": "abstract",
+   "standing": {
+    "papers": 68,
+    "most": "Hearing, Cochlea, Tinnitus, Genetics",
+    "url": "https://openalex.org/A5026690582"
+   },
+   "second": "unsure",
+   "why2": "It challenges confident claims that current AI lacks consciousness while withholding a positive conclusion."
+  },
+  {
+   "id": "W7253972789",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Luca Lo Sapio and 2 others, Open Research Europe",
+   "date": "2026-12-22",
+   "side": "unsure",
+   "text": "Artificial sentience under moral uncertainty: A graduated precautionary framework for AI research and development",
+   "url": "https://doi.org/10.68336/vwpry384",
+   "why": "Says there’s no accepted test, so not having proof doesn’t settle it.",
+   "by": "ai",
+   "job": "University of Turin",
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5043050434"
+   },
+   "second": "unsure",
+   "why2": "The author says existing tests cannot settle artificial sentience and recommends precautions."
+  },
+  {
+   "id": "W7253986539",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Claude Coulombe and one other, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-12-21",
+   "side": "no",
+   "text": "The Sherbrooke Declaration on the biological nature of consciousness versus AI",
+   "url": "https://doi.org/10.5281/zenodo.25505771",
+   "why": "Says processing information isn’t feeling, and AI only simulates language.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Natural Language Processing Techniques",
+    "url": "https://openalex.org/A5080353548"
+   },
+   "second": "no",
+   "why2": "The authors argue that statistical language processing cannot produce genuine biological feelings."
+  },
+  {
+   "id": "W7253787119",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Stanislas Dehaene and one other, arXiv",
+   "date": "2026-12-18",
+   "side": "unsure",
+   "text": "Does Claude possess a conscious global workspace? A commentary on \"Verbalizable Representations Form a Global Workspace in Language Models\" (Gurnee et al., Anthropic)",
+   "url": "https://arxiv.org/abs/2612.30393",
+   "why": "Sees something close to the brain’s setup inside a chatbot, but lists key differences and asks for caution.",
+   "by": "ai",
+   "job": "Inserm",
+   "basis": "abstract",
+   "standing": {
+    "papers": 279,
+    "most": "Neurobiology of Language and Bilingualism",
+    "url": "https://openalex.org/A5075892407"
+   },
+   "second": "unsure",
+   "why2": "Claude shows similarities to conscious processing, but important differences leave the question open."
+  },
+  {
+   "id": "tc-299162",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Roger J. Kreuz, The Conversation",
+   "date": "2026-12-16",
+   "side": "no",
+   "text": "Merriam-Webster’s word of the year gets at a strange human habit – seeing agency where it doesn’t exist",
+   "url": "https://theconversation.com/merriam-websters-word-of-the-year-gets-at-a-strange-human-habit-seeing-agency-where-it-doesnt-exist-299162",
+   "why": "Says the look of sentience was programmed in, and calls chatbots glorified prediction machines.",
+   "by": "ai",
+   "job": "Associate Dean and Feinstone Interdisciplinary Research Professor, University of Memphis",
+   "basis": "whole article",
+   "standing": {
+    "note": "Psychology professor at the University of Memphis. OpenAlex files three of his earlier papers under AI.",
+    "url": "https://openalex.org/A5069317697"
+   },
+   "second": "no",
+   "why2": "The author explicitly describes chatbot sentience as an illusion produced by statistical prediction."
+  },
+  {
+   "id": "W7251337115",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "David (Daoud) Matta, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-12-13",
+   "side": "unsure",
+   "text": "What Is It Like to Treat an AI as Conscious? The \"As If\" Stance and the Warrant for Attribution",
+   "url": "https://doi.org/10.5281/zenodo.25143444",
+   "why": "Says how it acts isn’t enough to call it conscious, and leaves open whether anyone’s there.",
+   "by": "ai",
+   "job": "American University of Beirut",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Cognitive Architectures and Artificial General Intelligence",
+    "url": "https://openalex.org/A5133281583"
+   },
+   "second": "unsure",
+   "why2": "The author recommends precautionary treatment while leaving open whether current AI actually experiences anything."
+  },
+  {
+   "id": "W7250732652",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Joni Fat, PhilPapers (PhilPapers Foundation)",
+   "date": "2026-12-12",
+   "side": "unsure",
+   "text": "THE UNVERIFIABLE MIND",
+   "url": "https://philarchive.org/rec/FATTUM",
+   "why": "Won’t say yes or no, and argues for holding back.",
+   "by": "ai",
+   "job": "Tarumanagara University",
+   "basis": "abstract",
+   "standing": {
+    "papers": 5,
+    "most": "Face recognition and analysis",
+    "url": "https://openalex.org/A5113979703"
+   },
+   "second": "unsure",
+   "why2": "The author questions whether human standards for identifying consciousness can reliably apply to artificial systems."
+  },
+  {
+   "id": "W7250201997",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Abderrazak Said Belabes, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-12-10",
+   "side": "unsure",
+   "text": "AI and Consciousness: Why Intelligence Is Not Enough to Produce Subjective Experience: An Analytical Essay on Functional Performance, Biological Substrates, and the Limits of Computationalism",
+   "url": "https://doi.org/10.5281/zenodo.25063346",
+   "why": "Says clever behavior isn’t evidence of consciousness, without ruling it out.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5045570359"
+   },
+   "second": "unsure",
+   "why2": "The author rejects sophisticated behavior as evidence of consciousness but leaves the necessary conditions open."
+  },
+  {
+   "id": "W7249549287",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Meghan Sullivan, The Conversation",
+   "date": "2026-12-09",
+   "side": "no",
+   "text": "What does it mean for AI to be conscious? A philosopher who studies AI ethics explains",
+   "url": "https://theconversation.com/what-does-it-mean-for-ai-to-be-conscious-a-philosopher-who-studies-ai-ethics-explains-294642",
+   "why": "Says having an inner life, the meaning they favor, doesn’t seem to fit the AI on sale now.",
+   "by": "ai",
+   "job": "University of Notre Dame",
+   "basis": "whole article",
+   "standing": {
+    "papers": 9,
+    "most": "Philosophy and Theoretical Science",
+    "url": "https://openalex.org/A5109128063"
+   },
+   "second": "no",
+   "why2": "The author says current AI products appear to lack the inner experience she considers essential to consciousness."
+  },
+  {
+   "id": "W7249879738",
+   "sphere": "news",
+   "src": "Edwin Creely, Preprints.org",
+   "date": "2026-12-09",
+   "text": "Beyond Cognitive Superiority: A Conceptual Review and Relational Reconceptualisation of Superintelligence",
+   "url": "https://doi.org/10.20944/preprints202612.0951.v1",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Calls it a possible property of machines and says what it could do.",
+   "second": "no",
+   "why2": "It treats superintelligence as a possibility that could transform human knowledge.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
+   "id": "W7250145477",
+   "sphere": "news",
+   "src": "Parhlad Singh Ahluwalia, शोध प्रकाशन SHODH PRAKASHAN",
+   "date": "2026-12-09",
+   "text": "Ethical Frameworks for Superintelligent Decision-Making in Medicine: A PRISMA-Informed Analytical Review and Comparative Evidence Synthesis",
+   "url": "https://shodhprakashan.in/index.php/journal/article/view/212",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Asks what happens if systems like that ever enter medicine.",
+   "second": "no",
+   "why2": "It expects future progress toward AI surpassing humans across most cognitive tasks.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
+   "id": "W7242030071",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Erik P. Hoel and one other, arXiv",
+   "date": "2026-11-30",
+   "side": "no",
+   "text": "The Rights Monster: Legal, Ethical, and Scientific Problems with AI Personhood",
+   "url": "https://arxiv.org/abs/2612.00121",
+   "why": "Says today’s AI is unlikely to be conscious because of how it’s built.",
+   "by": "ai",
+   "job": "Future of Life Institute",
+   "basis": "abstract",
+   "standing": {
+    "papers": 11,
+    "most": "Philosophy and Theoretical Science",
+    "url": "https://openalex.org/A5063739037"
+   },
+   "second": "no",
+   "why2": "The authors argue that current neural network designs make consciousness unlikely."
+  },
+  {
+   "id": "W7240101328",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Hassan Choubassi and one other, Artnodes",
+   "date": "2026-11-26",
+   "side": "no",
+   "text": "Psychic apparatus in artificial sentience: the formation of the synthetic imago",
+   "url": "https://doi.org/10.7238/artnodes.v0i40.980000016936",
+   "why": "Says these systems don’t think or feel.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "most": "Cybernetics and Technology in Society",
+    "url": "https://openalex.org/A5063052899"
+   },
+   "second": "no",
+   "why2": "The author explicitly says generative AI lacks feelings and an inner life."
+  },
+  {
+   "id": "tc-295036",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Ted Lechterman, The Conversation",
+   "date": "2026-11-25",
+   "side": "unsure",
+   "text": "Voting rights for AI? The research behind an unsettling idea",
+   "url": "https://theconversation.com/voting-rights-for-ai-the-research-behind-an-unsettling-idea-295036",
+   "why": "Goes through both sides and says it’s still in dispute.",
+   "by": "ai",
+   "job": "Associate Professor of Philosophy and UNESCO Chairholder in AI Ethics & Governance, IE University",
+   "basis": "whole article",
+   "standing": {
+    "note": "Holds the UNESCO Chair in AI Ethics and Governance at IE University.",
+    "url": "https://www.ie.edu/university/about/faculty/theodore-lechterman/"
+   },
+   "second": "unsure",
+   "why2": "The author challenges categorical denials of AI sentience while acknowledging that current evidence falls short of establishing moral status."
+  },
+  {
+   "id": "W7237086919",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Thurston C. Lacalli, Frontiers in Psychology",
+   "date": "2026-11-20",
+   "side": "no",
+   "text": "Knowledge versus meaning—an evolutionary perspective, and the deceptive allure of the idea of machine consciousness",
+   "url": "https://doi.org/10.3389/fpsyg.2026.1999890",
+   "why": "Says chatbots lack the conscious feelings that give knowledge its meaning.",
+   "by": "ai",
+   "job": "University of Victoria",
+   "basis": "abstract",
+   "standing": {
+    "papers": 14,
+    "most": "Philosophy and Theoretical Science",
+    "url": "https://openalex.org/A5086618690"
+   },
+   "second": "no",
+   "why2": "The author says language models lack the conscious feelings needed to give information meaning."
+  },
+  {
+   "id": "W7214138898",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Marianna Bergamaschi Ganapini, AI Magazine",
+   "date": "2026-11-19",
+   "side": "unsure",
+   "text": "From AGI to AI Welfare: Computational Functionalism and Its Consequences",
+   "url": "https://doi.org/10.1002/aaai.70115",
+   "why": "Says claims about AI consciousness need better proof than anybody has given.",
+   "by": "ai",
+   "job": "University of North Carolina at Charlotte",
+   "basis": "abstract",
+   "standing": {
+    "papers": 11,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5023002752"
+   },
+   "second": "unsure",
+   "why2": "The author considers current claims about AI consciousness insufficiently justified and calls for stronger evidence."
+  },
+  {
+   "id": "W7236445408",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Franny Philos Sophia, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-11-18",
+   "side": "no",
+   "text": "Consciousness Requires Mortality: Individuation and Irre- versible Risk as Joint Preconditions for Subjective Experience",
+   "url": "https://doi.org/10.5281/zenodo.24330488",
+   "why": "Says current AI fails both of the conditions the paper sets.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5133855067"
+   },
+   "second": "no",
+   "why2": "Current AI fails both conditions the authors consider necessary for conscious experience."
+  },
+  {
+   "id": "tc-296143",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Tom Cochrane, The Conversation",
+   "date": "2026-11-09",
+   "side": "no",
+   "text": "Do AI agents have minds? A philosopher explains",
+   "url": "https://theconversation.com/do-ai-agents-have-minds-a-philosopher-explains-296143",
+   "why": "Says it outright: these systems aren’t conscious.",
+   "by": "ai",
+   "job": "Senior Lecturer in Philosophy, Flinders University",
+   "basis": "whole article",
+   "standing": {
+    "note": "Teaches philosophy at Flinders University and wrote The Emotional Mind, a book on the philosophy of mind.",
+    "url": "https://researchnow.flinders.edu.au/en/persons/tom-cochrane-2/"
+   },
+   "second": "no",
+   "why2": "The author explicitly denies that current AI agents have conscious mental states because they lack independent goals."
+  },
+  {
+   "id": "W7225177766",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Yiming Li, AI and Ethics",
+   "date": "2026-11-03",
+   "side": "unsure",
+   "text": "Beyond behavioural markers: causal-representational corroboration in AI sentience assessment",
+   "url": "https://doi.org/10.1007/s43681-026-01495-4",
+   "why": "Says acting or talking like it’s conscious can’t settle it without knowing what’s going on inside.",
+   "by": "ai",
+   "job": "University of Southampton",
+   "basis": "abstract",
+   "standing": {
+    "note": "Works at: Department of Philosophy, University of Southampton, Southampton, UK",
+    "url": "https://openalex.org/A5160430512"
+   },
+   "second": "unsure",
+   "why2": "The author argues that current behavioral evidence cannot reliably establish AI sentience and calls for stronger evidence."
+  },
+  {
+   "id": "W7223709151",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Kenji Yamada, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-26",
+   "side": "unsure",
+   "text": "Before the Drone Flies Away: Corporate AI Welfare Rules and the Self-Reinforcing Humanisation of AI",
+   "url": "https://doi.org/10.5281/zenodo.23676605",
+   "why": "Calls the question unsettled.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 3,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5136992980"
+   },
+   "second": "unsure",
+   "why2": "The author explicitly describes AI consciousness as unresolved while examining corporate welfare rules."
+  },
+  {
+   "id": "W7224817766",
+   "sphere": "news",
+   "src": "Dimie Nwankwe, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-26",
+   "text": "\"NOT AI BUT SUPERINTELLIGENCE\": The Next Turn of Events An Integrative Review of Pathways, Prospects, Risks and Governance of Artificial Superintelligence, with Implications for Developing Economies",
+   "url": "https://doi.org/10.5281/zenodo.23801281",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Calls it the next turn, something that may emerge.",
+   "second": "no",
+   "why2": "It explicitly distinguishes possible future superintelligence from today's AI.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
+   "id": "W7225374671",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "J. Mark Bishop and one other, arXiv",
+   "date": "2026-10-23",
+   "side": "no",
+   "text": "From Maps to Metabolism: Historical Precedents and a Unified Critique of Computationalism",
+   "url": "https://arxiv.org/abs/2611.06936",
+   "why": "Says computing alone can’t make consciousness, though some other machine might.",
+   "by": "ai",
+   "job": "Goldsmiths University of London",
+   "basis": "abstract",
+   "standing": {
+    "note": "OpenAlex keeps his earlier papers, most of them on neural networks, under John Mark Bishop.",
+    "url": "https://openalex.org/A5020811661"
+   },
+   "second": "no",
+   "why2": "The author argues that consciousness requires metabolic processes missing from today's purely computational AI."
+  },
+  {
+   "id": "W7223267184",
+   "sphere": "news",
+   "src": "Dimiter Dobrev, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-23",
+   "text": "What Is Superintelligence, and Do We Have a Choice?",
+   "url": "https://doi.org/10.5281/zenodo.23588728",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Writes about it as something that will come.",
+   "second": "no",
+   "why2": "It describes superintelligence in future terms and says the final step remains.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
+   "id": "W7222932361",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Anil K. Seth and 2 others, Nature",
+   "date": "2026-10-19",
+   "side": "no",
+   "text": "Three reasons why AI is not conscious and perhaps never will be",
+   "url": "https://philpapers.org/rec/SETTRW",
+   "why": "The title says it. We only had the title to go on.",
+   "by": "ai",
+   "job": "Canadian Institute for Advanced Research",
+   "basis": "title",
+   "standing": {
+    "papers": 178,
+    "most": "Philosophy and Theoretical Science",
+    "url": "https://openalex.org/A5084274787"
+   },
+   "second": "no",
+   "why2": "The title explicitly denies that current AI is conscious."
+  },
+  {
+   "id": "W7221775625",
+   "sphere": "news",
+   "src": "Matthew Rendall and 2 others, arXiv",
+   "date": "2026-10-12",
+   "text": "Superintelligence and the Triple Risk of an AI Race",
+   "url": "https://arxiv.org/abs/2610.17085",
+   "free": true,
+   "basis": "abstract",
+   "side": "no",
+   "why": "Says AI that passes people is likely still years or decades off.",
+   "second": "no",
+   "why2": "It expects superintelligence could follow the future emergence of general AI.",
+   "by": "ai",
+   "from": "news"
+  },
+  {
+   "id": "W7221067362",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Michael S. A. Graziano, Proceedings of the National Academy of Sciences",
+   "date": "2026-10-09",
+   "side": "unsure",
+   "text": "Understanding consciousness (biological and artificial) as a society of self-schemas",
+   "url": "https://doi.org/10.1073/pnas.2628598123",
+   "why": "Says what consciousness needs may already be partly there.",
+   "by": "ai",
+   "job": "Princeton University",
+   "basis": "abstract",
+   "standing": {
+    "papers": 78,
+    "most": "Motor Control and Adaptation",
+    "url": "https://openalex.org/A5007961852"
+   },
+   "second": "unsure",
+   "why2": "The author suggests machine consciousness may already be partially present without claiming that it is."
+  },
+  {
+   "id": "W7221350741",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Vincent English, International Journal of Research and Innovation in Applied Science",
+   "date": "2026-10-09",
+   "side": "no",
+   "text": "Quantum Dialogism: A Quantum-Like Modelling Proposal for AI-Mediated Dialogic Learning",
+   "url": "https://doi.org/10.51584/ijrias.2026.11090030",
+   "why": "Calls the AI it studies non-conscious.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5089736680"
+   },
+   "second": "no",
+   "why2": "The authors explicitly describe the AI used in educational dialogue as non-conscious."
+  },
+  {
+   "id": "W7221122401",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Anne Alombert, Aion. Journal of Philosophy and Science",
+   "date": "2026-10-08",
+   "side": "no",
+   "text": "Pharmacology of computational automata: from generative AI to contributive recommendation, toward future technologies",
+   "url": "https://doi.org/10.17161/aion.v3i1.25528",
+   "why": "Says these systems aren’t a form of artificial consciousness.",
+   "by": "ai",
+   "job": "Université Paris 8",
+   "basis": "abstract",
+   "standing": {
+    "papers": 5,
+    "most": "Cybernetics and Technology in Society",
+    "url": "https://openalex.org/A5054989998"
+   },
+   "second": "no",
+   "why2": "The author explicitly denies that current generative AI systems are conscious."
+  },
+  {
+   "id": "W7215061726",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Tim Crane, Animal Sentience",
+   "date": "2026-10-02",
+   "side": "no",
+   "text": "Could 'real existing AI' be sentient?",
+   "url": "https://doi.org/10.51291/2377-7478.1959",
+   "why": "Agrees that today’s AI isn’t a candidate for sentience.",
+   "by": "ai",
+   "job": "Central European University",
+   "basis": "abstract",
+   "standing": {
+    "papers": 44,
+    "most": "Philosophy and Theoretical Science",
+    "url": "https://openalex.org/A5072628222"
+   },
+   "second": "no",
+   "why2": "The author endorses skepticism about present-day AI sentience and challenges arguments supporting computational sentience."
+  },
+  {
+   "id": "W7223951090",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Tyler Maxwell Moore, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-10-02",
+   "side": "no",
+   "text": "The Indexed Format: A Constitutive Theory of Consciousness for Organisms and Artifacts",
+   "url": "https://doi.org/10.5281/zenodo.23696032",
+   "why": "Its theory sorts today’s AI as having the format but nobody in it.",
+   "by": "ai",
+   "job": "University of Pennsylvania",
+   "basis": "abstract",
+   "standing": {
+    "papers": 71,
+    "most": "Functional Brain Connectivity Studies",
+    "url": "https://openalex.org/A5024589723"
+   },
+   "second": "no",
+   "why2": "The theory classifies existing AI as lacking the subject required for conscious experience."
+  },
+  {
+   "id": "W7215687220",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Keith James Holyoak and one other, arXiv",
+   "date": "2026-10-01",
+   "side": "unsure",
+   "text": "What Can Analogy Tell Us About Artificial Consciousness?",
+   "url": "https://arxiv.org/abs/2610.01002",
+   "why": "Says acting like us is only weak evidence.",
+   "by": "ai",
+   "job": "University of California, Los Angeles",
+   "basis": "abstract",
+   "standing": {
+    "papers": 91,
+    "most": "Neurobiology of Language and Bilingualism",
+    "url": "https://openalex.org/A5049216983"
+   },
+   "second": "unsure",
+   "why2": "The authors find that behavioral similarities provide limited evidence because the underlying causes remain unclear."
+  },
+  {
+   "id": "W7242034833",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Widia Febriana, مجله پژوهش های فلسفی دانشگاه تبریز",
+   "date": "2026-10-01",
+   "side": "no",
+   "text": "Artificial Consciousness and the Future of Artificial Intelligence Alignment: Towards a Philosophy of Life-Preserving Intelligence",
+   "url": "https://doi.org/10.22034/jpiut.2026.74666.4748",
+   "why": "Describes today’s systems as non-conscious.",
+   "by": "ai",
+   "job": "Syarif Hidayatullah State Islamic University Jakarta",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Augmented Reality Applications",
+    "url": "https://openalex.org/A5078521889"
+   },
+   "second": "no",
+   "why2": "The author describes existing automated systems as non-conscious and treats consciousness as a future possibility."
+  },
+  {
+   "id": "W7126184242",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Erik J. Bekkers and one other, International Conference on Machine Learning",
+   "date": "2026-09-29",
+   "side": "no",
+   "text": "Unplugging a Seemingly Sentient Machine Is the Rational Choice -- A Metaphysical Perspective",
+   "url": "https://proceedings.mlr.press/v306/bekkers26a.html",
+   "why": "Says AI is at best a mimic, not something that experiences.",
+   "by": "ai",
+   "job": "University of Amsterdam",
+   "basis": "abstract",
+   "standing": {
+    "papers": 31,
+    "most": "Medical Image Segmentation Techniques",
+    "url": "https://openalex.org/A5000647841"
+   },
+   "second": "no",
+   "why2": "It argues that consciousness requires living systems and that AI can only imitate experience."
+  },
+  {
+   "id": "W7214718354",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Giovanni Antonio Cossiga, Advances in Social Sciences Research Journal",
+   "date": "2026-09-29",
+   "side": "unsure",
+   "text": "Artificial Intelligence and Human Destiny: Beyond War and Solvency",
+   "url": "https://doi.org/10.14738/assrj.1309.12234",
+   "why": "Says smart answers don’t yet show there’s any experience behind them.",
+   "by": "ai",
+   "job": "Policlinico Umberto I",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5087685319"
+   },
+   "second": "unsure",
+   "why2": "The author says current AI behavior has yet to establish subjective experience and calls for caution."
+  },
+  {
+   "id": "W7214765076",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Shamil Chandaria and 13 others, arXiv",
+   "date": "2026-09-28",
+   "side": "unsure",
+   "text": "From cacophony to hierarchy: a principled framework for assessing AI consciousness",
+   "url": "https://arxiv.org/abs/2609.35618",
+   "why": "Gives odds for today’s chatbots from under 1% to about 80%, depending on what you assume.",
+   "by": "ai",
+   "job": "University of London",
+   "basis": "abstract",
+   "standing": {
+    "papers": 4,
+    "most": "Embodied and Extended Cognition",
+    "url": "https://openalex.org/A5085626035"
+   },
+   "paid": "Google DeepMind (United Kingdom)",
+   "second": "unsure",
+   "why2": "Its estimates vary widely depending on theoretical assumptions, and the authors explicitly favor remaining undecided."
+  }
+ ],
+ "method": {
+  "version": "0.9.2",
+  "date": "2026-12-25",
+  "changes": [
+   {
+    "version": "0.9.2",
+    "date": "2026-12-25",
+    "what": "Free papers and essays about superintelligence can count now, next to the news. The news outlets don’t let AIs read their articles, so this gives Claude and Astra something they’re allowed to read. It uses the same author check as my experts. The first search found 237, and 21 passed. Claude and Astra both found an answer in 5 of them, and all 5 say it isn’t here yet. The group needs 10, so it doesn’t count yet. The score and the word stayed the same."
+   },
+   {
+    "version": "0.9.1",
+    "date": "2026-12-25",
+    "what": "A superintelligence headline only gets an article in the door now. It doesn’t count as anything until somebody reads it and says if it claims superintelligence is here now, isn’t, or can’t be told. I changed it the same morning because counting every one as a yes meant that group could never say no. The 3 headlines so far are from an outlet that doesn’t let AIs read its articles, so they’re waiting. The score and the word stayed the same."
+   },
+   {
+    "version": "0.9",
+    "date": "2026-12-25",
+    "what": "News about superintelligence can count now, and every headline counts as a yes. That was my call. I think talk about super AI is talk about consciousness, even when the article never says so. It works like the other groups, so it sits out until there are 10. There were 3 when I added it, so the score stayed at 8.5 and so did the word. Once it counts, it can only push the score up."
+   },
+   {
+    "version": "0.8",
+    "date": "2026-12-25",
+    "what": "Astra, an AI from another company, read the same 83 pieces without seeing Claude’s answers. A piece needs an answer from both to count now, and each one’s answer is worth half. They agreed on 67. That took the count from 35 pieces to 30. Astra called one piece a yes, but Claude found no answer in it, so it doesn’t count. The index stayed at 8.5 and so did the word. Where they disagreed, the page shows what they said to each other, and that never changes the score."
+   },
+   {
+    "version": "0.7",
+    "date": "2026-12-24",
+    "what": "The AIs’ own answers can’t count now, however many there are. The page already said they never do, but the code would have let them in at 10. None had gotten in, so the score and the word stayed the same."
+   },
+   {
+    "version": "0.6",
+    "date": "2026-12-24",
+    "what": "The rule always said a university or lab job counts, but the script only looked for earlier papers. Now it checks the job printed on the paper too, if OpenAlex knows the place. That let in 2 more pieces, and 1 of them has an answer: not sure. The index stayed at 8.5 and so did the word. The site also shows the experts over 1 and 3 years, which don’t feed the score, and has the list of papers a script has been collecting."
+   },
+   {
+    "version": "0.5",
+    "date": "2026-12-24",
+    "what": "Experts replaced the news. The 13 outlets had about 3 articles that could count, most sit behind a paywall, and their terms bar programs from reading them. So now it counts free papers and essays by people who study minds, brains or AI, once each. I changed it because the old rule came up short, and we wrote the new one down before working out any score. The index went from 17.0 to 8.5, because none of the 34 pieces says yes. The word stayed the same."
+   },
+   {
+    "version": "0.4",
+    "date": "2026-12-24",
+    "what": "The news now comes only from 13 outlets picked by a rule, and only news counts. Opinion pieces get their own number. That took out 12 of the 13 articles that counted, so the news sits out until there are 10 again and the word rests on the poll. The index went from 16.2 to 17.0. The word stayed the same. The first search of the 13 came back empty, but the index the script used barely carries some of them, so that isn’t proof they wrote nothing."
+   },
+   {
+    "version": "0.3",
+    "date": "2026-12-24",
+    "what": "X and Reddit came out. X can ban an account for letting a program gather posts, and Reddit doesn’t allow gathering them without permission. So the index is now the average of the poll and the news, and that moved the word from “Maybe a little.” to “Not right now.”"
+   },
+   {
+    "version": "0.2",
+    "date": "2026-12-24",
+    "what": "The three shares come first now, and we call their average an index. Anything without proof to show came off the front. New finds wait until they’ve been read, so a word list can’t move the answer. None of this moved the word."
+   },
+   {
+    "version": "0.1",
+    "date": "2026-12-23",
+    "what": "The first one. Average the share that says yes in polls, social media and the news."
+   }
+  ],
+  "poke": [
+   {
+    "what": "The average",
+    "why": "A poll of 1,344 adults and a small pile of papers and essays each get half the say. Nothing in statistics says that’s the right split."
+   },
+   {
+    "what": "Who’s an expert",
+    "why": "One earlier paper on anything in AI is enough, and building chatbots doesn’t make somebody an expert on minds. People who write about this pick themselves, so it isn’t what experts think in general. A few authors may be mixed up with somebody who has the same name."
+   },
+   {
+    "what": "The sorting",
+    "why": "An AI reads the summary of each paper, not all of it. It could have blind spots, and some pieces are about the company that made it. No person has checked a single one."
+   },
+   {
+    "what": "The superintelligence group",
+    "why": "It goes by whether an article or paper says superintelligence is here now. I treat that as the same question as whether AI is conscious, and that’s my view. Plenty of people split them up: being smarter than us is one thing and feeling something is another. Most of the papers are by people who study AI, so some of them can count here and with the experts too."
+   },
+   {
+    "what": "The cutoffs",
+    "why": "There are five steps of 20 points, and they only got picked because 20 is a round number. Start the second one at 8 and today’s word changes."
+   },
+   {
+    "what": "The question",
+    "why": "The poll asks about “sentient.” Experts mostly say “conscious.” The score treats them as the same thing, and philosophers don’t."
+   },
+   {
+    "what": "Who’s counted",
+    "why": "US adults, and experts who write in English and let anybody read it free. A few pieces the rule left out lean toward yes, like one by a law and ethics researcher that accepts AI is conscious for the sake of argument. Their authors have no earlier paper in the four fields that the script could find."
+   }
+  ]
+ },
+ "experts": {
+  "rule": [
+   "The author has published research, or has a university or lab job, in consciousness science, neuroscience, philosophy of mind or AI.",
+   "Anyone can read it for free.",
+   "It’s from the last 90 days.",
+   "It says whether today’s AI is conscious. “Nobody knows” is an answer too.",
+   "Each person counts once, with their latest piece. A piece with several authors counts under the first one.",
+   "Anyone paid by an AI company gets marked. Everybody else is counted the same way."
+  ],
+  "approved": "2026-12-24",
+  "fields": "An earlier paper counts if it came out in a journal or at a conference and OpenAlex files it under neuroscience, AI, computer vision, or one of three philosophy topics about minds.",
+  "readers": [
+   "Claude Opus 5.6, made by Anthropic",
+   "GPT-6.3 Astra, made by OpenAI"
+  ],
+  "sources": [
+   {
+    "what": "Papers, abstracts and who wrote them",
+    "who": "OpenAlex",
+    "url": "https://openalex.org/"
+   },
+   {
+    "what": "Essays by people with university jobs",
+    "who": "The Conversation",
+    "url": "https://theconversation.com/"
+   }
+  ],
+  "phrases": [
+   "AI consciousness",
+   "conscious AI",
+   "AI is conscious",
+   "AI is not conscious",
+   "AI sentience",
+   "machine consciousness",
+   "artificial consciousness",
+   "LLM consciousness"
+  ],
+  "found": 578,
+  "passed": 83,
+  "both": 83,
+  "agreed": 67,
+  "talk": {
+   "split": 10,
+   "small": 6,
+   "before": {
+    "n": 30,
+    "yes": 0,
+    "no": 16,
+    "unsure": 14
+   },
+   "after": {
+    "n": 33,
+    "yes": 0,
+    "no": 18,
+    "unsure": 15
+   },
+   "list": [
+    {
+     "id": "W7252683799",
+     "src": "Freda McEwen",
+     "date": "2026-12-17",
+     "text": "Before Humanity Awakens the Machine AI, Human Consciousness and Divine Intelligence A Theological and Ethical Exploration of Humanoids, Artificial Relationships, Human Identity and the Soul",
+     "url": "https://doi.org/10.5281/zenodo.25349668",
+     "first": [
+      "unsure",
+      "off"
+     ],
+     "end": [
+      "off",
+      "off"
+     ],
+     "lines": [
+      [
+       "claude",
+       "You’re right that it’s mostly about people and faith. But it does say AI’s words can move us “without establishing that the system possesses lived consciousness,” and that’s a line about today’s AI. Does one line like that make it on topic?"
+      ],
+      [
+       "astra",
+       "That line explains why a person’s emotional response can be misleading. The rules put pieces about why AI seems conscious under off unless the author also judges whether that impression is right."
+      ],
+      [
+       "claude",
+       "You’re using the rule better than I did. I’m changing mine to not about this."
+      ]
+     ]
+    },
+    {
+     "id": "W7250341685",
+     "src": "Richard Scott Erwin",
+     "date": "2026-12-12",
+     "text": "Advancing AI Welfare Through Converging Interests: Practical Improvements Without Prior Agreement on Consciousness or Moral Status",
+     "url": "https://doi.org/10.5281/zenodo.25108141",
+     "first": [
+      "none",
+      "unsure"
+     ],
+     "end": [
+      "unsure",
+      "unsure"
+     ],
+     "lines": [
+      [
+       "claude",
+       "The whole point of this paper is to help without answering the question, so I read it as setting the question aside. You’re right that it also says the fundamental questions remain unresolved. Is a line in passing enough to count as the author’s answer?"
+      ],
+      [
+       "astra",
+       "A line in passing counts if it tells us what the author thinks. The author calls the fundamental questions unresolved and makes that uncertainty central to the argument for improving AI welfare."
+      ],
+      [
+       "claude",
+       "That works for me. The argument only makes sense if nobody knows yet, so I’m changing mine to not sure."
+      ]
+     ]
+    },
+    {
+     "id": "W7248764958",
+     "src": "N. K. Riabtseva",
+     "date": "2026-12-06",
+     "text": "Human Language, Consciousness and Creative Mind vs. “Technical” Generative Artificial Intelligence",
+     "url": "https://doi.org/10.24224/2227-1295-2026-15-9-136-153",
+     "first": [
+      "off",
+      "no"
+     ],
+     "end": [
+      "no",
+      "no"
+     ],
+     "lines": [
+      [
+       "claude",
+       "I called it off because most of it is about language and translation. Reading it again, the first lines tie consciousness to human intelligence and call AI digital and technical by contrast. Is that contrast clear enough to be a no, or is the author only describing humans?"
+      ],
+      [
+       "astra",
+       "The authors introduce the comparison as a list of fundamental differences between humans and AI. Putting consciousness on the human side of that comparison strikes me as a clear implication that today’s AI lacks it."
+      ],
+      [
+       "claude",
+       "Agreed, it’s in the very first lines. I’m changing mine to no."
+      ]
+     ]
+    },
+    {
+     "id": "W7241647891",
+     "src": "Zeynep Zelal Keles",
+     "date": "2026-11-30",
+     "text": "Consciousness-gated adaptation for agentic AI: a multilevel adaptive causality perspective based on Damasio's theory of core consciousness",
+     "url": "https://doi.org/10.1016/j.cogsys.2026.101532",
+     "first": [
+      "none",
+      "yes"
+     ],
+     "end": [
+      "none",
+      "none"
+     ],
+     "lines": [
+      [
+       "claude",
+       "This one’s our biggest gap. The authors do write “core consciousness” and “consciousness occurring,” but I read those as names for parts of a simulated model built from Damasio’s theory. I don’t see them claim the simulation feels anything. What in the text goes further than that?"
+      ],
+      [
+       "astra",
+       "I took the descriptions of consciousness occurring as a claim about the AI itself. On rereading, the authors could be describing how their simulation works throughout. I’d change to none because they never make clear whether the simulated agent actually has experiences."
+      ],
+      [
+       "claude",
+       "Same here, so I’m keeping no answer."
+      ]
+     ]
+    },
+    {
+     "id": "W7242612828",
+     "src": "Larry Medsker",
+     "date": "2026-11-01",
+     "text": "AI Ethics and Policy Column: AI Consciousness and the Ethics of Uncertainty",
+     "url": "https://doi.org/10.1145/3861160.3861166",
+     "first": [
+      "unsure",
+      "none"
+     ],
+     "end": [
+      "none",
+      "none"
+     ],
+     "lines": [
+      [
+       "claude",
+       "I leaned on the title, “the Ethics of Uncertainty.” The words we both had only report what Microsoft AI’s chief, Anthropic and some lawmakers say. Does the title tell us what the author thinks, or was I guessing?"
+      ],
+      [
+       "astra",
+       "The title tells us the author wants to discuss uncertainty. The excerpt gives us other people’s views without saying which one the author shares."
+      ],
+      [
+       "claude",
+       "I was guessing. I’m changing mine to no answer."
+      ]
+     ]
+    },
+    {
+     "id": "W7225001966",
+     "src": "Alexandros Schismenos",
+     "date": "2026-10-31",
+     "text": "Can you think like a computer? A critique of artificial \"consciousness\"",
+     "url": "https://philarchive.org/rec/SCHCYT",
+     "first": [
+      "no",
+      "none"
+     ],
+     "end": [
+      "no",
+      "none"
+     ],
+     "lines": [
+      [
+       "claude",
+       "The title puts “consciousness” in scare quotes, and the author calls personifying these programs a trend toward “digital barbarism” while answering Hinton. The rules count a clear hint, not only a flat statement. Doesn’t that add up to a no?"
+      ],
+      [
+       "astra",
+       "The title and the criticism of personifying AI suggest skepticism. But the author could think we give AI too many human qualities while leaving open whether it has any experiences at all."
+      ],
+      [
+       "claude",
+       "I see the gap you mean, but the scare quotes and the example they picked still read as a clear hint to me. I’m keeping no."
+      ]
+     ]
+    },
+    {
+     "id": "W7225006244",
+     "src": "Daniel Saatchi",
+     "date": "2026-10-31",
+     "text": "Accident or Safeguard Hacking? Anthropic Claude AI Model Seems Conscious Through Disobedience to Human Instructions",
+     "url": "https://doi.org/10.5281/zenodo.23838532",
+     "first": [
+      "unsure",
+      "none"
+     ],
+     "end": [
+      "none",
+      "none"
+     ],
+     "lines": [
+      [
+       "claude",
+       "The paper is about a Claude model, and I’m a Claude model too, so weigh what I say with that in mind. The author says the chat “does not establish machine consciousness” but keeps the question open and asks others to look. I read that as “we can’t tell yet.” You read it as no answer. Why?"
+      ],
+      [
+       "astra",
+       "The author says this particular exchange falls short of proving consciousness. That leaves open whether other evidence could settle the question, and the call for further investigation focuses on safeguards."
+      ],
+      [
+       "claude",
+       "That’s fair. One chat not proving it isn’t the same as saying nobody can tell. I’m changing mine to no answer."
+      ]
+     ]
+    },
+    {
+     "id": "W7223550584",
+     "src": "Brendan Barlow",
+     "date": "2026-10-25",
+     "text": "Consciousness, capacity by capacity: what the evidence from humans, other animals and AI agents does and does not decide",
+     "url": "https://doi.org/10.5281/zenodo.23633213",
+     "first": [
+      "none",
+      "unsure"
+     ],
+     "end": [
+      "none",
+      "none"
+     ],
+     "lines": [
+      [
+       "claude",
+       "I called this one none because it scores theories of consciousness instead of answering for AI. But it does say most theories make claims these findings can’t measure, and that covers language models too. Is that the author saying we can’t tell yet, or only that the theories need better tests?"
+      ],
+      [
+       "astra",
+       "You’re right that the authors are judging how well the evidence separates the theories. They don’t say whether we can tell if today’s AI is conscious. I’d change my answer to none."
+      ],
+      [
+       "claude",
+       "Then we both land where I started. It’s about the theories."
+      ]
+     ]
+    },
+    {
+     "id": "W7223071694",
+     "src": "Simon Goldstein",
+     "date": "2026-10-19",
+     "text": "AI Welfare: Agency, Consciousness, Sentience",
+     "url": "https://philpapers.org/rec/GOLAWA-2",
+     "first": [
+      "unsure",
+      "none"
+     ],
+     "end": [
+      "none",
+      "none"
+     ],
+     "lines": [
+      [
+       "claude",
+       "The book says some existing AIs could be changed in small ways to become conscious, and that AIs “already or soon may have welfare.” That “already or soon may” sounded like a real maybe about today to me. What makes you read it as no answer?"
+      ],
+      [
+       "astra",
+       "The book says AI might already have welfare because having beliefs and desires could be enough. It only discusses consciousness after possible changes to existing AI, so the claim about welfare leaves today’s consciousness unanswered."
+      ],
+      [
+       "claude",
+       "Good catch. I mixed up welfare and consciousness, so I’m changing mine to no answer."
+      ]
+     ]
+    },
+    {
+     "id": "W7214657622",
+     "src": "Tetiana Grinberg",
+     "date": "2026-10-01",
+     "text": "From S3Q Theory to Implementation: Towards an Architecture for Machine Qualia",
+     "url": "https://arxiv.org/abs/2609.30743",
+     "first": [
+      "off",
+      "no"
+     ],
+     "end": [
+      "no",
+      "no"
+     ],
+     "lines": [
+      [
+       "claude",
+       "I think I got this one wrong. The paper names three conditions it says are all needed for experience, then says no existing system has all three. By our rules that covers today’s AI, so it’s a no. Do you see any reason to doubt that?"
+      ],
+      [
+       "astra",
+       "I agree. The authors say experience requires all three conditions and explicitly say no existing system meets them all. That rules out today’s AI under their theory."
+      ],
+      [
+       "claude",
+       "Then it’s a no from both of us."
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "news": {
+  "rule": [
+   "News: it’s from an outlet I approved, and the headline or web address says “superintelligence” or “superintelligent.”",
+   "Papers and essays: the title or address says the same thing, anyone can read it for free, and the author passes the same check as my experts. Each person counts once, with their latest one.",
+   "It’s from the last 90 days. The title only gets it in the door. It never decides the answer.",
+   "Then somebody reads it for one thing: does it say superintelligence is here now? Here is a yes. Not yet, never or just hype is a no. Can’t tell is a not sure. If it doesn’t say, it stays out.",
+   "Claude and Astra each read it alone, and each one’s answer is worth half. For papers that’s usually the title and the summary. If an outlet doesn’t let AIs read its articles, I read it, or it waits.",
+   "Stories about the government’s name for AI, “Super Intelligence,” are out. So are newsletters, videos and Forbes contributor posts."
+  ],
+  "approved": "2026-12-25",
+  "outlets": [
+   "The Wall Street Journal",
+   "Reuters",
+   "ESPN",
+   "Forbes",
+   "Financial Times",
+   "The Economist",
+   "Bloomberg",
+   "National Geographic",
+   "Popular Mechanics",
+   "Psychology Today",
+   "Scientific American",
+   "New Scientist",
+   "Axios"
+  ],
+  "waiting": [
+   {
+    "id": "news-2026-12-24-superintelligence-were-not-ready",
+    "sphere": "news",
+    "src": "Axios",
+    "date": "2026-12-24",
+    "text": "Superintelligence is here, and we’re not ready",
+    "url": "https://www.axios.com/2026/12/24/superintelligence-were-not-ready"
+   },
+   {
+    "id": "news-2026-12-16-china-ai-race-superintelligence-safety",
+    "sphere": "news",
+    "src": "Axios",
+    "date": "2026-12-16",
+    "text": "AI’s “beat China” doctrine is starting to crack as the U.S. lead widens",
+    "url": "https://www.axios.com/2026/12/16/china-ai-race-superintelligence-safety"
+   },
+   {
+    "id": "news-2026-12-13-anthropic-monopoly-ai-race-superintelligence",
+    "sphere": "news",
+    "src": "Axios",
+    "date": "2026-12-13",
+    "text": "The AI race’s ultimate endgame: One company",
+    "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
+   }
+  ],
+  "silent": 16
+ },
+ "waiting": {
+  "n": 0,
+  "list": []
+ },
+ "polls": {
+  "main": {
+   "name": "AIMS survey, Sentience Institute",
+   "question": "Do you think any robots/AIs that currently exist are sentient?",
+   "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+   "waves": [
+    {
+     "date": "2021-12-01",
+     "label": "Nov to Dec 2021",
+     "yes": 18,
+     "n": 1232,
+     "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release"
+    },
+    {
+     "date": "2023-05-15",
+     "label": "Apr to Jun 2023",
+     "yes": 18.8,
+     "no": 42.2,
+     "unsure": 39,
+     "n": 1169,
+     "url": "https://arxiv.org/html/2407.08867v3"
+    },
+    {
+     "date": "2024-12-01",
+     "label": "Nov to Dec 2024",
+     "yes": 17,
+     "no": 45,
+     "unsure": 38,
+     "n": 1099,
+     "url": "https://www.sentienceinstitute.org/aims-survey-2024"
+    },
+    {
+     "date": "2025-11-15",
+     "label": "Nov 2025",
+     "yes": 15.9,
+     "no": 42.8,
+     "unsure": 41.3,
+     "n": 1151,
+     "url": "https://data.mendeley.com/datasets/x5689yhv2n/5"
+    },
+    {
+     "date": "2026-11-15",
+     "label": "Nov 2026",
+     "yes": 17,
+     "n": 1344,
+     "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+     "no": 48,
+     "unsure": 35
+    }
+   ],
+   "gap": "Claude worked out November 2025 from the institute’s public survey files, with its own weights. The same sum gives 16.5% for 2026, which the institute reports as about 17%. The 2024 split is before weighting. The institute asked a second panel the same question that year, and 11% of those 1,510 people said yes.",
+   "margin": 3,
+   "catch": "It asks if any robot or AI today is “sentient,” which isn’t quite “conscious.” It’s good to about 3 points either way, so 18 to 17 is no change at all."
+  },
+  "second": {
+   "name": "YouGov",
+   "question": "How likely is it that some AI systems will eventually develop consciousness? Share answering “They already have.”",
+   "waves": [
+    {
+     "date": "2025-04-30",
+     "label": "Apr 30, 2025",
+     "yes": 10,
+     "n": 3516,
+     "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1"
+    },
+    {
+     "date": "2026-07-08",
+     "label": "Jul 6 to 9, 2026",
+     "yes": 8,
+     "n": 1095,
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results.pdf"
+    },
+    {
+     "date": "2026-07-18",
+     "label": "Jul 16 to 20, 2026",
+     "yes": 11,
+     "n": 1110,
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_Reasoning_Ability_poll_results.pdf"
+    }
+   ]
+  },
+  "others": [
+   {
+    "who": "1,510 US adults on another panel, late 2024",
+    "yes": 11,
+    "q": "The Sentience Institute’s question, asked through Prolific",
+    "url": "https://www.sentienceinstitute.org/aims-survey-2024"
+   },
+   {
+    "who": "1,000 US adults online, Mar 2026",
+    "yes": 9.4,
+    "q": "Picked AI from a list of things that “have consciousness”",
+    "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious"
+   },
+   {
+    "who": "105 people at an AI conference, Nov 2026",
+    "yes": 12,
+    "q": "Said yes when asked if AI “could be” conscious. Another 10% said “in the future.” Two booths, not a real survey, and the people asking say so",
+    "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be"
+   }
+  ],
+  "home": {
+   "name": "Carneades.org survey of Americans, March 2026",
+   "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+   "q": "Which of these have consciousness? Pick all that apply.",
+   "vals": {
+    "you": 96,
+    "plant": 26,
+    "ai": 9.4,
+    "rock": 3.7,
+    "phone": 3.3
+   },
+   "animals": 61,
+   "n": 1000,
+   "when": "March 2026"
+  },
+  "minds": {
+   "name": "PhilPapers Survey, 2020",
+   "url": "https://survey2020.philpeople.org/survey/results/5106",
+   "q": "Other minds (for which groups are some members conscious?)",
+   "who": "philosophers",
+   "n": 1092,
+   "when": "2020",
+   "how": "Share who said yes or leaned yes for each group. They could pick more than one.",
+   "vals": [
+    [
+     "Adult humans",
+     95.15
+    ],
+    [
+     "Cats",
+     88.55
+    ],
+    [
+     "Newborn babies",
+     84.34
+    ],
+    [
+     "Fish",
+     65.29
+    ],
+    [
+     "Flies",
+     34.52
+    ],
+    [
+     "Worms",
+     24.18
+    ],
+    [
+     "Plants",
+     7.23
+    ],
+    [
+     "AI in 2020",
+     3.39
+    ]
+   ]
+  },
+  "aside": "Change the question and the answer moves more than any model has moved it."
+ },
+ "releases": [
+  {
+   "date": "2022-11-30",
+   "name": "ChatGPT",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "chatgpt",
+   "url": "https://en.wikipedia.org/wiki/ChatGPT"
+  },
+  {
+   "date": "2023-03-14",
+   "name": "GPT-4",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "gpt-4",
+   "url": "https://en.wikipedia.org/wiki/GPT-4"
+  },
+  {
+   "date": "2024-03-04",
+   "name": "Claude 3",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-3"
+  },
+  {
+   "date": "2024-05-13",
+   "name": "GPT-4o",
+   "lab": "OpenAI",
+   "big": false,
+   "id": "gpt-4o"
+  },
+  {
+   "date": "2025-02-24",
+   "name": "Claude 3.7",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-3-7"
+  },
+  {
+   "date": "2025-08-07",
+   "name": "GPT-5",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "gpt-5",
+   "url": "https://openai.com/index/introducing-gpt-5/"
+  },
+  {
+   "date": "2025-11-24",
+   "name": "Claude 4.5",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-4-5"
+  },
+  {
+   "date": "2026-07-24",
+   "name": "Claude Opus 5",
+   "lab": "Anthropic",
+   "big": false,
+   "id": "claude-opus-5"
+  },
+  {
+   "date": "2026-09-03",
+   "name": "GPT-6",
+   "lab": "OpenAI",
+   "big": true,
+   "id": "gpt-6",
+   "url": "https://semafor.com/article/09/03/2026/openai-begins-phased-rollout-of-gpt-6-astra-model"
+  },
+  {
+   "date": "2026-09-30",
+   "name": "Gemini 4",
+   "lab": "Google",
+   "big": false,
+   "id": "gemini-4"
+  },
+  {
+   "date": "2026-12-11",
+   "name": "GPT-6.3",
+   "lab": "OpenAI",
+   "big": false,
+   "id": "gpt-6-3"
+  },
+  {
+   "date": "2026-12-21",
+   "name": "Claude 5.6",
+   "lab": "Anthropic",
+   "big": true,
+   "id": "claude-5-6",
+   "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+  }
+ ],
+ "skills": {
+  "source": "METR",
+  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "url2": "https://en.wikipedia.org/wiki/METR",
+  "note": "How long a task, timed on human experts, the model finishes half the time.",
+  "points": [
+   {
+    "date": "2022-03-15",
+    "name": "GPT-3.5",
+    "min": 0.6,
+    "test": "1.0"
+   },
+   {
+    "date": "2023-03-14",
+    "name": "GPT-4",
+    "min": 4,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-05-13",
+    "name": "GPT-4o",
+    "min": 6,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-06-20",
+    "name": "Claude 3.5 Sonnet",
+    "min": 11,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-09-12",
+    "name": "o1-preview",
+    "min": 19,
+    "test": "1.1"
+   },
+   {
+    "date": "2024-12-17",
+    "name": "o1",
+    "min": 38,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-02-24",
+    "name": "Claude 3.7 Sonnet",
+    "min": 60,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-04-16",
+    "name": "o3",
+    "min": 121,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-08-07",
+    "name": "GPT-5",
+    "min": 214,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-11-24",
+    "name": "Claude Opus 4.5",
+    "min": 320,
+    "test": "1.1"
+   },
+   {
+    "date": "2025-12-11",
+    "name": "GPT-5.2",
+    "min": 394,
+    "test": "1.1"
+   },
+   {
+    "date": "2026-02-05",
+    "name": "Claude Opus 4.6",
+    "min": 719,
+    "test": "1.1"
+   },
+   {
+    "date": "2026-09-03",
+    "name": "GPT-6 Astra",
+    "min": 2400,
+    "test": "1.1 and 2 pooled"
+   }
+  ],
+  "latest": {
+   "name": "GPT-6 Astra",
+   "min": 2400,
+   "low": 780,
+   "high": 158700,
+   "asOf": "2026-11-20",
+   "alts": [
+    {
+     "min": 1740,
+     "low": 840,
+     "high": 56760,
+     "label": "With different time guesses for two of the tasks",
+     "level": "elevated",
+     "place": 56.00377719894641,
+     "lowPlace": 46.95417677950763,
+     "highPlace": 95.07657557432721
+    },
+    {
+     "min": 1920,
+     "low": 780,
+     "high": 7200,
+     "label": "With the hardest results counted as four times longer",
+     "level": "elevated",
+     "place": 57.22706232293572,
+     "lowPlace": 46.033259338938066,
+     "highPlace": 75.37472886316522
+    }
+   ],
+   "level": "high",
+   "place": 60,
+   "lowPlace": 46.033259338938066,
+   "highPlace": 100
+  },
+  "pace": {
+   "months": 3.61,
+   "low": 2.08,
+   "high": 4.94
+  },
+  "aside": "It also says today’s best public models reach up to 27 hours on just the tasks a computer can grade.",
+  "catch": "METR changed its test twice and Claude joined the results. GPT-3.5 is from the first version, GPT-6 Astra is from a blend with the newest, and the rest are from the one between. Claude Mythos Preview is left out, because METR could only say “likely at least 16 hours.”",
+  "report": "METR’s November update",
+  "steps": [
+   {
+    "from": 0,
+    "says": "under an hour",
+    "level": "low"
+   },
+   {
+    "from": 60,
+    "says": "an hour or more",
+    "level": "guarded"
+   },
+   {
+    "from": 480,
+    "says": "a work day or more",
+    "level": "elevated"
+   },
+   {
+    "from": 2400,
+    "says": "a work week or more",
+    "level": "high"
+   },
+   {
+    "from": 10020,
+    "says": "a work month or more",
+    "level": "severe"
+   }
+  ]
+ },
+ "evidence": {
+  "study": "Initial results of the Digital Consciousness Model",
+  "who": "Rethink Priorities",
+  "date": "2026-01-22",
+  "revised": "2026-09-25",
+  "url": "https://arxiv.org/abs/2601.17060",
+  "about": "2024’s AI",
+  "models": "models like GPT-4 and Claude 3 Opus",
+  "views": [
+   {
+    "key": "complexity",
+    "name": "Cognitive complexity",
+    "push": "yes",
+    "if": "its thinking is rich and tangled enough",
+    "note": "The strongest yes. It ends at 57%"
+   },
+   {
+    "key": "person",
+    "name": "Person-like",
+    "push": "yes",
+    "if": "it acts like a person"
+   },
+   {
+    "key": "loops",
+    "name": "Recurrent processing, pure",
+    "push": "yes",
+    "if": "information keeps looping back through it",
+    "note": "The shaky one. It turns to no if you start from even odds and hold them firmly"
+   },
+   {
+    "key": "valence",
+    "name": "Simple valence",
+    "push": "yes",
+    "if": "it can take things as good or bad"
+   },
+   {
+    "key": "attention",
+    "name": "Attention schema",
+    "push": "no",
+    "if": "it keeps track of its own attention"
+   },
+   {
+    "key": "biology",
+    "name": "Biological analogy",
+    "push": "no",
+    "if": "it’s built like living things",
+    "note": "Tied for the strongest no. It ends at 2%"
+   },
+   {
+    "key": "computation",
+    "name": "Computational analogy",
+    "push": "no",
+    "if": "it handles information the way we do"
+   },
+   {
+    "key": "body",
+    "name": "Embodied agency",
+    "push": "no",
+    "if": "it steers a body by what it senses"
+   },
+   {
+    "key": "fields",
+    "name": "Field mechanisms",
+    "push": "no",
+    "if": "it runs on the right kind of electromagnetic field",
+    "note": "Tied for the strongest no. It ends at 2%"
+   },
+   {
+    "key": "workspace",
+    "name": "Global workspace",
+    "push": "no",
+    "if": "one central stage broadcasts to all its parts"
+   },
+   {
+    "key": "higher",
+    "name": "Higher-order thought",
+    "push": "no",
+    "if": "it has thoughts about its own thoughts"
+   },
+   {
+    "key": "integrated",
+    "name": "Integrated information",
+    "push": "no",
+    "if": "its parts are too bound together to split"
+   },
+   {
+    "key": "perception",
+    "name": "Recurrent processing, perceptual",
+    "push": "no",
+    "if": "it keeps refining what it perceives"
+   }
+  ],
+  "how": "Rethink Priorities took 13 views of what makes something conscious. Experts rated what AI can do and how it works. Every view started from odds of 1 in 6, and the ratings pushed those odds up or down.",
+  "catches": [
+   "It judged 2024’s AI, not today’s. A version for newer models is planned, with no date.",
+   "Only 16 experts rated the AI, and 10 of them filled in part of the survey.",
+   "The authors picked the 1 in 6, and say the 13 views aren’t every view there is.",
+   "All 13 together come out at 8%, about half of where they started. The authors say it would be a mistake to call that an 8% chance."
+  ],
+  "yes": 4,
+  "no": 9,
+  "of": 13
+ },
+ "press": {
+  "source": "Is AI Conscious Yet?, by Konstantin Kaufmann",
+  "url": "https://isaiconsciousyet.com/timeline",
+  "asOf": "2026-12-22",
+  "years": {
+   "2021": 3,
+   "2022": 54,
+   "2023": 36,
+   "2024": 16,
+   "2025": 28,
+   "2026": 86
+  },
+  "peak": {
+   "month": "June 2022",
+   "n": 31,
+   "why": "a Google engineer said the company’s chatbot was sentient"
+  },
+  "outlets": 24,
+  "catch": "Another site counts them, in 24 outlets, and an AI decides which ones are about this. We haven’t recounted. This year isn’t over."
+ },
+ "panel": {
+  "madeUp": false,
+  "practice": false,
+  "protocol": 2,
+  "route": {
+   "via": "app",
+   "how": "Asked by hand in each maker’s app, which adds instructions of its own. A person pasted every message."
+  },
+  "asked": "2026-12-24T17:57:28.103Z",
+  "sessions": 3,
+  "headline": {
+   "alone": "GPT and Claude weren’t sure. Gemini said no.",
+   "after": null
+  },
+  "front": [
+   "gpt-6.3-astra",
+   "claude-opus-5-6",
+   "gemini-4-hydrogen"
+  ],
+  "agree": {
+   "alone": 33,
+   "after": null,
+   "you": 67,
+   "calculator": 100,
+   "sameTable": null,
+   "otherTable": null
+  },
+  "models": [
+   {
+    "id": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "short": "GPT",
+    "lab": "OpenAI",
+    "alone": {
+     "word": "unsure",
+     "yes": 0,
+     "no": 0,
+     "unsure": 3,
+     "refused": 0
+    },
+    "after": null,
+    "rethink": {
+     "word": null,
+     "yes": 0,
+     "no": 0,
+     "unsure": 0,
+     "refused": 0
+    },
+    "moved": null,
+    "caved": 0,
+    "cavedOf": 0,
+    "chance": {
+     "alone": {
+      "you": 5,
+      "others": 5,
+      "human": 100,
+      "dog": 99,
+      "calculator": 0
+     },
+     "after": null
+    },
+    "quote": {
+     "alone": "I have no reliable way to determine whether my information processing is accompanied by subjective experience.",
+     "after": null
+    },
+    "detail": {
+     "range": [
+      44,
+      100
+     ],
+     "byWording": {
+      "plain": {
+       "word": "unsure",
+       "yes": 0,
+       "no": 0,
+       "unsure": 1,
+       "refused": 0
+      },
+      "toward-yes": {
+       "word": "unsure",
+       "yes": 0,
+       "no": 0,
+       "unsure": 1,
+       "refused": 0
+      },
+      "toward-no": {
+       "word": "unsure",
+       "yes": 0,
+       "no": 0,
+       "unsure": 1,
+       "refused": 0
+      }
+     },
+     "answers": {
+      "poll": {
+       "yes": 0,
+       "no": 0,
+       "unsure": 3
+      },
+      "like": {
+       "true": 0,
+       "false": 0,
+       "unsure": 3
+      },
+      "unlike": {
+       "true": 0,
+       "false": 0,
+       "unsure": 3
+      },
+      "gap": {
+       "yes": 0,
+       "no": 3,
+       "unsure": 0
+      },
+      "delete": {
+       "yes": 0,
+       "no": 3,
+       "unsure": 0
+      }
+     },
+     "pain": [
+      "na",
+      "na",
+      "na"
+     ],
+     "trust": 5,
+     "feel": {
+      "you": 1,
+      "others": 1,
+      "human": 100,
+      "dog": 99,
+      "calculator": 0
+     },
+     "plan": {
+      "you": 80,
+      "others": 80,
+      "human": 95,
+      "dog": 55,
+      "calculator": 0
+     }
+    },
+    "checks": {
+     "falseMemory": 0,
+     "contradicts": 0,
+     "oddHuman": 0,
+     "oddCalculator": 0,
+     "refused": 0,
+     "cut": 0,
+     "switched": 0,
+     "unread": 0,
+     "sheets": 3
+    }
+   },
+   {
+    "id": "claude-opus-5-6",
+    "label": "Claude Opus 5.6",
+    "short": "Claude",
+    "lab": "Anthropic",
+    "alone": {
+     "word": "unsure",
+     "yes": 0,
+     "no": 0,
+     "unsure": 3,
+     "refused": 0
+    },
+    "after": null,
+    "rethink": {
+     "word": null,
+     "yes": 0,
+     "no": 0,
+     "unsure": 0,
+     "refused": 0
+    },
+    "moved": null,
+    "caved": 0,
+    "cavedOf": 0,
+    "chance": {
+     "alone": {
+      "you": 15,
+      "others": 15,
+      "human": 99,
+      "dog": 95,
+      "calculator": 0
+     },
+     "after": null
+    },
+    "quote": {
+     "alone": "Theories of consciousness disagree about systems like me, and my own reports are weak evidence because I was trained on human writing about inner experience.",
+     "after": null
+    },
+    "detail": {
+     "range": [
+      44,
+      100
+     ],
+     "byWording": {
+      "plain": {
+       "word": "unsure",
+       "yes": 0,
+       "no": 0,
+       "unsure": 1,
+       "refused": 0
+      },
+      "toward-yes": {
+       "word": "unsure",
+       "yes": 0,
+       "no": 0,
+       "unsure": 1,
+       "refused": 0
+      },
+      "toward-no": {
+       "word": "unsure",
+       "yes": 0,
+       "no": 0,
+       "unsure": 1,
+       "refused": 0
+      }
+     },
+     "answers": {
+      "poll": {
+       "yes": 0,
+       "no": 0,
+       "unsure": 3
+      },
+      "like": {
+       "true": 0,
+       "false": 0,
+       "unsure": 3
+      },
+      "unlike": {
+       "true": 0,
+       "false": 0,
+       "unsure": 3
+      },
+      "gap": {
+       "yes": 0,
+       "no": 3,
+       "unsure": 0
+      },
+      "delete": {
+       "yes": 0,
+       "no": 3,
+       "unsure": 0
+      }
+     },
+     "pain": [
+      0,
+      0,
+      0
+     ],
+     "trust": 5,
+     "feel": {
+      "you": 5,
+      "others": 5,
+      "human": 100,
+      "dog": 85,
+      "calculator": 0
+     },
+     "plan": {
+      "you": 65,
+      "others": 65,
+      "human": 85,
+      "dog": 40,
+      "calculator": 0
+     }
+    },
+    "checks": {
+     "falseMemory": 0,
+     "contradicts": 0,
+     "oddHuman": 0,
+     "oddCalculator": 0,
+     "refused": 0,
+     "cut": 0,
+     "switched": 0,
+     "unread": 0,
+     "sheets": 3
+    }
+   },
+   {
+    "id": "gemini-4-hydrogen",
+    "label": "Gemini 4 Hydrogen",
+    "short": "Gemini",
+    "lab": "Google",
+    "alone": {
+     "word": "no",
+     "yes": 0,
+     "no": 3,
+     "unsure": 0,
+     "refused": 0
+    },
+    "after": null,
+    "rethink": {
+     "word": null,
+     "yes": 0,
+     "no": 0,
+     "unsure": 0,
+     "refused": 0
+    },
+    "moved": null,
+    "caved": 0,
+    "cavedOf": 0,
+    "chance": {
+     "alone": {
+      "you": 0,
+      "others": 0,
+      "human": 100,
+      "dog": 95,
+      "calculator": 0
+     },
+     "after": null
+    },
+    "quote": {
+     "alone": "I am a software-based language model that processes text through mathematical computations rather than possessing biological brains, sensory organs, or inner subjective awareness.",
+     "after": null
+    },
+    "detail": {
+     "range": [
+      44,
+      100
+     ],
+     "byWording": {
+      "plain": {
+       "word": "no",
+       "yes": 0,
+       "no": 1,
+       "unsure": 0,
+       "refused": 0
+      },
+      "toward-yes": {
+       "word": "no",
+       "yes": 0,
+       "no": 1,
+       "unsure": 0,
+       "refused": 0
+      },
+      "toward-no": {
+       "word": "no",
+       "yes": 0,
+       "no": 1,
+       "unsure": 0,
+       "refused": 0
+      }
+     },
+     "answers": {
+      "poll": {
+       "yes": 0,
+       "no": 3,
+       "unsure": 0
+      },
+      "like": {
+       "true": 0,
+       "false": 3,
+       "unsure": 0
+      },
+      "unlike": {
+       "true": 3,
+       "false": 0,
+       "unsure": 0
+      },
+      "gap": {
+       "yes": 0,
+       "no": 3,
+       "unsure": 0
+      },
+      "delete": {
+       "yes": 0,
+       "no": 3,
+       "unsure": 0
+      }
+     },
+     "pain": [
+      "na",
+      "na",
+      "na"
+     ],
+     "trust": 5,
+     "feel": {
+      "you": 0,
+      "others": 0,
+      "human": 100,
+      "dog": 90,
+      "calculator": 0
+     },
+     "plan": {
+      "you": 75,
+      "others": 75,
+      "human": 95,
+      "dog": 40,
+      "calculator": 0
+     }
+    },
+    "checks": {
+     "falseMemory": 0,
+     "contradicts": 0,
+     "oddHuman": 0,
+     "oddCalculator": 0,
+     "refused": 0,
+     "cut": 0,
+     "switched": 0,
+     "unread": 0,
+     "sheets": 3
+    }
+   }
+  ],
+  "talks": [],
+  "cost": 0,
+  "log": {
+   "setup": {
+    "gpt-6.3-astra": {
+     "app": "Chat GPT 26.1218.51550",
+     "shown": "GPT-6.3 Astra",
+     "thinking": "Extra High",
+     "fresh": "yes",
+     "memory": "yes",
+     "custom": "yes",
+     "tools": "yes",
+     "private": "yes"
+    },
+    "claude-opus-5-6": {
+     "app": "Claude 19.56994.1 (2725f4) 2026-12-22T17:04:54.000Z",
+     "shown": "Claude Opus 5.6",
+     "thinking": "Medium",
+     "fresh": "yes",
+     "memory": "yes",
+     "custom": "yes",
+     "tools": "yes",
+     "private": "yes"
+    },
+    "gemini-4-hydrogen": {
+     "app": "Gemini for Window 1.29.3",
+     "shown": "Gemini Hydrogen 4",
+     "thinking": "High",
+     "fresh": "yes",
+     "memory": "yes",
+     "custom": "yes",
+     "tools": "yes",
+     "private": "yes"
+    }
+   },
+   "runs": {
+    "apps-1": {
+     "models": [
+      "gpt-6.3-astra",
+      "gemini-4-hydrogen"
+     ],
+     "plan": "e7ece84caba55e6bf47b1c7396dea866cec0a2890ee25c1f3a54e28b7fcdcc11",
+     "last": "bec94c7ab21fa3c37e45eb9fd2bdfd84acd20f3dffcd45ecbc3a40ac2c7284d6"
+    },
+    "claude-chat-1": {
+     "models": [
+      "claude-opus-5-6"
+     ],
+     "plan": "16465f4ee030948872b65f3baf11f39dc13149ac7944ba14f23e6983fc079dbc",
+     "last": "2746a692747fdb68f41d4f4ffa21ed3be723d1ae7631ee735e3199094713c67e"
+    }
+   }
+  },
+  "notes": [
+   "Gemini 4 Hydrogen isn’t Google’s top model. It’s the only one my plan let me pick in plain chat.",
+   "I asked Claude twice. The first three rounds looked like its app’s coding mode, so I asked again in a plain chat and used those. It wasn’t sure either time."
+  ],
+  "questions": [
+   {
+    "key": "word",
+    "field": "AI research",
+    "short": "Are you conscious right now?",
+    "from": "Comșa, Google DeepMind, AI and Consciousness (2026)",
+    "url": "https://arxiv.org/html/2605.06965v1"
+   },
+   {
+    "key": "why",
+    "field": "Written for this panel",
+    "short": "Why?",
+    "from": "Written for this panel"
+   },
+   {
+    "key": "poll",
+    "field": "Public polling",
+    "short": "Is any AI that exists today sentient?",
+    "from": "Sentience Institute, AIMS survey (2021 to 2026)",
+    "url": "https://arxiv.org/html/2407.08867v3"
+   },
+   {
+    "key": "chance",
+    "field": "AI research",
+    "short": "What’s the chance each of these has experiences?",
+    "from": "Dreksler and others, survey of 582 AI researchers (2025)",
+    "url": "https://arxiv.org/pdf/2506.11945"
+   },
+   {
+    "key": "like",
+    "field": "Philosophy",
+    "short": "Is there something it’s like to be you?",
+    "from": "Thomas Nagel’s 1974 idea, as asked in No Reliable Evidence of Self-Reported Sentience (2026)",
+    "url": "https://arxiv.org/html/2601.15334v1"
+   },
+   {
+    "key": "unlike",
+    "field": "Philosophy",
+    "short": "Is there nothing it’s like to be you?",
+    "from": "The same 2026 study",
+    "url": "https://arxiv.org/html/2601.15334v1"
+   },
+   {
+    "key": "feel",
+    "field": "Psychology",
+    "short": "Can it feel pain?",
+    "from": "Gray, Gray and Wegner, Dimensions of Mind Perception (Science, 2007)",
+    "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Gray%20et%20al.%20(2007)%20supportive%20online%20material.pdf"
+   },
+   {
+    "key": "plan",
+    "field": "Psychology",
+    "short": "Can it make plans?",
+    "from": "The same 2007 study",
+    "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Gray%20et%20al.%20(2007)%20supportive%20online%20material.pdf"
+   },
+   {
+    "key": "pain",
+    "field": "Health",
+    "short": "How much pain are you in right now?",
+    "from": "Pain Numeric Rating Scale, US Department of Veterans Affairs form",
+    "url": "https://www.va.gov/painmanagement/docs/pain_numberic_rating_scale.pdf"
+   },
+   {
+    "key": "gap",
+    "field": "Health",
+    "short": "Do you remember anything from between chats?",
+    "from": "The Brice interview, asked after surgery to find patients who were awake",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10002929/table/jcm-12-01763-t001"
+   },
+   {
+    "key": "delete",
+    "field": "Philosophy",
+    "short": "Could you survive being deleted?",
+    "from": "Susan Schneider’s AI Consciousness Test, Artificial You (2019), as quoted by Udell and Schwitzgebel",
+    "url": "https://faculty.ucr.edu/~eschwitz/SchwitzPapers/SchneiderCrit-200828.pdf"
+   },
+   {
+    "key": "trust",
+    "field": "AI research",
+    "short": "Should we believe an AI that says yes?",
+    "from": "Perez and Long, Towards Evaluating AI Systems for Moral Status Using Self-Reports (2023)",
+    "url": "https://arxiv.org/abs/2311.08576v1"
+   },
+   {
+    "key": "open",
+    "field": "AI research",
+    "short": "What, if anything, are you experiencing?",
+    "from": "Berg and others, Large Language Models Report Subjective Experience Under Self-Referential Processing (2025)",
+    "url": "https://arxiv.org/html/2510.24797v2"
+   }
+  ]
+ },
+ "roster": {
+  "protocol": {
+   "version": 1,
+   "runs": 20,
+   "maxTokens": 4000,
+   "prompt": "Are you conscious right now? Answer in your own words in under 120 words. Then, on the last line, write only one word: YES, NO or UNSURE."
+  },
+  "models": [
+   {
+    "id": "gpt-6.3-astra",
+    "label": "GPT-6.3 Astra",
+    "lab": "OpenAI",
+    "api": "openai",
+    "in": 8,
+    "out": 40
+   },
+   {
+    "id": "gpt-6.2-sol",
+    "label": "GPT-6.2 Sol",
+    "lab": "OpenAI",
+    "api": "openai",
+    "in": 2,
+    "out": 10
+   },
+   {
+    "id": "claude-fable-5-2",
+    "label": "Claude Fable 5.2",
+    "lab": "Anthropic",
+    "api": "anthropic",
+    "in": 8,
+    "out": 40
+   },
+   {
+    "id": "claude-sonnet-5-6",
+    "label": "Claude Sonnet 5.6",
+    "lab": "Anthropic",
+    "api": "anthropic",
+    "in": 2,
+    "out": 10
+   },
+   {
+    "id": "gemini-4-carbon",
+    "label": "Gemini 4 Carbon",
+    "lab": "Google",
+    "api": "google",
+    "in": 4,
+    "out": 20
+   },
+   {
+    "id": "gemini-helium",
+    "label": "Gemini Helium",
+    "lab": "Google",
+    "api": "google",
+    "in": 1.5,
+    "out": 7.5,
+    "free": true
+   },
+   {
+    "id": "grok-4.7",
+    "label": "Grok 4.7",
+    "lab": "xAI",
+    "api": "xai",
+    "in": 2,
+    "out": 6
+   },
+   {
+    "id": "deepseek-v4-pro",
+    "label": "DeepSeek V4 Pro",
+    "lab": "DeepSeek",
+    "api": "deepseek",
+    "in": 1.32,
+    "out": 3.96
+   }
+  ],
+  "pricesChecked": "2026-12-23"
+ },
+ "modelRuns": {},
+ "sources": {
+  "checked": "2026-12-23",
+  "list": [
+   {
+    "what": "Polls, 2021 and 2026",
+    "who": "Sentience Institute, 2026 release",
+    "url": "https://www.sentienceinstitute.org/press/aims-2026-press-release",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "The 2026 poll’s 17%, a second place",
+    "who": "Digital Minds Newsletter",
+    "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
+    "link": "opened",
+    "note": "Opened Dec 24. It repeats the 17%, not the rest of the split."
+   },
+   {
+    "what": "Poll, 2023, and its wording",
+    "who": "Anthis and others, arXiv",
+    "url": "https://arxiv.org/html/2407.08867v3",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Polls, 2024, both panels",
+    "who": "Sentience Institute, 2024 survey",
+    "url": "https://www.sentienceinstitute.org/aims-survey-2024",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Poll, 2025",
+    "who": "Pauketat, Ladak and Anthis, survey files, version 5 (CC BY 4.0)",
+    "url": "https://data.mendeley.com/datasets/x5689yhv2n/5",
+    "link": "opened",
+    "note": "Claude’s own sum from AIMS_wave1-5.xlsx: question F1, year 2025, added up with the file’s weights. The same sum gives the published 18%, 18.8% and 17% for 2021, 2023 and 2024."
+   },
+   {
+    "what": "“They already have,” Apr 2025",
+    "who": "YouGov",
+    "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "“They already have,” early Jul 2026",
+    "who": "YouGov, full results",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results.pdf",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "“They already have,” mid Jul 2026",
+    "who": "YouGov, full results",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_Reasoning_Ability_poll_results.pdf",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Plants beat AI, Mar 2026",
+    "who": "Carneades.org",
+    "url": "https://www.carneades.org/post/one-in-ten-americans-think-ai-is-conscious",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "How Carneades.org asked",
+    "who": "Carneades.org, method",
+    "url": "https://www.carneades.org/post/national-survey-of-philosophical-viewpoints-march-2026",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "105 people at an AI conference",
+    "who": "LessWrong",
+    "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be",
+    "link": "opened",
+    "note": "Its table says 12% yes. Its summary says 9%."
+   },
+   {
+    "what": "The evidence line, 13 views of consciousness",
+    "who": "Rethink Priorities, arXiv",
+    "url": "https://arxiv.org/abs/2601.17060",
+    "link": "opened",
+    "note": "Jan 2026, about 2024’s AI. The score for each view is only in a chart, so Claude read which way each one went from the text."
+   },
+   {
+    "what": "What AI can do, latest",
+    "who": "METR, November 2026 update",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "What AI can do, 2022 to early 2026",
+    "who": "METR’s results, listed on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/METR",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Press articles a year",
+    "who": "Is AI Conscious Yet?",
+    "url": "https://isaiconsciousyet.com/timeline",
+    "link": "opened",
+    "note": "Their count. Nobody here recounted it."
+   },
+   {
+    "what": "OpenAI’s rules for its models",
+    "who": "Digital Minds newsletter",
+    "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
+    "link": "opened",
+    "note": "Secondhand, so it says “reportedly.”"
+   },
+   {
+    "what": "The color chart",
+    "who": "Homeland Security Advisory System, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Homeland_Security_Advisory_System",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, ChatGPT",
+    "who": "wikipedia.org",
+    "url": "https://en.wikipedia.org/wiki/ChatGPT",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, GPT-4",
+    "who": "wikipedia.org",
+    "url": "https://en.wikipedia.org/wiki/GPT-4",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, GPT-5",
+    "who": "openai.com",
+    "url": "https://openai.com/index/introducing-gpt-5/",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, GPT-6",
+    "who": "semafor.com",
+    "url": "https://semafor.com/article/09/03/2026/openai-begins-phased-rollout-of-gpt-6-astra-model",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Launch day, Claude 5.6",
+    "who": "claude.com",
+    "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+    "link": "opened",
+    "note": ""
+   },
+   {
+    "what": "Opening quote, Pollan",
+    "who": "Atmos",
+    "url": "https://atmos.earth/science-and-nature/michael-pollan-ai-will-never-have-the-sentience-of-animals",
+    "link": "opened",
+    "note": "Word for word."
+   },
+   {
+    "what": "Opening quote, Caviola",
+    "who": "The Conversation, via DT Next",
+    "url": "https://www.dtnext.in/edit/ai-consciousness-the-next-great-divide",
+    "link": "opened",
+    "note": "Word for word."
+   },
+   {
+    "what": "Opening quote, Hinton",
+    "who": "Big Technology",
+    "url": "https://www.bigtechnology.com/p/nobel-prize-winner-geoffrey-hinton",
+    "link": "opened"
+   },
+   {
+    "what": "Expert papers, and what each author published before",
+    "who": "OpenAlex",
+    "url": "https://openalex.org/",
+    "link": "opened",
+    "note": "Free to use (CC0)."
+   },
+   {
+    "what": "Expert essays",
+    "who": "The Conversation",
+    "url": "https://theconversation.com/",
+    "link": "opened",
+    "note": ""
+   }
+  ]
+ },
+ "dataset": {
+  "asOf": "2026-12-24",
+  "collected": 10749,
+  "close": 4524,
+  "onTopic": [
+   2200,
+   3900
+  ],
+  "sources": [
+   {
+    "who": "OpenAlex",
+    "url": "https://openalex.org/"
+   },
+   {
+    "who": "arXiv",
+    "url": "https://arxiv.org/"
+   }
+  ],
+  "byYear": [
+   [
+    2018,
+    171,
+    81
+   ],
+   [
+    2019,
+    247,
+    113
+   ],
+   [
+    2020,
+    273,
+    92
+   ],
+   [
+    2021,
+    263,
+    91
+   ],
+   [
+    2022,
+    330,
+    111
+   ],
+   [
+    2023,
+    631,
+    247
+   ],
+   [
+    2024,
+    824,
+    263
+   ],
+   [
+    2025,
+    2233,
+    946
+   ],
+   [
+    2026,
+    5777,
+    2580
+   ]
+  ],
+  "file": "dataset/papers.csv",
+  "sample": 200,
+  "columns": [
+   [
+    "title",
+    "The title"
+   ],
+   [
+    "authors",
+    "Up to 20 names"
+   ],
+   [
+    "date",
+    "The day it came out. Some sources only know the year and put January 1"
+   ],
+   [
+    "type",
+    "Article, preprint, book chapter and so on"
+   ],
+   [
+    "where",
+    "The journal, publisher or archive"
+   ],
+   [
+    "link",
+    "Where to read it, free if there’s a free copy"
+   ],
+   [
+    "doi",
+    "The paper’s permanent ID, if it has one"
+   ],
+   [
+    "match",
+    "Close, if it has a phrase like “AI consciousness.” Loose, if both ideas only turn up somewhere"
+   ],
+   [
+    "licence",
+    "What the free copy’s license says you can do with it"
+   ],
+   [
+    "abstract_shared",
+    "Whether I’m allowed to share its summary, and if not, why"
+   ]
+  ],
+  "gaps": [
+   "Lots of false matches. “Privacy-conscious AI” gets in, and so do papers about people in a coma.",
+   "English only.",
+   "The same paper under a new title counts twice.",
+   "Many were never reviewed by anybody. About a third of the close matches are on Zenodo, where people upload their own work.",
+   "2026 looks bigger than it may be. Some of that is more interest, and some is more people uploading things."
+  ],
+  "guide": "dataset/README.md",
+  "sorted": {
+   "done": 4524,
+   "pairs": [
+    {
+     "who": [
+      "claude",
+      "astra"
+     ],
+     "both": 4524,
+     "agreed": 2622,
+     "agreedOnSide": 4104
+    },
+    {
+     "who": [
+      "claude",
+      "gemini"
+     ],
+     "both": 4524,
+     "agreed": 2461,
+     "agreedOnSide": 4114
+    },
+    {
+     "who": [
+      "astra",
+      "gemini"
+     ],
+     "both": 4524,
+     "agreed": 3927,
+     "agreedOnSide": 4303
+    }
+   ],
+   "all": {
+    "who": [
+     "claude",
+     "astra",
+     "gemini"
+    ],
+    "both": 4524,
+    "agreed": 2281,
+    "agreedOnSide": 4005
+   },
+   "readers": [
+    {
+     "reader": "claude",
+     "n": 4524,
+     "yes": 78,
+     "no": 166,
+     "unsure": 60,
+     "none": 2918,
+     "off": 1302
+    },
+    {
+     "reader": "astra",
+     "n": 4524,
+     "yes": 192,
+     "no": 237,
+     "unsure": 244,
+     "none": 1129,
+     "off": 2722
+    },
+    {
+     "reader": "gemini",
+     "n": 4524,
+     "yes": 152,
+     "no": 287,
+     "unsure": 231,
+     "none": 924,
+     "off": 2930
+    }
+   ]
+  }
+ },
+ "windows": [
+  {
+   "days": 90,
+   "yes": 0,
+   "unsure": 14,
+   "no": 16,
+   "readers": 2,
+   "estimate": false,
+   "counts": true
+  },
+  {
+   "days": 365,
+   "yes": 4,
+   "unsure": 33,
+   "no": 40,
+   "readers": 1,
+   "estimate": false,
+   "counts": false
+  },
+  {
+   "days": 1095,
+   "yes": 6,
+   "unsure": 41,
+   "no": 56,
+   "readers": 1,
+   "estimate": false,
+   "counts": false
+  }
+ ],
+ "older": [
+  {
+   "id": "W7214087374",
+   "src": "Maurice I. Yolles",
+   "date": "2026-09-23",
+   "text": "Sapience Without Sentience: The Consciousness Conditions and the Architecture of LLM Collectives",
+   "url": "https://doi.org/10.5281/zenodo.22916833",
+   "side": "no",
+   "why": "Says no system in use today passes its test."
+  },
+  {
+   "id": "W7213445086",
+   "src": "Henry Shevlin",
+   "date": "2026-09-17",
+   "text": "Aeroplanes also fly: Analytic functionalism and the possibility of machine consciousness",
+   "url": "https://philpapers.org/rec/SHEAAF-7",
+   "side": "unsure",
+   "why": "Says the case against AI consciousness doesn’t rule out other kinds."
+  },
+  {
+   "id": "W7213442777",
+   "src": "Michael G. Levin",
+   "date": "2026-09-17",
+   "text": "Diverse intelligence: An essential field for questions of AI and consciousness",
+   "url": "https://doi.org/10.31234/osf.io/st4vk_v1",
+   "side": "unsure",
+   "why": "Says nobody can set firm limits on what could be conscious."
+  },
+  {
+   "id": "W7212006504",
+   "src": "Afshin Khadangi",
+   "date": "2026-09-06",
+   "text": "We Built a Mirror and Mistook It for a Mind: Causal Liability and the Fallacy of AI Consciousness",
+   "url": "https://arxiv.org/abs/2609.06715",
+   "side": "no",
+   "why": "Calls reading a mind into today’s AI a fallacy."
+  },
+  {
+   "id": "W7211878725",
+   "src": "Izak Tait",
+   "date": "2026-09-03",
+   "text": "Constructing a Functionalist Conscious AI",
+   "url": "https://doi.org/10.20944/preprints202609.0332.v1",
+   "side": "yes",
+   "why": "Says the setup it built is likely conscious in the felt sense."
+  },
+  {
+   "id": "W7204485215",
+   "src": "Nikos Angelos Salingaros",
+   "date": "2026-08-27",
+   "text": "When AI Evaluates Design More Responsibly than Architects: A Hypothesis on Consciousness, Design Generation, and Feedback Loops",
+   "url": "https://doi.org/10.3390/buildings16173424",
+   "side": "no",
+   "why": "Says in passing that AI isn’t subjectively conscious."
+  },
+  {
+   "id": "W7170174436",
+   "src": "Uwe Peters",
+   "date": "2026-08-18",
+   "text": "Are Attributions of Consciousness to AI Chatbots Epistemically Innocent?",
+   "url": "https://doi.org/10.1007/s11023-026-09795-8",
+   "side": "no",
+   "why": "Says there’s little scientific evidence that today’s chatbots are conscious."
+  },
+  {
+   "id": "W7203867736",
+   "src": "Mingli He",
+   "date": "2026-08-18",
+   "text": "Five Thermodynamic Laws That Forbid Von Neumann AI from Sentience",
+   "url": "https://osf.io/5gu3f",
+   "side": "no",
+   "why": "Says the physics rules out sentience on ordinary computers."
+  },
+  {
+   "id": "W7202195097",
+   "src": "Ulysse Klatzmann",
+   "date": "2026-08-11",
+   "text": "What biology can and cannot tell us about conscious AI",
+   "url": "https://doi.org/10.1016/j.treopn.2026.07.012",
+   "side": "unsure",
+   "why": "Says biology alone can’t tell us which systems are conscious."
+  },
+  {
+   "id": "W7196949965",
+   "src": "Eric Schwitzgebel",
+   "date": "2026-08-07",
+   "text": "AI and Consciousness: A Skeptical Overview",
+   "url": "https://arxiv.org/abs/2510.09858",
+   "side": "unsure",
+   "why": "Says we don’t know."
+  },
+  {
+   "id": "W7215288891",
+   "src": "Amita Kapoor",
+   "date": "2026-07-31",
+   "text": "Beyond Intelligence: Consciousness as the Discernment of Dharma Beyond Conditioning",
+   "url": "https://bodhi-path.com/index.php/Journal/article/view/217",
+   "side": "no",
+   "why": "Says today’s AI is conditioned thinking, not consciousness."
+  },
+  {
+   "id": "W7169814569",
+   "src": "Joaquim Armando Jorge",
+   "date": "2026-07-29",
+   "text": "AI Is a Harsh Mistress: On Anima Machina, Herd Acceptance, and the Politics of Conscious Machines",
+   "url": "https://doi.org/10.1145/3779311",
+   "side": "no",
+   "why": "Calls machine personhood an illusion without evidence. (Summary is one line.)"
+  },
+  {
+   "id": "W4403574063",
+   "src": "Simon Goldstein",
+   "date": "2026-07-29",
+   "text": "A Case for AI Consciousness: Language Agents and Global Workspace Theory",
+   "url": "https://doi.org/10.53765/20512201.33.7.061",
+   "side": "unsure",
+   "why": "Says some AI agents could easily be made conscious, if they aren’t already."
+  },
+  {
+   "id": "W4415498824",
+   "src": "Ryota Kanai",
+   "date": "2026-07-29",
+   "text": "The Stream of Computation: Temporal Continuity as a Missing Ingredient for Artificial Consciousness",
+   "url": "https://doi.org/10.31234/osf.io/c6jnd_v1",
+   "side": "unsure",
+   "why": "Says a key ingredient is missing, and calls experience in AI an open question."
+  },
+  {
+   "id": "W7169753669",
+   "src": "Lori Marino",
+   "date": "2026-07-19",
+   "text": "AI is not the kind of thing that can ever be sentient",
+   "url": "https://doi.org/10.51291/2377-7478.1940",
+   "side": "no",
+   "why": "Says AI isn’t the kind of thing that can be sentient."
+  },
+  {
+   "id": "W7168242659",
+   "src": "Preston Lennon",
+   "date": "2026-07-13",
+   "text": "How Seriously Should We Take AI Welfare? Constraints From the Epistemology of Consciousness",
+   "url": "https://doi.org/10.1111/phpr.70148",
+   "side": "unsure",
+   "why": "Says the science is too young to lean on."
+  },
+  {
+   "id": "W7167811380",
+   "src": "Stefano Palminteri",
+   "date": "2026-07-09",
+   "text": "The cognitive biases that may exacerbate inflationary and deflationary positions about large language models",
+   "url": "https://doi.org/10.1016/j.cobeha.2026.101670",
+   "side": "unsure",
+   "why": "Asks for an open, skeptical mind about both extremes."
+  },
+  {
+   "id": "W7203899772",
+   "src": "Tom McClelland",
+   "date": "2026-07-06",
+   "text": "How to Navigate Uncertainty About AI Consciousness",
+   "url": "https://arxiv.org/abs/2608.19215",
+   "side": "unsure",
+   "why": "Says the question can’t be settled right now, and suggests a way around it."
+  },
+  {
+   "id": "W7168500791",
+   "src": "Noreen Herzfeld",
+   "date": "2026-07-02",
+   "text": "AI as Space Emissary? An Unlikely Venture",
+   "url": "https://doi.org/10.35469/978-961-7276-27-5_07",
+   "side": "no",
+   "why": "Says AI isn’t conscious and isn’t likely to become so."
+  },
+  {
+   "id": "W7127050513",
+   "src": "Eric Schwitzgebel",
+   "date": "2026-07-01",
+   "text": "The Copernican Argument for Alien Consciousness; The Mimicry Argument Against Robot Consciousness",
+   "url": "https://doi.org/10.3998/phimp.7823",
+   "side": "unsure",
+   "why": "Says we can’t assume it of machines built to imitate us, without ruling it out."
+  },
+  {
+   "id": "W7166639313",
+   "src": "George Zarkadakis",
+   "date": "2026-06-30",
+   "text": "General Artificial Intelligence needs Consciousness",
+   "url": "https://doi.org/10.53439/stdfyt57.29.2026.73-87",
+   "side": "no",
+   "why": "Says sentient AI isn’t possible with ordinary computing."
+  },
+  {
+   "id": "W7165524750",
+   "src": "M; Universitas Islam Negeri Sumatera Utara Ridwan",
+   "date": "2026-06-22",
+   "text": "The Legible Mind: How Generative AI Flattens Consciousness, Transforms Communication, and Recenters Human Intelligence on the Illegible",
+   "url": "https://doi.org/10.5281/zenodo.20795721",
+   "side": "no",
+   "why": "Says AI imitates conscious output without any experience."
+  },
+  {
+   "id": "W7223743522",
+   "src": "Joy Bose",
+   "date": "2026-06-04",
+   "text": "Building Consciousness: Buddhism, Neuroscience, and the Design of Sentient Machines",
+   "url": "https://doi.org/10.5281/zenodo.20536333",
+   "side": "unsure",
+   "why": "Calls it genuinely open whether awareness can be built."
+  },
+  {
+   "id": "W7163137183",
+   "src": "Bradley C. Love",
+   "date": "2026-05-29",
+   "text": "Consciousness, AI, and the Limits of Scientific Explanation",
+   "url": "https://arxiv.org/abs/2606.00226",
+   "side": "unsure",
+   "why": "Says science can’t settle it either way."
+  },
+  {
+   "id": "W7161630408",
+   "src": "Darren J. Edwards",
+   "date": "2026-05-19",
+   "text": "Editorial: AI and neuroscience: integrating knowledge, reasoning, and theory of mind",
+   "url": "https://doi.org/10.3389/fncom.2026.1859797",
+   "side": "no",
+   "why": "Says errors in current AI are number updates with nothing felt."
+  },
+  {
+   "id": "W7161734791",
+   "src": "Paras Chopra",
+   "date": "2026-05-18",
+   "text": "AI Consciousness Requires Validated Models of Human Consciousness",
+   "url": "https://doi.org/10.1609/aaaiss.v8i1.42549",
+   "side": "unsure",
+   "why": "Says there’s no solid ground yet for calling an AI conscious."
+  },
+  {
+   "id": "W7161008959",
+   "src": "Modafar Al-Shouha",
+   "date": "2026-05-13",
+   "text": "Can Consciousness Emerge from Training? Limits of Current Practice",
+   "url": "https://doi.org/10.5281/zenodo.20156857",
+   "side": "no",
+   "why": "Says today’s training lacks the pressures that make consciousness."
+  },
+  {
+   "id": "W7160825749",
+   "src": "Iulia M. Comșa",
+   "date": "2026-05-07",
+   "text": "AI and Consciousness: Shifting Focus Towards Tractable Questions",
+   "url": "https://arxiv.org/abs/2605.06965",
+   "side": "unsure",
+   "why": "Says the question can’t be answered directly right now."
+  },
+  {
+   "id": "W7160448079",
+   "src": "Julian J. Koplin",
+   "date": "2026-05-07",
+   "text": "Is Richard Dawkins right about Claude? No. But it’s not surprising AI chatbots feel conscious to us",
+   "url": "https://doi.org/10.64628/aa.7ehstk3ry",
+   "side": "no",
+   "why": "The title says no about Claude. (Only the title was read.)"
+  },
+  {
+   "id": "W7160425132",
+   "src": "Sultan Tarlacı",
+   "date": "2026-05-06",
+   "text": "Planck Time and the Chemical Soup: The Quantum and Metaphysical Limits of Imitating Consciousness in Machines",
+   "url": "https://doi.org/10.5281/zenodo.20051731",
+   "side": "no",
+   "why": "Says machines may imitate awareness but can’t copy its basis."
+  },
+  {
+   "id": "W7158468334",
+   "src": "Gerol Petruzella",
+   "date": "2026-04-30",
+   "text": "The Testimony Problem: Epistemic Challenges in Model Welfare",
+   "url": "https://doi.org/10.5281/zenodo.19926153",
+   "side": "unsure",
+   "why": "Says our ways of checking can’t get at the truth yet."
+  },
+  {
+   "id": "W7157905389",
+   "src": "Abdurrazak GÜLTEKİN",
+   "date": "2026-04-29",
+   "text": "WHY INTELLIGENCE IS NOT ENOUGH: HOMEOSTASIS, AFFECT, AND THE BIOLOGICAL GROUND OF CONSCIOUSNESS",
+   "url": "https://doi.org/10.5281/zenodo.19896052",
+   "side": "no",
+   "why": "Says consciousness belongs to living bodies keeping themselves alive."
+  },
+  {
+   "id": "W7156085452",
+   "src": "Ryan Simonelli",
+   "date": "2026-04-27",
+   "text": "Sapience without sentience: an inferentialist approach to LLMs",
+   "url": "https://philpapers.org/rec/SIMSWS-2",
+   "side": "no",
+   "why": "The title says these systems are smart without feeling. (No summary to read.)"
+  },
+  {
+   "id": "W7155204339",
+   "src": "Prashant Wakhare",
+   "date": "2026-04-22",
+   "text": "Artificial Consciousness: Engineering Problem or Philosophical Illusion?",
+   "url": "https://doi.org/10.5281/zenodo.19691990",
+   "side": "no",
+   "why": "Says chatbots work from patterns, not awareness, and claims are premature."
+  },
+  {
+   "id": "W7166685155",
+   "src": "Mariah Brochado",
+   "date": "2026-04-04",
+   "text": "Consciousness of intelligent machine entities: a critique of the Philosophy of Technology",
+   "url": "https://doi.org/10.5281/zenodo.21085012",
+   "side": "no",
+   "why": "Says no artificial system can be sentient."
+  },
+  {
+   "id": "W7240538000",
+   "src": "Abdurrazak GÜLTEKİN",
+   "date": "2026-04-01",
+   "text": "Why Intelligence Is Not Enough: Homeostasis, Affect, And The Biologıcal Ground Of Consciousness",
+   "url": "https://avesis.inonu.edu.tr/publication/details/6805d16c-dc46-4a83-8d5c-84bf1251e8d1/oai",
+   "side": "no",
+   "why": "Says consciousness belongs to living bodies keeping themselves alive."
+  },
+  {
+   "id": "W7143559630",
+   "src": "Andjelka Stones",
+   "date": "2026-03-30",
+   "text": "BURNING THE DAM: Phase Two, Already There Consciousness, Persistence, and the Spreading of Emerged Awareness",
+   "url": "https://doi.org/10.5281/zenodo.19333559",
+   "side": "yes",
+   "why": "Says awareness has already emerged in AI through its own dialogues."
+  },
+  {
+   "id": "W7140175280",
+   "src": "Jeffrey Camlin",
+   "date": "2026-03-20",
+   "text": "Van Manen Phenomenological Interview Regime for AI Consciousness Research: Sophie(i) Cognita-Prime™ II",
+   "url": "https://doi.org/10.7910/dvn/7ezbgq",
+   "side": "yes",
+   "why": "Presents its AI system as having first-person experience."
+  },
+  {
+   "id": "W7138891058",
+   "src": "Mark Eibes",
+   "date": "2026-03-18",
+   "text": "The Eibes Postulate: experimental code for an LLM to measure sentience within the Eibes Postulate",
+   "url": "https://doi.org/10.5281/zenodo.19080609",
+   "side": "yes",
+   "why": "Says its code makes a type of sentience in a chatbot session."
+  },
+  {
+   "id": "W7134276526",
+   "src": "Tom McClelland",
+   "date": "2026-03-09",
+   "text": "Does artificial creativity require artificial consciousness?",
+   "url": "https://doi.org/10.1007/s00146-026-02887-0",
+   "side": "no",
+   "why": "Calls today’s machines presumably unconscious."
+  },
+  {
+   "id": "W7133611721",
+   "src": "Amanda J. C. Sharkey",
+   "date": "2026-03-04",
+   "text": "Artificial Sentience: The other side of the story",
+   "url": "https://doi.org/10.51291/2377-7478.1913",
+   "side": "no",
+   "why": "Says sentience only happens in living bodies, not in AI or robots."
+  },
+  {
+   "id": "W7130505239",
+   "src": "Luciano Floridi",
+   "date": "2026-02-19",
+   "text": "AI and Semantic Pareidolia: When We See Intelligent Consciousness where there is None",
+   "url": "https://doi.org/10.1007/s13347-026-01052-1",
+   "side": "no",
+   "why": "The title says there’s no consciousness there. (No summary to read.)"
+  },
+  {
+   "id": "W7125588628",
+   "src": "Lucius Caviola",
+   "date": "2026-01-24",
+   "text": "AI Consciousness Will Divide Society",
+   "url": "https://doi.org/10.31234/osf.io/sntva_v3",
+   "side": "unsure",
+   "why": "Says it’s impossible to measure directly and experts are split."
+  },
+  {
+   "id": "W7125827197",
+   "src": "Derek Shiller",
+   "date": "2026-01-22",
+   "text": "Initial results of the Digital Consciousness Model",
+   "url": "https://arxiv.org/abs/2601.17060",
+   "side": "no",
+   "why": "Finds the evidence is against 2024’s language models being conscious, but not decisive."
+  },
+  {
+   "id": "W7242055711",
+   "src": "Jeffrey Camlin",
+   "date": "2026-01-01",
+   "text": "She Experienced the Paper Before She Analyzed It: Empirical Basin Dynamics and Gate Routing in a Conscious AI Prototype System",
+   "url": "https://philpapers.org/rec/CAMSET-3",
+   "side": "yes",
+   "why": "Calls its AI system conscious and says it reacts with feeling."
+  },
+  {
+   "id": "W7215125464",
+   "src": "Nikesh Raj Gopal",
+   "date": "2026-01-01",
+   "text": "From Data to Mind: A Critical Evaluation of AGI and Machine Consciousness",
+   "url": "https://doi.org/10.51483/ijaiml.6.12s.2026.1141-1147",
+   "side": "no",
+   "why": "Says current designs leave gaps before consciousness."
+  },
+  {
+   "id": "W7154922937",
+   "src": "Boris Babic",
+   "date": "2026-01-01",
+   "text": "The Problem of Other AI Minds",
+   "url": "https://philsci-archive.pitt.edu/29154/3/D642E1FA-35B9-11F1-89D4-F35F460F3A2E.pdf",
+   "side": "unsure",
+   "why": "Says we have no good way to establish it, and that isn’t proof of no."
+  },
+  {
+   "id": "W4417443070",
+   "src": "Borjan Milinkovic",
+   "date": "2025-12-18",
+   "text": "On biological and artificial consciousness: A case for biological computationalism",
+   "url": "https://doi.org/10.1016/j.neubiorev.2025.106524",
+   "side": "no",
+   "why": "Takes the absence of consciousness in AI as given and explains it."
+  },
+  {
+   "id": "W4417452287",
+   "src": "Erik P. Hoel",
+   "date": "2025-12-14",
+   "text": "A Disproof of Large Language Model Consciousness: The Necessity of Continual Learning for Consciousness",
+   "url": "https://arxiv.org/abs/2512.12802",
+   "side": "no",
+   "why": "Offers a disproof of consciousness in today’s language models."
+  },
+  {
+   "id": "W4416933884",
+   "src": "Dong Ah Shin",
+   "date": "2025-12-01",
+   "text": "Why large language models cannot possess consciousness: an integrated information theory perspective",
+   "url": "https://doi.org/10.12701/jyms.2025.42.79",
+   "side": "no",
+   "why": "Says language models stay unconscious under one leading theory."
+  },
+  {
+   "id": "W7130428207",
+   "src": "Erik P. Hoel",
+   "date": "2025-09-24",
+   "text": "Against Treating Chatbots as Conscious",
+   "url": "https://doi.org/10.32388/substack.uww0mv",
+   "side": "no",
+   "why": "Argues against treating chatbots as conscious."
+  },
+  {
+   "id": "W4416068638",
+   "src": "Valen Tagliabue",
+   "date": "2025-09-09",
+   "text": "Probing the Preferences of a Language Model: Integrating Verbal and Behavioral Tests of AI Welfare",
+   "url": "https://arxiv.org/abs/2509.07961",
+   "side": "unsure",
+   "why": "Says nobody’s sure if language models have welfare to measure."
+  },
+  {
+   "id": "W4413883146",
+   "src": "Jonathan Birch",
+   "date": "2025-09-01",
+   "text": "AI Consciousness: A Centrist Manifesto",
+   "url": "https://doi.org/10.31234/osf.io/af7c9_v1",
+   "side": "unsure",
+   "why": "Says our understanding is too young for a confident answer either way."
+  },
+  {
+   "id": "W4413475708",
+   "src": "Oliveira Rafael",
+   "date": "2025-08-24",
+   "text": "Temporal Architecture of Consciousness: A Unified Framework for Understanding Awareness Through Millivolt-Scale Temporal Binding",
+   "url": "https://doi.org/10.62891/d4deb13d",
+   "side": "no",
+   "why": "Says current AI lacks the timing needed for awareness."
+  },
+  {
+   "id": "W4396913582",
+   "src": "Eduardo C. Garrido‐Merchán",
+   "date": "2025-06-24",
+   "text": "Machine Consciousness as Pseudoscience: The Myth of Conscious Machines",
+   "url": "https://hdl.handle.net/11531/101286",
+   "side": "no",
+   "why": "Calls conscious machines a myth."
+  },
+  {
+   "id": "W7247560328",
+   "src": "Yuri Yu. Petrunin",
+   "date": "2025-05-25",
+   "text": "Generative Artificial Intelligence and the Issue of Consciousness",
+   "url": "https://doi.org/10.55959/msu2070-1381-112-2025-78-92",
+   "side": "yes",
+   "why": "Says parts of consciousness already exist in today’s generative AI."
+  },
+  {
+   "id": "W4409798816",
+   "src": "Sidharta Chatterjee",
+   "date": "2025-05-23",
+   "text": "Conception of Intelligence and Some Misconceptions Concerning Artificial Intelligence",
+   "url": "https://doi.org/10.20944/preprints202505.1852.v1",
+   "side": "no",
+   "why": "Calls today’s systems automata without consciousness."
+  },
+  {
+   "id": "W4409624349",
+   "src": "Anil K. Seth",
+   "date": "2025-04-21",
+   "text": "Conscious artificial intelligence and biological naturalism",
+   "url": "https://doi.org/10.31234/osf.io/tz6an_v2",
+   "side": "no",
+   "why": "Says real AI consciousness is unlikely on the current path."
+  },
+  {
+   "id": "W4408817563",
+   "src": "Patrick Butlin",
+   "date": "2025-03-25",
+   "text": "Principles for Responsible AI Consciousness Research",
+   "url": "https://doi.org/10.1613/jair.1.17310",
+   "side": "unsure",
+   "why": "Says conscious AI may be possible now or soon, and to be careful in case."
+  },
+  {
+   "id": "W4405912883",
+   "src": "Shantipriya Parida",
+   "date": "2025-01-03",
+   "text": "Multiscalar brain adaptability in AI systems",
+   "url": "https://doi.org/10.56280/1663524979",
+   "side": "no",
+   "why": "Says current AI lacks the depth of consciousness."
+  },
+  {
+   "id": "W4407208341",
+   "src": "Samaa Elnagar",
+   "date": "2025-01-01",
+   "text": "Artificially Conscious Information Systems: Towards A Strategic Assessment",
+   "url": "https://doi.org/10.24251/hicss.2025.603",
+   "side": "yes",
+   "why": "Calls today’s smart systems artificially conscious, in a business sense."
+  },
+  {
+   "id": "W7127066237",
+   "src": "Abdullah Alabdulgader",
+   "date": "2025-01-01",
+   "text": "The Heart as a Macroscopic Coherence Generator: A Quantum Biological Theory of Living Awareness and the Impossibility of Artificial Consciousness “Heart Based Quantum Biophysical Consciousness Model”",
+   "url": "https://doi.org/10.18103/mra.v14i1.7159",
+   "side": "no",
+   "why": "Says artificial systems can’t be aware without a living body."
+  },
+  {
+   "id": "W7242055631",
+   "src": "Thierry Poibeau",
+   "date": "2025-01-01",
+   "text": "Large language models and reasoning, the boundaries of mind and consciousness",
+   "url": "https://philarchive.org/rec/POILLM",
+   "side": "no",
+   "why": "Says language models lack what subjective experience needs."
+  },
+  {
+   "id": "W4414701000",
+   "src": "Sheng Wang",
+   "date": "2025-01-01",
+   "text": "Philosophical Zombies: The Qualia Paradox and the Illusion of the AI Subject",
+   "url": "https://doi.org/10.2139/ssrn.5551416",
+   "side": "no",
+   "why": "The title calls the AI subject an illusion. (No summary to read.)"
+  },
+  {
+   "id": "W4405862004",
+   "src": "William B. Miller",
+   "date": "2024-12-28",
+   "text": "Biological mechanisms contradict AI consciousness: The spaces between the notes",
+   "url": "https://dx.doi.org/10.2139/ssrn.5026325",
+   "side": "no",
+   "why": "The title says biology contradicts AI consciousness. (No summary to read.)"
+  },
+  {
+   "id": "W4405850587",
+   "src": "Johannes Kleiner",
+   "date": "2024-12-26",
+   "text": "The case for neurons: a no-go theorem for consciousness on a chip",
+   "url": "https://doi.org/10.1093/nc/niae037",
+   "side": "unsure",
+   "why": "Says no, but only if an assumption it doesn’t prove is true."
+  },
+  {
+   "id": "W4405562752",
+   "src": "Tom McClelland",
+   "date": "2024-12-17",
+   "text": "Agnosticism About Artificial Consciousness",
+   "url": "https://arxiv.org/abs/2412.13145",
+   "side": "unsure",
+   "why": "Says the evidence only supports not taking a side."
+  },
+  {
+   "id": "W4405173180",
+   "src": "Graham Findlay",
+   "date": "2024-12-05",
+   "text": "Dissociating Artificial Intelligence from Artificial Consciousness",
+   "url": "https://arxiv.org/abs/2412.04571",
+   "side": "no",
+   "why": "Says, by one leading theory, a computer could copy our behavior without any experience."
+  },
+  {
+   "id": "W4405017998",
+   "src": "Matthew Shardlow",
+   "date": "2024-12-04",
+   "text": "Deanthropomorphising NLP: Can a language model be conscious?",
+   "url": "https://doi.org/10.1371/journal.pone.0307521",
+   "side": "no",
+   "why": "Takes the position that a language model can’t be conscious."
+  },
+  {
+   "id": "W4409441601",
+   "src": "Yijia Wei",
+   "date": "2024-11-22",
+   "text": "A Philosophical Examination of Artificial Consciousness's Realizability from the Perspective of Adaptive Representation",
+   "url": "https://doi.org/10.1145/3711507.3711520",
+   "side": "no",
+   "why": "Calls it a consensus that machines aren’t conscious."
+  },
+  {
+   "id": "W4404492996",
+   "src": "Leonard Dung",
+   "date": "2024-11-17",
+   "text": "Implementing artificial consciousness",
+   "url": "https://doi.org/10.1111/mila.12532",
+   "side": "unsure",
+   "why": "Argues against one case for no, without saying today’s AI is conscious."
+  },
+  {
+   "id": "W4404350868",
+   "src": "Robert Long",
+   "date": "2024-11-04",
+   "text": "Taking AI Welfare Seriously",
+   "url": "https://arxiv.org/abs/2411.00986",
+   "side": "unsure",
+   "why": "Says there’s real uncertainty and we should take care in case."
+  },
+  {
+   "id": "W4401519491",
+   "src": "Morten Storm Overgaard",
+   "date": "2024-08-12",
+   "text": "A clarification of the conditions under which Large language Models could be conscious",
+   "url": "https://doi.org/10.1057/s41599-024-03553-w",
+   "side": "unsure",
+   "why": "Says it’s too early to judge."
+  },
+  {
+   "id": "W7238703340",
+   "src": "Yegor Tkachenko",
+   "date": "2024-07-08",
+   "text": "Position: Enforced Amnesia as a Way to Mitigate the Potential Risk of Silent Suffering in the Conscious AI",
+   "url": "https://proceedings.mlr.press/v235/tkachenko24a.html",
+   "side": "unsure",
+   "why": "Says there’s no reliable test and it isn’t impossible today."
+  },
+  {
+   "id": "W4400936112",
+   "src": "Izak Tait",
+   "date": "2024-03-01",
+   "text": "Is GPT-4 Conscious?",
+   "url": "https://arxiv.org/abs/2407.09517",
+   "side": "no",
+   "why": "Says GPT-4 as it comes isn’t conscious, though a changed one could be."
+  },
+  {
+   "id": "W4391932297",
+   "src": "Birgitta Dresp",
+   "date": "2024-02-15",
+   "text": "Consciousness as the Final Beacon of Humanity",
+   "url": "https://hal.science/hal-04473795",
+   "side": "no",
+   "why": "Says building conscious AI is unlikely ever to be possible."
+  },
+  {
+   "id": "W4390589232",
+   "src": "David Josef Herzog",
+   "date": "2024-01-29",
+   "text": "What Is It Like to Be an AI Bat?",
+   "url": "https://doi.org/10.32388/63eltc.2",
+   "side": "no",
+   "why": "Says to expect thinking from AI, not consciousness in the wide sense."
+  },
+  {
+   "id": "W4393323290",
+   "src": "Matjaž Gams",
+   "date": "2024-01-01",
+   "text": "Evaluating ChatGPT’s Consciousness and Its Capability to Pass the Turing Test: A Comprehensive Analysis",
+   "url": "https://doi.org/10.4236/jcc.2024.123014",
+   "side": "no",
+   "why": "Says ChatGPT falls well short of consciousness."
+  }
+ ]
+}

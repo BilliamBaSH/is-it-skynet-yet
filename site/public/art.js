@@ -1,0 +1,13 @@
+// The eight drawings in the windows.
+const ART = {
+  you: '<circle cx="32" cy="22" r="12"/><path d="M10 64c0-16 9-25 22-25s22 9 22 25z"/>',
+  baby: '<circle cx="32" cy="26" r="16"/><path d="M30 12c-3-8 8-8 5-1" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 64c0-12 7-20 20-20s20 8 20 20z"/><g class="cut"><circle cx="26" cy="26" r="2.4"/><circle cx="38" cy="26" r="2.4"/><circle cx="32" cy="34" r="3.4"/></g>',
+  dog: '<path d="M14 14c-8 2-9 18-5 26 3 3 7 0 8-4 0 14 6 24 15 24s15-10 15-24c1 4 5 7 8 4 4-8 3-24-5-26-5-1-8 3-11 3H25c-3 0-6-4-11-3z"/><g class="cut"><circle cx="25" cy="30" r="2.6"/><circle cx="39" cy="30" r="2.6"/><path d="M27 41h10l-5 6z"/></g>',
+  cow: '<path d="M17 20C7 19 5 10 9 3c2 7 7 10 14 11zM47 20c10-1 12-10 8-17-2 7-7 10-14 11z"/><path d="M18 21C10 18 3 21 1 27c5 6 12 6 17 3zM46 21c8-3 15 0 17 6-5 6-12 6-17 3z"/><path d="M17 16c8-5 22-5 30 0 2 10 0 18-2 25 5 4 6 9 5 14-1 6-8 9-18 9s-17-3-18-9c-1-5 0-10 5-14-2-7-4-15-2-25z"/><g class="cut"><circle cx="24" cy="29" r="2.8"/><circle cx="40" cy="29" r="2.8"/><ellipse cx="25" cy="52" rx="2.6" ry="3.4"/><ellipse cx="39" cy="52" rx="2.6" ry="3.4"/></g>',
+  chicken:
+    '<path d="M37 12c-3-6 2-9 5-5 1-6 8-5 7 0 5-2 7 4 2 7z"/><path d="M52 18l10 5-10 4z"/><path d="M47 29c5 2 5 10 1 11-4-1-5-7-1-11z"/><path d="M36 20c1-7 6-10 11-9 6 1 8 7 6 14-2 6-1 9-1 14 0 11-9 18-20 18C17 57 6 47 2 26c5 1 8 4 11 7 1-5 0-8-1-11 9 2 14 13 20 11 4-1 4-8 4-13z"/><path d="M26 54v9M22 63h8M38 54v9M34 63h8" fill="none" stroke="currentColor" stroke-width="3"/><g class="cut"><circle cx="46" cy="19" r="2.4"/></g><path class="cutline" d="M18 40c5 7 15 7 20 0" fill="none"/>',
+  frog: '<circle cx="17" cy="19" r="11"/><circle cx="47" cy="19" r="11"/><path d="M32 17c17 0 28 9 28 21 0 9-6 15-14 17l10 9H8l10-9C10 53 4 47 4 38c0-12 11-21 28-21z"/><g class="cut"><circle cx="17" cy="18" r="4.4"/><circle cx="47" cy="18" r="4.4"/></g><path class="cutline" d="M13 37c9 10 29 10 38 0" fill="none"/>',
+  bee: '<ellipse cx="22" cy="20" rx="13" ry="8" transform="rotate(28 22 20)" opacity=".55"/><ellipse cx="40" cy="17" rx="13" ry="8" transform="rotate(-28 40 17)" opacity=".55"/><ellipse cx="33" cy="38" rx="22" ry="13"/><path d="M53 31c5-1 6-5 8-8M54 34c4 0 6-2 8-4" fill="none" stroke="currentColor" stroke-width="2.4"/><g class="cut"><path d="M22 27.5c-3 7-3 14 0 21h5c-3-7-3-15 0-22zM35 25c-3 8-3 18 0 26h5c-3-8-3-18 0-25.500z"/></g>',
+  ai: '<path d="M8 8h48a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H30L16 61V48H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><g class="cut"><circle cx="20" cy="28" r="4"/><circle cx="32" cy="28" r="4"/><circle cx="44" cy="28" r="4"/></g>',
+};
+export const art = (k) => `<svg viewBox="0 0 64 64" aria-hidden="true">${ART[k]}</svg>`;

@@ -1,0 +1,34 @@
+# Contributing
+
+The most useful thing you can do is prove something wrong. You don't need to write code for that.
+
+## Good places to start
+
+- **Read some of the pieces yourself.** Only AIs have. Pick 20 from [`math/data/experts.json`](math/data/experts.json), sort them with [`math/GUIDE.md`](math/GUIDE.md) before you look at [`labels.json`](math/data/labels.json), and open an issue with where you disagree.
+- **Look at who gets left out.** [`math/data/left-out.json`](math/data/left-out.json) has every piece the rule skipped and why. Some of them lean toward yes. If the rule is unfair to somebody, say so.
+- **Try it on your phone.** It's been tested mostly by scripts. An iPhone in dark mode with large text would help a lot.
+
+## Things that don't change
+
+- Every number and claim on the page has a real link and a date.
+- Nobody changes a rule, a cutoff or a search to get the word they'd like. Any change to them is a new version in `math/data/method.json`, with what it did to the score.
+- Expert pieces are picked by the rule in `math/data/expert-rule.json`, never one by one.
+- Visitor votes and the AIs' own answers never count toward the score.
+- Nothing is collected from X, Reddit or other social media.
+- The front page has to make sense to somebody who knows nothing about AI. Anything that needs explaining goes on the math page.
+
+## Working on the code
+
+You need Node 22.22 or newer.
+
+```
+npm install
+npm run lint
+npm test
+```
+
+`npm run format` fixes the layout for you. A wrong number is fixed in `math/`, and the words, colors and layout are fixed in `site/`. If the site needs something new from the math, add it to `contract/check.mjs` first. Don't edit `math/out/` by hand, because `npm run math` writes it.
+
+If you change the voting rules or `site/public/store.js`, run `npm run test:rules` too. It needs the Firebase tool and Java. If you change `model-panel/`, run `npm run test:panel`. The kit's own scripts keep their old layout on purpose: the saved plans hold a fingerprint of each one, so changing them breaks the check on the answers.
+
+Using an AI to help is fine, since I did. Check what it gives you, and say so in the pull request.

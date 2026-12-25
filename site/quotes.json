@@ -1,0 +1,29 @@
+[
+ {
+  "id": "house_hinton",
+  "side": "yes",
+  "pair": "ai",
+  "text": "I believe they’re already conscious … We’re going to have to accept that intelligence isn’t just biological.",
+  "who": "Geoffrey Hinton, Big Technology, June 2026",
+  "url": "https://www.bigtechnology.com/p/nobel-prize-winner-geoffrey-hinton",
+  "proof": "hinton"
+ },
+ {
+  "id": "house_pollan",
+  "side": "no",
+  "pair": "bee-ai",
+  "text": "I do not think simulated feelings are real feelings.",
+  "who": "Michael Pollan, Atmos, April 2026",
+  "url": "https://atmos.earth/science-and-nature/michael-pollan-ai-will-never-have-the-sentience-of-animals",
+  "proof": "pollan"
+ },
+ {
+  "id": "house_caviola",
+  "side": "unsure",
+  "pair": "ai",
+  "text": "Above all, we still don’t know whether AI can be conscious, and we should be honest about that.",
+  "who": "Lucius Caviola, September 2026",
+  "url": "https://theconversation.com/why-ai-consciousness-could-become-the-next-great-societal-divide-291886",
+  "proof": "caviola"
+ }
+]
