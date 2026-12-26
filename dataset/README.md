@@ -1,10 +1,10 @@
 # Papers that mention AI and consciousness, 2018 to 2026
 
-A list of 10,749 papers, preprints, books and chapters whose title or summary talks about AI and consciousness. It's a student project by BilliamBaSH, made for "Is it Skynet yet?" (https://is-it-skynet-yet.pages.dev). No researcher has checked it.
+A list of 10,770 papers, preprints, books and chapters whose title or summary talks about AI and consciousness. It's a student project by BilliamBaSH, made for "Is it Skynet yet?" (https://is-it-skynet-yet.pages.dev). No researcher has checked it.
 
 **Who did what:** I'm BilliamBaSH, and "I" in here is me. Scripts collected the papers and wrote the files. Claude, an AI made by Anthropic, wrote the scripts and most of this guide, and it sorted the papers. Astra, an AI made by OpenAI, reviewed the dataset on Dec 24, 2026. It sorted the papers too, and so did Gemini, an AI made by Google. Each one has its own column in `sorted.csv`. All Gemini does here is sort papers.
 
-**Version:** the papers were collected on 2026-12-24. All three AIs finished sorting the close matches on 2026-12-25.
+**Version:** the papers were collected on 2026-12-24. A second search on 2026-12-25 added 21 that never say "conscious" or "sentient," only "subjective experience," and moved 17 from loose to close. All three AIs have sorted the first 4,524 close matches. Only Claude has read those 38 so far, so the other two say `not read`.
 
 ## Read this first
 
@@ -12,15 +12,15 @@ A list of 10,749 papers, preprints, books and chapters whose title or summary ta
 
 | `match` | Papers | Really about AI consciousness, in that sample | So in the whole file, probably |
 |---|---|---|---|
-| `close` | 4,524 | 77 of 150 | 2,000 to 2,700 |
-| `loose` | 6,225 | 4 of 50 | 200 to 1,200 |
+| `close` | 4,562 | 77 of 150 | 2,000 to 2,700 |
+| `loose` | 6,208 | 4 of 50 | 200 to 1,200 |
 
-It read mostly from titles and short extracts. Then it read 45 of the 200 again in full and changed 3 of them. No person has checked it, so treat the last column as a rough guess.
+The sample is from before the second search. It read mostly from titles and short extracts. Then it read 45 of the 200 again in full and changed 3 of them. No person has checked it, so treat the last column as a rough guess.
 
 ## The files
 
 - **`papers.csv`** has one row for each paper.
-- **`abstracts.csv`** has the summaries I'm allowed to share, 5,490 of them. Join it to `papers.csv` by `id`.
+- **`abstracts.csv`** has the summaries I'm allowed to share, 5,504 of them. Join it to `papers.csv` by `id`.
 - **`sorted.csv`** has the close matches an AI has read so far, and what it called each one.
 
 They all open in Excel and Google Sheets. They're UTF-8.
@@ -36,7 +36,7 @@ They all open in Excel and Google Sheets. They're UTF-8.
 | `link` | Where to read it. It's the free copy if there is one |
 | `doi` | The paper's permanent ID, if it has one |
 | `free_to_read` | `yes` if OpenAlex or arXiv says there's a free copy |
-| `match` | `close` if it has a phrase like "AI consciousness" or "sentient AI", or the title names both. `loose` if both ideas only turn up somewhere in the title or summary |
+| `match` | `close` if it has a phrase like "AI consciousness" or "sentient AI", the title names both, or it talks about AI having or lacking subjective experience. `loose` if both ideas only turn up somewhere in the title or summary |
 | `licence` | The license listed for a free copy, or `not listed` |
 | `abstract_shared` | `yes` if the summary is in `abstracts.csv`. If not, why |
 | `record_from` | OpenAlex or arXiv |
@@ -70,7 +70,9 @@ On Dec 24, 2026, a script asked OpenAlex for everything in English since Jan 1, 
 - **Title or summary has** consciousness or sentience, and "artificial intelligence" or "language models".
 - **Title has** consciousness, conscious, sentience or sentient, and one of: AI, artificial, machine(s), robot(s), chatbots, LLM(s), "language models", ChatGPT, computational. A few of those pairs were only searched with some forms of the word.
 
-It asked arXiv for papers with consciousness or sentience in the summary, or "conscious" in the title, along with AI, language models or machines.
+On Dec 25, 2026, a second script asked OpenAlex and arXiv for "subjective experience" along with AI, language models, machines, robots or chatbots. That turns up a lot of papers about people's experience of using AI, so it only kept the ones with wording like "subjective experience in AI," "artificial subjective experience" or "AI systems lack subjective experience."
+
+The first script also asked arXiv for papers with consciousness or sentience in the summary, or "conscious" in the title, along with AI, language models or machines.
 
 Then it:
 
@@ -85,6 +87,7 @@ Then it:
 - **Copies slip through.** The same paper under a new title counts twice, and so do some new versions.
 - **Many papers were never reviewed by anybody.** About a third of the close matches are on Zenodo, where people upload their own work.
 - **2026 looks bigger than it may be.** More than half the file is from this year. Some of that is more interest, and some is more people uploading things.
+- **Other wording gets missed.** A paper that only says "moral patienthood" or "what it's like to be" an AI isn't in here.
 - **No news, blogs, podcasts or social media.**
 - **The script didn't search** Semantic Scholar or PubMed directly.
 - **Names can be wrong.** OpenAlex sometimes mixes up people with the same name.
@@ -102,7 +105,7 @@ I only share a summary if the license OpenAlex lists is CC BY, CC BY-SA or publi
 
 ## How to cite it
 
-> BilliamBaSH (2026). *Papers that mention AI and consciousness, 2018 to 2026* (version 2026-12-24) [Data set]. Is it Skynet yet? https://is-it-skynet-yet.pages.dev
+> BilliamBaSH (2026). *Papers that mention AI and consciousness, 2018 to 2026* (version 2026-12-25) [Data set]. Is it Skynet yet? https://is-it-skynet-yet.pages.dev
 
 Please cite OpenAlex too, since most of the records are theirs:
 

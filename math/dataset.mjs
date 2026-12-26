@@ -44,8 +44,19 @@ export const sorted = (papers, labels) =>
     .map((r) => r.map(cell).join(','))
     .join('\r\n') +
   '\r\n';
-// How far the sorting has got, for the page.
-export function progress(labels) {
+// Where a paper was posted. It goes by the name of the place, so it's a rough split, and a journal isn't a promise that anybody checked it.
+export const PLACES = ['journal', 'zenodo', 'other'];
+const PRINTED = ['article', 'review', 'book-chapter', 'book', 'conference-paper', 'proceedings-article'];
+const ARCHIVE =
+  /figshare|philpapers|open science|osf|ssrn|qeios|arxiv|researchgate|preprint|hal$|techrxiv|knowledge commons|dataverse/i;
+export const placeOf = (p) =>
+  /zenodo/i.test(p.where)
+    ? 'zenodo'
+    : p.where && PRINTED.includes(p.type) && !ARCHIVE.test(p.where)
+      ? 'journal'
+      : 'other';
+// How far the sorting has got, for the page. With the papers too, it also counts the answers by where they were posted.
+export function progress(labels, papers = []) {
   const l = Object.values(labels);
   const of = (r) => l.filter((x) => x[r]);
   // Neither "none" nor "off" is an answer about today's AI, so the page also counts how often they agree with those two as one.
@@ -57,9 +68,19 @@ export function progress(labels) {
   };
   const pairs = READERS.flatMap((a, i) => READERS.slice(i + 1).map((b) => over([a, b]))).filter((p) => p.both);
   const all = over(READERS);
+  const at = papers.filter((p) => labels[p.id]).map((p) => [placeOf(p), labels[p.id]]);
+  const tally = (l, r) => ({
+    reader: r,
+    ...Object.fromEntries(['yes', 'no', 'unsure'].map((s) => [s, l.filter((x) => x[r] === s).length])),
+  });
+  const places = PLACES.map((key) => {
+    const l = at.filter((x) => x[0] === key).map((x) => x[1]);
+    return { key, n: l.length, readers: READERS.filter((r) => of(r).length).map((r) => tally(l, r)) };
+  });
   return {
     done: l.length,
     pairs,
+    ...(papers.length ? { places } : {}),
     ...(all.both ? { all } : {}),
     readers: READERS.filter((r) => of(r).length).map((r) => ({
       reader: r,

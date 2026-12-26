@@ -18,7 +18,7 @@ import {
   SIDES,
 } from './score.mjs';
 import { RULE, counted, person, talked } from './experts.mjs';
-import { progress } from './dataset.mjs';
+import { progress, rows } from './dataset.mjs';
 import { checkResults } from '../contract/check.mjs';
 
 const root = new URL('.', import.meta.url);
@@ -51,6 +51,8 @@ export function load() {
     reads: json('data/reads.json', {}),
     dataset: json('data/dataset.json', {}).dataset,
     paperLabels: json('data/paper-labels.json', {}),
+    papers: rows(fs.readFileSync(new URL('../dataset/papers.csv', root), 'utf8')),
+    surveys: json('data/surveys.json', null),
     older: json('data/older-experts.json', []),
     news: json('data/super-news.json', null),
     superPieces: json('data/super-pieces.json', null),
@@ -265,8 +267,9 @@ export function results(raw, today) {
     roster: raw.roster,
     modelRuns,
     sources: raw.sources,
-    // The big paper search, and what the experts say over longer stretches. Neither one feeds the score.
-    dataset: raw.dataset ? { ...raw.dataset, sorted: progress(raw.paperLabels || {}) } : null,
+    // The big paper search, published surveys, and what the experts say over longer stretches. None of them feed the score.
+    dataset: raw.dataset ? { ...raw.dataset, sorted: progress(raw.paperLabels || {}, raw.papers) } : null,
+    surveys: raw.surveys ? { checked: raw.surveys.checked, list: raw.surveys.list } : null,
     windows: windows(
       raw,
       ms.find((m) => m.key === 'experts'),

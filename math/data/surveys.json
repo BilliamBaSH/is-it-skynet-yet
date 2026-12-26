@@ -1,0 +1,86 @@
+{
+ "note": "Published surveys that ask people about AI being conscious. They're here to read next to the polls, and none of them feed the score. Add one by hand after reading it. node math/surveys.mjs looks for new ones and saves nothing.",
+ "checked": "2026-12-25",
+ "list": [
+  {
+   "id": "dreksler-2025",
+   "kind": "chance",
+   "who": "582 AI researchers and 825 US adults",
+   "when": "May 2024",
+   "found": "The middle AI researcher gave it a 1% chance that AI had subjective experience in 2024. The middle US adult gave it 5%.",
+   "catch": "Only about 6 in 100 of the researchers who were asked answered. This version of the question went to 265 of them and 368 of the adults. A few high guesses pull the averages up to 12% and 16%.",
+   "by": "Dreksler, Caviola and others",
+   "date": "2025-06-13",
+   "url": "https://arxiv.org/abs/2506.11945",
+   "read": "paper"
+  },
+  {
+   "id": "digital-minds-2025",
+   "kind": "chance",
+   "who": "67 experts, including people who study digital minds, AI and philosophy",
+   "when": "Feb and Mar 2025",
+   "found": "The middle answer was a 4.5% chance that a computer with subjective experience would be made by 2025, and 50% by 2050.",
+   "catch": "It’s a small group, and more than a quarter of them already study digital minds, so they may take the idea more seriously than most.",
+   "by": "Caviola and Saad",
+   "date": "2025-08-01",
+   "url": "https://arxiv.org/abs/2508.00536",
+   "read": "paper"
+  },
+  {
+   "id": "colombatto-2024",
+   "kind": "scale",
+   "who": "300 US adults",
+   "when": "July 2023",
+   "found": "67% gave ChatGPT more than the lowest score for having experiences, on a scale from 1 to 100. The middle score was 16.",
+   "catch": "Anything over a 1 counts here, so a 2 out of 100 is in that 67%.",
+   "by": "Colombatto and Fleming",
+   "date": "2024-04-11",
+   "url": "https://doi.org/10.1093/nc/niae013",
+   "read": "paper"
+  },
+  {
+   "id": "plisiecki-2026",
+   "kind": "scale",
+   "who": "1,736 people in Poland",
+   "found": "74% gave ChatGPT at least a little on the same 1 to 100 scale. The author guesses that more than 10% would say yes to a plain question.",
+   "catch": "That 10% is the author’s estimate. Nobody was asked the plain question.",
+   "by": "Plisiecki",
+   "date": "2026-02-17",
+   "url": "https://doi.org/10.31234/osf.io/fktqc_v2",
+   "read": "summary"
+  },
+  {
+   "id": "moradi-2026",
+   "kind": "scale",
+   "who": "553 people, including university researchers",
+   "found": "About half gave AI some degree of consciousness.",
+   "catch": "It mixes researchers with other people online, so it isn’t a fair sample of any country.",
+   "by": "Moradi and others",
+   "date": "2026-04-13",
+   "url": "https://doi.org/10.1145/3772318.3790699",
+   "read": "summary"
+  },
+  {
+   "id": "ladak-2026",
+   "kind": "country",
+   "who": "820 people in China and the US, then 910 more to check it",
+   "found": "86% in China and 40% in the US said AI could be conscious in principle. On average, both leaned toward no for the AI we have now.",
+   "catch": "“Could be in principle” isn’t “is.” It’s an early copy, so other researchers may not have checked it yet.",
+   "by": "Ladak and others",
+   "date": "2026-09-19",
+   "url": "https://doi.org/10.31234/osf.io/agde7_v1",
+   "read": "summary"
+  },
+  {
+   "id": "nowak-2026",
+   "kind": "country",
+   "who": "2,470 people in Australia, India, South Africa, the UK and the US",
+   "found": "The countries differed on whether AI is conscious now, but people in all five leaned toward it being conscious in five years.",
+   "catch": "The summary doesn’t give a share for each country, so there’s no number to compare.",
+   "by": "Nowak, Krämer and Köbis",
+   "date": "2026-07-11",
+   "url": "https://doi.org/10.31234/osf.io/65qnk_v2",
+   "read": "summary"
+  }
+ ]
+}

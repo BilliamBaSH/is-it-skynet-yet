@@ -38,7 +38,7 @@ The rest is under [Check our math](https://is-it-skynet-yet.pages.dev/math.html)
 
 ## The papers
 
-[`dataset/`](dataset/README.md) lists 10,749 papers, preprints, books and chapters from 2018 to 2026 that mention AI and consciousness, with what each AI called the close matches. Many aren't really about it, and [the guide](dataset/README.md) says how many are likely to be. None of this feeds the score.
+[`dataset/`](dataset/README.md) lists 10,770 papers, preprints, books and chapters from 2018 to 2026 that mention AI and consciousness, with what each AI called the close matches. Many aren't really about it, and [the guide](dataset/README.md) says how many are likely to be. None of this feeds the score.
 
 ## How it's put together
 
@@ -78,7 +78,7 @@ Want to change something yourself? [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
 ## What you can reuse
 
-- **The code** doesn't have a license yet, so for now you can read it but not reuse it.
+- **The code** is AGPL-3.0-or-later. Use it and change it all you want, but if you share a changed version, or run one as a site, you share its source too. The full text is in [LICENSE](LICENSE).
 - **The papers list and the labels** have their own terms, in [the guide](dataset/README.md#what-youre-allowed-to-do-with-it).
 - **The pictures of sources** in `site/public/proof` belong to whoever made them.
 - **The font** is Overpass, under the [SIL Open Font License](site/public/fonts/OFL.txt).

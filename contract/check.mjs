@@ -185,6 +185,32 @@ export function checkResults(r) {
         r.dataset.sorted.done <= r.dataset.close,
       'dataset is incomplete',
     );
+  if (r.dataset?.sorted?.places)
+    need(
+      r.dataset.sorted.places.reduce((n, p) => n + p.n, 0) === r.dataset.sorted.done &&
+        r.dataset.sorted.places.every(
+          (p) => p.key && p.readers?.every((x) => x.reader && SIDES.every((k) => isNum(x[k]))),
+        ),
+      'the paper counts by place don’t add up',
+    );
+  if (r.surveys)
+    need(
+      isDate(r.surveys.checked) &&
+        r.surveys.list?.length &&
+        r.surveys.list.every(
+          (s) =>
+            s.id &&
+            ['chance', 'scale', 'country'].includes(s.kind) &&
+            s.who &&
+            s.found &&
+            s.catch &&
+            s.by &&
+            isDate(s.date) &&
+            isUrl(s.url) &&
+            ['paper', 'summary'].includes(s.read),
+        ),
+      'a survey is missing who was asked, what they said, its catch, its date or its link',
+    );
   if (r.windows?.length)
     need(
       r.windows.filter((w) => w.counts).length === 1 &&
