@@ -1,6 +1,6 @@
 {
  "format": 4,
- "today": "2026-12-25",
+ "today": "2026-12-26",
  "picks": [
   "polls",
   "experts",
@@ -1053,7 +1053,7 @@
    "artificial consciousness",
    "LLM consciousness"
   ],
-  "found": 584,
+  "found": 582,
   "passed": 84,
   "both": 83,
   "agreed": 67,
@@ -2915,27 +2915,27 @@
       "claude",
       "astra"
      ],
-     "both": 4524,
-     "agreed": 2622,
-     "agreedOnSide": 4104
+     "both": 4562,
+     "agreed": 2648,
+     "agreedOnSide": 4137
     },
     {
      "who": [
       "claude",
       "gemini"
      ],
-     "both": 4524,
-     "agreed": 2461,
-     "agreedOnSide": 4114
+     "both": 4562,
+     "agreed": 2487,
+     "agreedOnSide": 4147
     },
     {
      "who": [
       "astra",
       "gemini"
      ],
-     "both": 4524,
-     "agreed": 3927,
-     "agreedOnSide": 4303
+     "both": 4562,
+     "agreed": 3963,
+     "agreedOnSide": 4341
     }
    ],
    "places": [
@@ -2952,13 +2952,13 @@
       {
        "reader": "astra",
        "yes": 30,
-       "no": 98,
+       "no": 103,
        "unsure": 58
       },
       {
        "reader": "gemini",
        "yes": 9,
-       "no": 111,
+       "no": 116,
        "unsure": 57
       }
      ]
@@ -2976,14 +2976,14 @@
       {
        "reader": "astra",
        "yes": 108,
-       "no": 62,
-       "unsure": 119
+       "no": 65,
+       "unsure": 122
       },
       {
        "reader": "gemini",
        "yes": 98,
-       "no": 85,
-       "unsure": 108
+       "no": 88,
+       "unsure": 111
       }
      ]
     },
@@ -3000,13 +3000,13 @@
       {
        "reader": "astra",
        "yes": 54,
-       "no": 77,
+       "no": 78,
        "unsure": 67
       },
       {
        "reader": "gemini",
        "yes": 45,
-       "no": 91,
+       "no": 92,
        "unsure": 66
       }
      ]
@@ -3018,9 +3018,9 @@
      "astra",
      "gemini"
     ],
-    "both": 4524,
-    "agreed": 2281,
-    "agreedOnSide": 4005
+    "both": 4562,
+    "agreed": 2306,
+    "agreedOnSide": 4038
    },
    "readers": [
     {
@@ -3034,21 +3034,21 @@
     },
     {
      "reader": "astra",
-     "n": 4524,
+     "n": 4562,
      "yes": 192,
-     "no": 237,
-     "unsure": 244,
-     "none": 1129,
-     "off": 2722
+     "no": 246,
+     "unsure": 247,
+     "none": 1136,
+     "off": 2741
     },
     {
      "reader": "gemini",
-     "n": 4524,
+     "n": 4562,
      "yes": 152,
-     "no": 287,
-     "unsure": 231,
-     "none": 924,
-     "off": 2930
+     "no": 296,
+     "unsure": 234,
+     "none": 931,
+     "off": 2949
     }
    ]
   }

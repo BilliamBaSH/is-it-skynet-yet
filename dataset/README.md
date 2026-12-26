@@ -4,7 +4,7 @@ A list of 10,770 papers, preprints, books and chapters whose title or summary ta
 
 **Who did what:** I'm BilliamBaSH, and "I" in here is me. Scripts collected the papers and wrote the files. Claude, an AI made by Anthropic, wrote the scripts and most of this guide, and it sorted the papers. Astra, an AI made by OpenAI, reviewed the dataset on Dec 24, 2026. It sorted the papers too, and so did Gemini, an AI made by Google. Each one has its own column in `sorted.csv`. All Gemini does here is sort papers.
 
-**Version:** the papers were collected on 2026-12-24. A second search on 2026-12-25 added 21 that never say "conscious" or "sentient," only "subjective experience," and moved 17 from loose to close. All three AIs have sorted the first 4,524 close matches. Only Claude has read those 38 so far, so the other two say `not read`.
+**Version:** the papers were collected on 2026-12-24. A second search on 2026-12-25 added 21 that never say "conscious" or "sentient," only "subjective experience," and moved 17 from loose to close. All three AIs have sorted all 4,562 close matches.
 
 ## Read this first
 

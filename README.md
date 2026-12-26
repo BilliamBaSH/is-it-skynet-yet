@@ -5,7 +5,7 @@
 <a href="https://is-it-skynet-yet.pages.dev">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/front-page-dark.png">
-  <img src="docs/front-page-light.png" width="812" alt="The front page on December 25, 2026. The big word is “Not right now.” Under it, one dial says how much people think AI is conscious, 8.5 out of 100, and the other says how big a job it can do, 40 hours.">
+  <img src="docs/front-page-light.png" width="812" alt="The front page on December 26, 2026. The big word is “Not right now.” Under it, one dial says how much people think AI is conscious, 8.5 out of 100, and the other says how big a job it can do, 40 hours.">
 </picture>
 </a>
 
@@ -13,7 +13,7 @@ The answer is what people believe, not what's true. Nobody has a test for that, 
 
 This is a student project. Claude, an AI made by Anthropic, wrote the code and most of the words, and no researcher has checked any of it. An AI helping to count who thinks AI is conscious is a little funny, and it's also a real problem, so every label it gave is in here for you to check.
 
-## What it said on December 25, 2026
+## What it said on December 26, 2026
 
 | What goes in | Yes | Not sure | No | Counts? |
 |---|---|---|---|---|
@@ -83,4 +83,4 @@ Want to change something yourself? [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 - **The pictures of sources** in `site/public/proof` belong to whoever made them.
 - **The font** is Overpass, under the [SIL Open Font License](site/public/fonts/OFL.txt).
 
-This is a copy of the code from December 25, 2026. The live site is built from a private one, so it can get ahead of this.
+This is a copy of the code from December 26, 2026. The live site is built from a private one, so it can get ahead of this.
