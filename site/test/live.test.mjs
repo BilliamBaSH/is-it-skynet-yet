@@ -41,6 +41,10 @@ test('two pages, a page per result, and every file they point at is there', () =
     const og = h.match(/og:image" content="\/?(og\/[\w-]+\.png)"/);
     if (og) assert.ok(fs.existsSync(path.join(pub, og[1])), og[1]);
   }
+  assert.match(read('math.html'), /og:title" content="Check our math/);
+  assert.match(read('math.html'), /rel="canonical" href="[^"]+\/math"/);
+  assert.match(read('404.html'), /<base href="\/">/);
+  assert.match(read('404.html'), /noindex/);
   assert.match(read('r/bee/index.html'), /og:title" content="I got The Bee Defender\./);
   assert.match(read('r/bee/index.html'), /og\/r-bee\.png/);
   assert.match(read('index.html'), new RegExp(`og/${real.level}\\.png`));

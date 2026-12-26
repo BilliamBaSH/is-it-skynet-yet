@@ -37,14 +37,14 @@ export function scale(d) {
     .map((l) => level(d, l.key))
     .reverse()
     .map((l) => {
-      return `<li style="background:${l.bg};color:${l.fg}"><b>${l.name}</b><span class="flags">${l.key === v.key ? '<em>Somebody home?</em>' : ''}${l.key === skill.key ? '<em class="b">Can it do your job?</em>' : ''}</span></li>`;
+      return `<li style="background:${l.bg};color:${l.fg}"><b>${l.name}</b><span class="flags">${l.key === v.key ? '<em>Do people think it’s conscious?</em>' : ''}${l.key === skill.key ? '<em class="b">Can it do your job?</em>' : ''}</span></li>`;
     });
   return `<ol class="scale" aria-label="AI terror scale, highest first">${rows.join('')}</ol>`;
 }
 export function scaleRead(d) {
   const { v, used, skill } = facts(d);
   const s = d.skills.latest;
-  return `<div><h3>Somebody home? ${v.name}.</h3><p>The index is at ${d.score.toFixed(1)}, averaged over ${spheres(used)}. Each level is 20 points.</p></div>
+  return `<div><h3>Do people think it’s conscious? ${v.name}.</h3><p>The index is at ${d.score.toFixed(1)}, averaged over ${spheres(used)}. Each level is 20 points.</p></div>
 <div><h3>Can it do your job? ${skill.name}.</h3><p>${esc(s.name)} finishes a ${hours(s.min).replace(' h', '-hour')} job about half the time, <a href="${d.skills.url}">says METR</a>. That’s ${d.skills.steps[skill.index].says.replace(' or more', '')}${s.min < 1.1 * d.skills.steps[skill.index].from ? ', just barely' : ''}. METR’s own range runs from ${hours(s.low)} to ${Math.round(s.high / 60).toLocaleString('en-US')} h, so don’t lean on that number too hard.</p></div>`;
 }
 // One decimal, and no “.0”.
@@ -298,7 +298,7 @@ export function skillDoubt(d) {
   const all = [{ ...s, label: 'METR’s standard number', ours: true }, ...(s.alts || [])];
   const lv = (x) => level(d, x.level);
   const off = all.slice(1).filter((x) => lv(x) !== lv(all[0]));
-  return `<h3>And the job arrow?</h3>
+  return `<h3>How sure is the job dial?</h3>
 <p>${esc(s.name)} gets ${hours(s.min).replace(' h', ' hours')}, and ${lv(s).name} starts at ${hours(d.skills.steps[lv(s).index].from).replace(' h', '')}. ${off.length ? `METR ran the numbers ${spell(all.length - 1)} other ways, and ${off.length === all.length - 1 ? (off.length === 2 ? 'both land' : 'all land') : `${spell(off.length)} lands`} on ${lv(off[0]).name}.` : ''}</p>
 <ol class="tracks">${all.map((x) => track(x.place, lv(x).name, hours(x.min), x.label, x.ours)).join('')}</ol>
 <p class="fine">METR’s ranges are wide: ${all.map((x) => `${Math.round(x.low / 60)} to ${Math.round(x.high / 60).toLocaleString('en-US')} hours`).join(', ')}. ${esc(d.skills.aside || '')} ${src(d.skills.url, esc(d.skills.report))}</p>`;

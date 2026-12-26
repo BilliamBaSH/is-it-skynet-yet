@@ -1060,7 +1060,6 @@ footer p + p {
   font-size: 15px;
   white-space: nowrap;
   color: inherit;
-  opacity: 0.92;
   padding: 8px 0;
 }
 #react {
@@ -1438,7 +1437,6 @@ footer .fine {
 }
 .quiet a {
   color: inherit;
-  opacity: 0.92;
   display: inline-block;
   padding: 10px 0;
 }
@@ -2704,4 +2702,42 @@ code {
 }
 .inside .feeds {
   margin-top: 4px;
+}
+
+/* ---------- easier to find your way: a focus ring that shows on every background, and a short list of places to jump to */
+.hero :focus-visible,
+footer :focus-visible,
+#data-spot :focus-visible {
+  outline-color: currentcolor;
+}
+#dial:focus-visible {
+  outline-color: #fff;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 10px;
+}
+.jumps a {
+  padding: 10px 0;
+  font-weight: 700;
+}
+.near {
+  text-wrap: pretty;
+}
+.lost {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.lost .say p {
+  margin-top: 18px;
 }

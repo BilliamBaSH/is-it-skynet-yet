@@ -98,7 +98,7 @@ test('the first screen is the answer, and one quiet way into the rest', async ()
   assert.equal(p.all('.tabs li').length, 5);
   assert.match(
     p.txt('.hero'),
-    /The answer is what people believe, not what’s true\. One study of 2024’s AI pushes toward no, 9 to 4\. Says who\? ?What do you think\?/,
+    /The answer is what people believe, not what’s true\. One study checked 2024’s AI 13 ways: 9 pushed toward no, 4 toward yes\. Says who\? ?What do you think\?/,
   );
   assert.equal(p.all('.hero button').length, 0);
   assert.equal(p.$('#mathpage').hidden, true);
@@ -377,6 +377,12 @@ test('the floor: only the other side can be moved, links are refused, arguments 
   save(p, 'floor');
   assert.deepEqual(p.errors, []);
 });
+test('every “Says who?” tells a screen reader what it’s about', async () => {
+  const p = await open();
+  const l = p.all('.says').filter((a) => a.textContent === 'Says who?');
+  assert.ok(l.length > 3);
+  for (const a of l) assert.match(a.getAttribute('aria-label'), /^Says who\? .{5,}/);
+});
 test('the dataset has its own spot, says how far the sorting got, and links real files', async () => {
   const p = await open();
   const s = now.dataset;
@@ -403,7 +409,7 @@ test('the dataset has its own spot, says how far the sorting got, and links real
     s.byYear.reduce((a, y) => a + y[2], 0),
     s.close,
   );
-  assert.equal(p.all('#dataset .fold').length, 5);
+  assert.equal(p.all('#dataset .fold').length, 7);
   await p.click('#data-spot [data-proof=data]');
   assert.match(p.txt('#proofbox').replace(/ /g, ''), exact(`Allofthem${n(s.collected)}${n(s.close)}`));
   assert.deepEqual(p.errors, []);
@@ -469,7 +475,10 @@ test('every claim on the front page opens to its proof', async () => {
   }
   await p.click('#front [data-proof=word]');
   save(p, 'proof');
-  assert.match(p.txt('#proofbox'), /an index we made up.*One study of 2024’s AI pushes toward no, 9 to 4/);
+  assert.match(
+    p.txt('#proofbox'),
+    /an index we made up.*One study checked 2024’s AI 13 ways: 9 pushed toward no, 4 toward yes/,
+  );
   assert.match(
     p.txt('#proofbox'),
     exact(
@@ -570,7 +579,7 @@ test('the math page starts closed, and a link into a closed part opens it', asyn
   );
   assert.deepEqual(
     p.all('#longer .folds > details').map((x) => x.id),
-    ['evidence', 'panelmath', 'scale', 'years', 'spheres', 'learn'],
+    ['evidence', 'panelmath', 'scale', 'years', 'surveys', 'spheres', 'learn'],
   );
   for (const x of p.all('#mathpage .fold'))
     assert.ok(x.querySelector('summary h3') && x.querySelector('summary span').textContent, x.id);
@@ -657,7 +666,7 @@ test('a different day needs no change to the website', async () => {
   assert.equal(p.txt('#word'), 'Looks like it.');
   assert.equal(p.txt('.tabs .on'), 'High');
   assert.doesNotMatch(p.$('#front').textContent + p.$('#mathpage').textContent, /undefined|NaN|null|\[object/);
-  assert.match(p.txt('.hero'), /One study of .+ pushes toward yes, 7 to 5\./);
+  assert.match(p.txt('.hero'), /One study checked .+ 13 ways: 7 pushed toward yes, 5 toward no\./);
   assert.match(p.txt('.eq'), /17\.0 \+ 75\.0 \+ 90\.0 = 182\.0\. Split three ways, that’s 60\.7/);
   assert.match(p.txt('.log'), /Looks like it\..*Not right now\./);
   assert.match(p.txt('#index'), /changed its mind 1 time/);
@@ -719,7 +728,35 @@ test('who did what only gives an AI credit for what the data says it did', async
   assert.match(sortedBy(three.dataset, true), /Gemini has sorted 300.*Claude and Gemini 15% \(200 of 1,300\)/);
   const done = by('gemini', s.close);
   done.dataset.sorted.readers = done.dataset.sorted.readers.map((r) => ({ ...r, n: s.close }));
-  assert.match(sortedBy(done.dataset), /all 4,524 close matches\. So have Astra and Gemini\./);
+  assert.match(
+    sortedBy(done.dataset),
+    exact(`all ${s.close.toLocaleString('en-US')} close matches. So have Astra and Gemini.`),
+  );
+});
+test('the math page splits paper answers by where they were posted, and what it says about them is true', async () => {
+  const p = await open('#dataset');
+  const l = now.dataset.sorted.places;
+  const share = (k, r) => {
+    const x = l.find((y) => y.key === k).readers.find((y) => y.reader === r);
+    return x.yes / (x.yes + x.no + x.unsure);
+  };
+  assert.equal(p.all('#posted tbody tr').length, 3);
+  for (const { reader } of now.dataset.sorted.readers)
+    assert.ok(share('journal', reader) < share('zenodo', reader) * 0.75, `${reader}: the page says a lot fewer`);
+  assert.match(p.txt('#posted'), exact(`${Math.round(100 * share('journal', 'claude'))}%`));
+  assert.deepEqual(p.errors, []);
+});
+test('published surveys sit outside the score, each with its catch and a link', async () => {
+  const p = await open('#surveys');
+  const l = now.surveys.list;
+  assert.match(p.txt('#surveys'), /None of them feed the score/);
+  assert.equal(p.all('#surveys li').length, l.length);
+  for (const s of l) {
+    assert.match(p.txt('#surveys'), exact(s.catch));
+    assert.ok(p.$(`#surveys a[href="${s.url}"]`), s.id);
+  }
+  assert.ok(!now.used.includes('surveys'));
+  assert.deepEqual(p.errors, []);
 });
 test('superintelligence news says whose view it is, and nothing unread gets an answer', async () => {
   const p = await open('#math');

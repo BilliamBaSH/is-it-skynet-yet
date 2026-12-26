@@ -31,4 +31,6 @@ npm test
 
 If you change the voting rules or `site/public/store.js`, run `npm run test:rules` too. It needs the Firebase tool and Java. If you change `model-panel/`, run `npm run test:panel`. The kit's own scripts keep their old layout on purpose: the saved plans hold a fingerprint of each one, so changing them breaks the check on the answers.
 
+What you send in goes out under the same license as the rest of the code, [AGPL-3.0-or-later](LICENSE).
+
 Using an AI to help is fine, since I did. Check what it gives you, and say so in the pull request.

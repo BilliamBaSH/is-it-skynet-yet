@@ -85,6 +85,16 @@ node math/super.mjs --add claude read.json
 
 The group sits out until 10 have been read. If that would change the big word, stop there. A person looks at it before it goes up.
 
+## Surveys other people ran
+
+`data/surveys.json` has published surveys that ask people about AI being conscious. They're on the math page and never feed the score. This looks for new ones, and it's free:
+
+```
+node math/surveys.mjs
+```
+
+It prints the last 30 days and saves nothing. Read a survey before you add it, and copy how people were asked, how many answered and what's wrong with it. Set `read` to `paper` or `summary`, whichever you read. Never put a "plain yes" number next to an "even a little" number as if they're the same question.
+
 ## Sorting the big list of papers
 
 `dataset/papers.csv` is the long list, and `data/paper-labels.json` keeps what each AI called a paper, with the same five answers. It's a quick read of the title and a line or two of the summary. It never feeds the score.

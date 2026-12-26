@@ -43,6 +43,7 @@ import {
   three,
   dataset,
   datasetMath,
+  surveys,
   windowBars,
   team,
 } from './parts.mjs';
@@ -160,17 +161,17 @@ const pictures = preview
 const title = NAME;
 const url = (site.url || '').replace(/\/$/, '');
 const files = preview && url ? `${url}/` : ''; // The preview is one page with no files beside it, so its downloads come from the live site.
-const desc = `${QUESTION} ${v.word} That’s what people believe, not what’s true. `;
+const desc = `${QUESTION} ${v.word} That’s what people believe, not what’s true.`;
 if (!preview && !trial && !url)
   console.warn(
     'site.json has no "url" yet, so links people share won’t show a picture. Add it after your first deploy.',
   );
 if (!preview && !site.firebase)
   console.warn('site.json has no "firebase" settings yet, so votes can’t be saved. README.md says where to get them.');
-const social = (t, about, card) =>
+const social = (t, about, card, alt, at = '') =>
   preview
     ? ''
-    : `${trial ? '<meta name="robots" content="noindex">' : ''}<meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${url}/og/${card}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">${url ? `<link rel="canonical" href="${url}/">` : ''}\n<link rel="icon" href="${url}/icon.svg">\n`;
+    : `${trial ? '<meta name="robots" content="noindex">' : ''}<meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${url}/og/${card}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}"><meta property="og:url" content="${url}/${at}"><meta name="twitter:card" content="summary_large_image">${url ? `<link rel="canonical" href="${url}/${at}">` : ''}\n<link rel="icon" href="${url}/icon.svg">\n`;
 
 let css = read('public/style.css');
 const strip = (s) => s.replace(/^import [^;]*;$/gm, '').replace(/^export (?=(async )?(function|const))/gm, '');
@@ -229,11 +230,12 @@ const fill = {
   CLAIMS: claimList(base.proof),
   PROOFS: proofList(d, shots),
   EVOF: d.evidence.of,
-  ARROWS: `Somebody home? ${v.name}. Can it do your job? ${skill.name}.`,
+  ARROWS: `Do people think it’s conscious? ${v.name}. Can it do your job? ${skill.name}.`,
   SINCE: d.polls.main.waves[0].date.slice(0, 4),
   FACTS: topFacts(d, math),
   DATASET: dataset(d, math, files),
   DATASETMATH: datasetMath(d, files),
+  SURVEYS: surveys(d),
   WINDOWS: windowBars(d),
   TEAM: team(d, site.credit),
   GETDATA: d.dataset ? ' <a href="#data-spot">Get the data</a>' : '',
@@ -275,6 +277,7 @@ const fill = {
     ? '<button class="btn line" id="take">Copy every piece as a spreadsheet</button>'
     : '<a class="btn line go" href="everything.csv" download>Download every piece as a spreadsheet</a>',
 };
+// A screen reader can list every link on the page, so each “Says who?” also says what it's about.
 // Without panel answers, that whole part stays off the front page.
 const draw = (html, extra) =>
   html
@@ -286,8 +289,12 @@ const draw = (html, extra) =>
       const all = { ...fill, ...extra };
       if (!(k in all)) throw new Error('No value for ' + k);
       return all[k];
-    });
-const module = (f) => `<script type="module" src="${f}"></script>`;
+    })
+    .replace(/data-proof="([\w-]+)">Says who\?</g, (x, k) =>
+      base.proof[k] ? `data-proof="${k}" aria-label="Says who? ${esc(base.proof[k].claim)}">Says who?<` : x,
+    );
+const module = (f) =>
+  `${['shared.js', 'core.js', 'store.js', ...(f === 'front.js' ? ['art.js', 'card.js'] : ['render.js'])].map((x) => `<link rel="modulepreload" href="${x}">`).join('')}\n<script type="module" src="${f}"></script>`;
 
 let size;
 if (preview) {
@@ -299,6 +306,7 @@ if (preview) {
   fs.writeFileSync(new URL(out, root), html);
   size = html.length;
 } else {
+  const pictured = `${NAME} ${QUESTION} ${v.word}`;
   const put = (f, s) => {
     const u = new URL('public/' + f, root);
     fs.mkdirSync(new URL('.', u), { recursive: true });
@@ -306,12 +314,18 @@ if (preview) {
   };
   const page = (extra) =>
     draw(read('front.html'), { REST: '', DATA: json(forFront), JS: module('front.js'), ...extra });
-  put('index.html', page({ SOCIAL: social(title, desc, v.key) }));
+  put('index.html', page({ SOCIAL: social(title, desc, v.key, pictured) }));
   size = page({ SOCIAL: '' }).length;
   put(
     'math.html',
     draw(read('math.html'), {
-      SOCIAL: trial ? '<meta name="robots" content="noindex">\n' : '',
+      SOCIAL: social(
+        `Check our math: ${NAME}`,
+        'Where every number comes from, how the score works, and what’s wrong with it.',
+        v.key,
+        pictured,
+        'math',
+      ),
       DATA: json(forMath),
       JS: module('math.js'),
     }),
@@ -326,11 +340,14 @@ if (preview) {
           `I got ${x.name}. Who’s home at your place?`,
           'Tap everyone you think is conscious, and see where we split.',
           `r-${k}`,
+          `${NAME} I got ${x.name}.`,
         ),
       })
         .replace('<head>', '<head>\n<base href="/">')
         .replace(/href="#/g, `href="r/${k}/#`),
     );
+  // Without this, the host answers a mistyped address with the front page, and it can't find its own files from there.
+  put('404.html', draw(read('404.html'), {}));
   put('everything.csv', table);
   fs.rmSync(new URL('public/dataset/', root), { recursive: true, force: true });
   if (d.dataset)

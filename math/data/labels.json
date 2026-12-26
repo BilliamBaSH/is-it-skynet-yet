@@ -1160,5 +1160,13 @@
    "at": "2026-12-25",
    "version": "0.7"
   }
+ },
+ "W7254315496": {
+  "claude": {
+   "side": "none",
+   "why": "Finds a part of language models that lines up with a brain network tied to consciousness. Doesn’t say if they’re conscious.",
+   "at": "2026-12-25",
+   "version": "0.9.2"
+  }
  }
 }

@@ -2,8 +2,8 @@
  "note": "Counts from the big paper search in dataset/README.md. node math/dataset.mjs keeps the sorted papers up to date.",
  "dataset": {
   "asOf": "2026-12-24",
-  "collected": 10749,
-  "close": 4524,
+  "collected": 10770,
+  "close": 4562,
   "onTopic": [
    2200,
    3900
@@ -21,8 +21,8 @@
   "byYear": [
    [
     2018,
-    171,
-    81
+    173,
+    84
    ],
    [
     2019,
@@ -46,23 +46,23 @@
    ],
    [
     2023,
-    631,
-    247
+    632,
+    249
    ],
    [
     2024,
-    824,
-    263
+    825,
+    265
    ],
    [
     2025,
-    2233,
-    946
+    2236,
+    952
    ],
    [
     2026,
-    5777,
-    2580
+    5791,
+    2605
    ]
   ],
   "file": "dataset/papers.csv",
@@ -98,7 +98,7 @@
    ],
    [
     "match",
-    "Close, if it has a phrase like “AI consciousness.” Loose, if both ideas only turn up somewhere"
+    "Close, if it has a phrase like “AI consciousness” or says whether AI has subjective experience. Loose, if both ideas only turn up somewhere"
    ],
    [
     "licence",
@@ -116,6 +116,12 @@
    "Many were never reviewed by anybody. About a third of the close matches are on Zenodo, where people upload their own work.",
    "2026 looks bigger than it may be. Some of that is more interest, and some is more people uploading things."
   ],
-  "guide": "dataset/README.md"
+  "guide": "dataset/README.md",
+  "added": {
+   "asOf": "2026-12-25",
+   "phrase": "subjective experience",
+   "papers": 21,
+   "moved": 17
+  }
  }
 }

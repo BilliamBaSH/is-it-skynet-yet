@@ -131,6 +131,16 @@ if ($('take'))
     }
   };
 
+// A table that's wider than the screen has to scroll from the keyboard too.
+const reach = () => {
+  for (const x of document.querySelectorAll('#mathpage .scroll'))
+    if (x.scrollWidth > x.clientWidth + 1) x.tabIndex = 0;
+    else x.removeAttribute('tabindex');
+};
+document.addEventListener('toggle', reach, true);
+addEventListener('resize', reach);
+
 drawYears();
 drawList();
+reach();
 reveal(location.hash.slice(1));

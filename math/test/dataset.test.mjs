@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rows, merge, sorted, progress } from '../dataset.mjs';
+import { rows, merge, sorted, progress, placeOf } from '../dataset.mjs';
+import { isSurvey } from '../surveys.mjs';
 import { windows } from '../build.mjs';
 
 test('one bad label stops the whole batch, and each AI keeps its own column', () => {
@@ -73,4 +74,36 @@ test('longer stretches count each person once, by their latest piece, and never 
   assert.deepEqual([y1.yes, y1.unsure, y1.no], [1, 0, 1]);
   assert.deepEqual([y3.yes, y3.unsure, y3.no], [1, 1, 1]);
   assert.deepEqual(windows({ ...raw, older: [] }, { n: 1 }, '2026-12-24'), []);
+});
+test('answers are split by where the paper was posted, and every paper lands in one place', () => {
+  assert.deepEqual(
+    [
+      { where: 'Zenodo (CERN)', type: 'article' },
+      { where: 'Nature', type: 'article' },
+      { where: 'PsyArXiv (OSF Preprints)', type: 'article' },
+      { where: 'Nature', type: 'dataset' },
+      { where: '', type: 'book' },
+    ].map(placeOf),
+    ['zenodo', 'journal', 'other', 'other', 'other'],
+  );
+  const p = progress({ W1: { claude: 'yes' }, W2: { claude: 'none' } }, [
+    { id: 'W1', where: 'Zenodo', type: 'preprint' },
+    { id: 'W2', where: 'Nature', type: 'article' },
+    { id: 'W3', where: 'Nature', type: 'article' },
+  ]);
+  assert.deepEqual(
+    p.places.map((x) => [x.key, x.n, x.readers[0].yes]),
+    [
+      ['journal', 1, 0],
+      ['zenodo', 1, 1],
+      ['other', 0, 0],
+    ],
+  );
+});
+test('the survey search keeps surveys about AI being conscious and drops the rest', () => {
+  assert.ok(isSurvey('Do people think ChatGPT is conscious?', 'We asked 1,736 participants what they believe.'));
+  assert.ok(
+    !isSurvey('Health-conscious shoppers and AI', 'We surveyed 300 participants about what they think of labels.'),
+  );
+  assert.ok(!isSurvey('Is AI conscious?', 'An essay about what people believe.'));
 });

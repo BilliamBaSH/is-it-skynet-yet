@@ -16,12 +16,16 @@ export const tabs = (d) =>
       return `<li style="background:${x.bg};color:${x.fg}"${on ? ' class="on" aria-current="true"' : ''}>${x.name}</li>`;
     })
     .join('')}</ol>`;
+// The study measured which way the evidence moved the odds, not where each view ended up, so this never says “lean yes.”
 export function evidenceShort(d) {
-  const { yes, no, about } = d.evidence;
-  const one = `One study of ${about}`;
-  return yes === no
-    ? `${one} is tied, ${yes} to ${no}.`
-    : `${one} pushes toward ${no > yes ? `no, ${no}\u00a0to\u00a0${yes}` : `yes, ${yes}\u00a0to\u00a0${no}`}.`;
+  const { yes, no, of, about } = d.evidence;
+  const push = [
+    [no, 'no'],
+    [yes, 'yes'],
+  ]
+    .sort((a, b) => b[0] - a[0])
+    .map(([n, side], i) => `${n} ${i ? '' : 'pushed '}toward ${side}`);
+  return `One study checked ${about} ${of} ways: ${push.join(', ')}.`;
 }
 
 const flag = (l, id) =>
@@ -152,6 +156,7 @@ export function proofs(d, shots, to) {
     ...house,
   };
 }
+
 const some = (n) => `${n || 'No'} expert ${n === 1 ? 'piece' : 'pieces'}`;
 // Says it when the pile is all on one side, instead of leaving people to notice.
 // ---------- the second dial: what the best AI can do. It never touches the score.
@@ -319,6 +324,7 @@ export function dataset(d, to, files = '') {
 <ol>${s.byYear.map(([y, all, close]) => `<li><b>${num(all)}</b><i style="--h:${(all / top).toFixed(3)}"><u style="height:${((100 * close) / all).toFixed(1)}%"></u></i><span>${y}</span></li>`).join('')}</ol>
 <p>2026 might look bigger than it really is, since some of that is just more people uploading their own work.</p></figure></div>`;
 }
+
 export function datasetMath(d, files = '') {
   const s = d.dataset;
   if (!s) return '';
@@ -333,17 +339,73 @@ export function datasetMath(d, files = '') {
   return `<p class="lead">This is every paper a script could find that uses the words. Being on the list doesn’t mean a paper says AI is conscious, and many aren’t about that at all. None of this feeds the score.</p>
 <div class="scroll mathbox" style="margin:18px 0 12px"><table class="math"><thead><tr><th>${s.sorted.done < s.close ? 'Sorted so far' : 'What they say'}</th>${s.sorted.readers.map((r) => `<th class="num">${SHORT[r.reader]}</th>`).join('')}</tr></thead>
 <tbody>${kinds.map(([k, t]) => `<tr><th scope="row">${t}</th>${s.sorted.readers.map((r) => cell(r, k)).join('')}</tr>`).join('')}<tr><th scope="row">Read, out of ${num(s.close)}</th>${s.sorted.readers.map((r) => cell(r, 'n')).join('')}</tr></tbody></table></div>
-<p class="fine">A script found these and put them in a random order. ${sortedBy(s, true)} Anybody can upload a paper, so don’t read this as what scientists think.</p>
-<div class="folds"><details class="fold"><summary><h3>The files</h3><span>Papers, summaries, labels and a guide.</span></summary><ul class="dots"><li><a href="${files}dataset/papers.csv" download>papers.csv</a>, all ${num(s.collected)} of them</li><li><a href="${files}dataset/sorted.csv" download>sorted.csv</a>, the ones an AI has read, and what it called them</li><li><a href="${files}dataset/abstracts.csv" download>abstracts.csv</a>, the summaries I’m allowed to share. It’s a big one, about 14 MB</li><li><a href="${files}dataset/guide.txt">The guide</a>, with how it was collected and how to cite it</li></ul></details>
+<p class="fine">AIs did the sorting, and no person has checked it. Anybody can upload a paper, so don’t read this as what scientists think.</p>
+<div class="folds"><details class="fold"><summary><h3>Who sorted it</h3><span>${(s.sorted.pairs || []).length ? 'Which AIs read it, and how often they agree.' : 'Which AIs have read it so far.'}</span></summary><p>A script found these and put them in a random order. ${sortedBy(s, true)}</p></details>
+${byPlace(s)}<details class="fold"><summary><h3>The files</h3><span>Papers, summaries, labels and a guide.</span></summary><ul class="dots"><li><a href="${files}dataset/papers.csv" download>papers.csv</a>, all ${num(s.collected)} of them</li><li><a href="${files}dataset/sorted.csv" download>sorted.csv</a>, the ones an AI has read, and what it called them</li><li><a href="${files}dataset/abstracts.csv" download>abstracts.csv</a>, the summaries I’m allowed to share. It’s a big one, about 14 MB</li><li><a href="${files}dataset/guide.txt">The guide</a>, with how it was collected and how to cite it</li></ul></details>
 <details class="fold"><summary><h3>What’s in each column</h3><span>${s.columns.length} worth knowing.</span></summary>
 <div class="scroll mathbox"><table><tbody>${s.columns.map(([k, v]) => `<tr><th scope="row"><code>${esc(k)}</code></th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div></details>
 <details class="fold"><summary><h3>What’s wrong with it</h3><span>False matches, copies and a lopsided 2026.</span></summary>
 <ul class="dots"><li>The sorting is a quick read of the title and a line or two of the summary, so some of it is wrong.</li>
 <li>Several of the yes ones are by people writing about an AI they built or talked to.</li>${s.gaps.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></details>
-<details class="fold"><summary><h3>How the script collected it</h3><span>One search, on ${day(s.asOf)}.</span></summary><p>A script asked ${join(s.sources.map((x) => src(x.url, esc(x.who))))} for papers with words like “AI consciousness” or “sentient AI” in the title or summary, then dropped the copies. ${num(s.close)} are close matches. Claude read a random ${s.sample}, and from that it guesses ${num(s.onTopic[0])} to ${num(s.onTopic[1])} are really about it.</p></details>
+<details class="fold"><summary><h3>How the script collected it</h3><span>${s.added ? `Two searches, on ${day(s.asOf)} and ${day(s.added.asOf)}` : `One search, on ${day(s.asOf)}`}.</span></summary>
+<p>A script asked ${join(s.sources.map((x) => src(x.url, esc(x.who))))} for papers with words like “AI consciousness” or “sentient AI” in the title or summary, then dropped the copies.${s.added ? ` On ${day(s.added.asOf)} it looked again for “${esc(s.added.phrase)}” and found ${s.added.papers} more.` : ''} ${num(s.close)} are close matches. Claude read a random ${s.sample}, and from that it guesses ${num(s.onTopic[0])} to ${num(s.onTopic[1])} are really about it.</p></details>
 <details class="fold"><summary><h3>What you’re allowed to do with it</h3><span>Titles and links are free to use.</span></summary>
 <p>Titles, names, dates and links have no limits. Each summary keeps its own license, and I only share the ones that allow it. The AI labels and the match column are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, so use them for anything, as long as you credit “BilliamBaSH, Is it Skynet yet?”, link here and say if you changed them.</p></details></div>`;
 }
+
+// The same answers, split by where the paper was posted. Only papers with an answer in them are in here.
+const POSTED = { journal: 'Journals and books', zenodo: 'Zenodo', other: 'Everywhere else' };
+
+function byPlace(s) {
+  const l = s.sorted.places;
+  if (!l) return '';
+  const cell = (r) => {
+    const n = r.yes + r.no + r.unsure;
+    return `<td class="num">${n ? `${Math.round((100 * r.yes) / n)}%<br><small>${num(r.yes)} of ${num(n)}</small>` : 'None yet'}</td>`;
+  };
+  return `<details class="fold"><summary><h3>It depends where they’re posted</h3><span>Fewer say yes in journals and books than on Zenodo.</span></summary>
+<p>Some papers do answer the question. Here’s how many of those say yes, some AI today is conscious. All three AIs find a lot fewer in journals and books than on Zenodo, where people upload their own work.</p>
+<div class="scroll mathbox" id="posted" style="margin:18px 0 12px"><table class="math"><thead><tr><th>Said yes, out of the ones with an answer</th>${l[0].readers.map((r) => `<th class="num">${SHORT[r.reader]}</th>`).join('')}</tr></thead>
+<tbody>${l.map((p) => `<tr><th scope="row">${POSTED[p.key]}</th>${p.readers.map(cell).join('')}</tr>`).join('')}</tbody></table></div>
+<p class="fine">A script split them by the name of the place, so a few are in the wrong row. “Everywhere else” is other archives, and papers that don’t list a place. Some journals check a lot harder than others. The AIs disagree on a lot of these papers, so go by the pattern and not the exact number.</p></details>\n`;
+}
+
+// Surveys other people ran and published. They sit next to the polls and never feed the score.
+const ASKED = {
+  chance: ['What are the chances?', 'These asked for a percent, so 1% means “almost surely not.”'],
+  scale: [
+    'Even a little bit?',
+    'These count anybody who gave AI more than nothing, so they come out a lot higher than a plain yes or no.',
+  ],
+  country: ['Does it depend where you live?', 'These compared countries.'],
+};
+export function surveys(d) {
+  const s = d.surveys;
+  if (!s) return '';
+  const plain = [
+    d.polls.main.waves.at(-1),
+    ...(d.polls.second ? [d.polls.second.waves.at(-1)] : []),
+    ...(d.polls.others || []),
+  ].map((x) => Math.round(x.yes));
+  return `<details class="fold" id="surveys">
+<summary><h3>Surveys other people ran</h3><span>${s.list.length} published studies. None of them feed the score.</span></summary>
+<p class="lead">How you ask changes the answer a lot, so these aren’t mixed in with the polls. A plain yes or no question gets ${Math.min(...plain)} to ${Math.max(...plain)} in 100 people saying yes in the newest polls. Ask if AI is conscious even a little, and it’s half or more.</p>
+${Object.entries(ASKED)
+  .map(
+    ([k, [t, why]]) =>
+      `<div class="gap"><h3>${t}</h3><p>${why}</p><ul class="dots">${s.list
+        .filter((x) => x.kind === k)
+        .map(
+          (x) =>
+            `<li><b>${esc(x.who)}${x.when ? `, ${esc(x.when)}` : ''}.</b> ${esc(x.found)} <b>The catch:</b> ${esc(x.catch)} ${src(x.url, `${esc(x.by)}, ${day(x.date)}`)}${x.read === 'summary' ? '. Claude read the summary, not the whole paper' : ''}.</li>`,
+        )
+        .join('')}</ul></div>`,
+  )
+  .join('\n')}
+<p class="fine">Claude found these and checked every number against the paper or its summary on ${day(s.checked)}. No person has checked them.</p>
+</details>`;
+}
+
 // Who has read the papers, straight from the counts, so this never says an AI did something it hasn't.
 const readN = (s, k) => s.sorted.readers.find((r) => r.reader === k)?.n || 0;
 export function sortedBy(s, short) {
@@ -370,6 +432,7 @@ export function sortedBy(s, short) {
     : '';
   return `${short ? '' : 'A script found them. '}Claude, an AI, has sorted ${c < s.close ? `${num(c)} so far` : `all ${num(c)} close matches`}. ${others}${match} No person has checked${short ? ' any of it' : ''}.`;
 }
+
 // Everybody who worked on this, and only what they've really done.
 export function team(d, credit) {
   const s = d.dataset;
@@ -386,17 +449,19 @@ ${row('Claude', 'An AI made by Anthropic', `It wrote the code and most of the wo
 ${row('Astra', 'An AI made by OpenAI', `It reviewed the site, the math and the dataset on Dec 24, 2026. ${read.length ? `It’s also read ${join(read)}, without seeing Claude’s answers.` : 'It hasn’t sorted any pieces or papers yet. That’s its next job, to see where it disagrees with Claude.'}`)}
 ${g ? row('Gemini', 'An AI made by Google', `All it does here is sort papers. It’s read ${num(g)} of them, without seeing anybody else’s answers. It doesn’t read the expert pieces, so it’s not part of the score.`) + '\n' : ''}${row('Experts', '', 'None yet. No researcher has checked this, and no person has checked how the AIs sorted things.')}</ul>`;
 }
+
 // What the experts say over longer stretches, one bar each, and the pieces behind them.
 export function windowBars(d) {
   if (!d.windows?.length) return '';
   const w = d.windows.at(-1);
   const n = (x) => x.yes + x.unsure + x.no;
   const SAY = { yes: 'Yes', no: 'No', unsure: 'Not sure' };
-  return `<div class="gap" id="windows"><h3>What if we looked further back?</h3><p>Only the last ${d.rule.windowDays} days of expert pieces feed the score, because the question is about right now. Only one AI, Claude, has read the older ones. At least three of the ${w.yes} yes answers are people writing about an AI they built or prompted themselves.</p>
+  return `<div class="folds"><details class="fold" id="windows"><summary><h3>What if we looked further back?</h3><span>${esc(join(d.windows.map(back)))}, side by side.</span></summary>
+<p>Only the last ${d.rule.windowDays} days of expert pieces feed the score, because the question is about right now. Only one AI, Claude, has read the older ones. At least three of the ${w.yes} yes answers are people writing about an AI they built or prompted themselves.</p>
 ${d.windows.map((x) => `<div class="stretch"><b>${back(x)}</b>${bar(x, `Expert pieces, ${back(x)}`)}<small>${n(x)} people: ${x.yes} yes, ${x.unsure} not sure, ${x.no} no. ${x.counts ? 'Feeds the score' : 'Doesn’t feed the score'}</small></div>`).join('')}
 <div class="key"><i class="chip yes">Yes</i><i class="chip unsure">Not sure</i><i class="chip no">No</i></div>
-<div class="folds"><details class="fold" id="older"><summary><h3>The older pieces</h3><span>All ${d.older.length}, with links.</span></summary>
-<div class="scroll"><table><tbody>${d.older.map((o) => `<tr><td>${SAY[o.side]}</td><td>${src(o.url, esc(o.text))}<br><small>${esc(o.src)}, ${day(o.date)}. ${esc(o.why)}</small></td></tr>`).join('')}</tbody></table></div><p class="fine">Each person counts once, with their latest piece, so there are more pieces here than people.</p></details></div></div>`;
+<details id="older"><summary>The older pieces, all ${d.older.length} with links</summary>
+<div class="scroll"><table><tbody>${d.older.map((o) => `<tr><td>${SAY[o.side]}</td><td>${src(o.url, esc(o.text))}<br><small>${esc(o.src)}, ${day(o.date)}. ${esc(o.why)}</small></td></tr>`).join('')}</tbody></table></div><p class="fine">Each person counts once, with their latest piece, so there are more pieces here than people.</p></details></details></div>`;
 }
 
 // ---------- after somebody lights their windows: what people who study this said
@@ -494,6 +559,7 @@ ${p.madeUp ? '<p class="stamp">MADE-UP EXAMPLE. No AI has been asked yet.</p>' :
 </div>
 <p class="fine under-table">This is only what they say, so it isn’t proof either way.${p.madeUp ? '' : ` <a class="says" href="${to('panelmath')}" data-proof="panel">Says who?</a>`}</p>`;
 }
+
 const hasTalk = (d) => !d.panel || d.panel.models.some((m) => m.after);
 export const panelLead = (d) =>
   hasTalk(d)

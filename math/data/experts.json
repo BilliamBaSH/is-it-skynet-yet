@@ -17,6 +17,23 @@
   }
  },
  {
+  "id": "W7254315496",
+  "author": "Pierre Orhan",
+  "authorId": "A5025511309",
+  "more": 7,
+  "job": "Pitié-Salpêtrière Hospital",
+  "title": "Assessing consciousness during text processing: Neural correlates of the J-space in large language models",
+  "where": "arXiv",
+  "date": "2026-12-23",
+  "url": "https://arxiv.org/abs/2612.38943",
+  "basis": "abstract",
+  "standing": {
+   "papers": 3,
+   "most": "Neurobiology of Language and Bilingualism",
+   "url": "https://openalex.org/A5025511309"
+  }
+ },
+ {
   "id": "W7253972789",
   "author": "Luca Lo Sapio",
   "authorId": "A5043050434",

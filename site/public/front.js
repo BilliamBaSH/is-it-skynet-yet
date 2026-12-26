@@ -24,7 +24,8 @@ const era = d.era;
 const emptyHome = () => Object.fromEntries(HOME_KEYS.map((k) => [k, false]));
 const sideWord = { yes: 'yes', no: 'no', unsure: 'no idea' };
 const names = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1));
-const says = (k) => `<a class="says" href="${esc(d.proof[k].more)}" data-proof="${k}">Says who?</a>`;
+const says = (k) =>
+  `<a class="says" href="${esc(d.proof[k].more)}" data-proof="${k}" aria-label="Says who? ${esc(d.proof[k].claim)}">Says who?</a>`;
 const saved = mine();
 let me = saved
   ? { ai: saved.ai, home: { ...emptyHome(), ...saved.home }, trust: saved.trust || null }
@@ -74,6 +75,7 @@ function tryScore(n) {
   $('flag').style.background = l.bg;
   $('flag').style.color = l.fg;
   $('score').textContent = n.toFixed(1);
+  $('dial').setAttribute('aria-valuetext', `${n.toFixed(1)}, ${d.levels[i].name}. ${l.word}`);
   $('word').textContent = l.word;
   top.style.background = l.bg;
   top.style.color = l.fg;
