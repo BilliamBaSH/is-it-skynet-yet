@@ -2,7 +2,7 @@
 
 Works out the answer and saves it in `out/results.json`. It knows nothing about the page.
 
-**The formula:** take the share of each group that says yes, average the groups, and see which fifth of 0 to 100 it lands in. A group counts once it has 10 pieces or answers from the last 90 days. The poll always counts. The AIs’ own answers never do.
+**The formula:** take the share of each group that says yes and see which fifth of 0 to 100 it lands in. If every group that counts lands in the same one, that’s the word. If they don’t, the level is `split` and the page says who says what. Nothing gets averaged across groups. A group counts once it has 10 pieces or answers from the last 90 days. The poll always counts. The AIs’ own answers never do.
 
 ## Commands
 
@@ -45,7 +45,7 @@ Free ways in: Gemini Helium has a free tier (`node math/ask-models.mjs --only ge
 
 | File | What it holds |
 |---|---|
-| `score.mjs` | Every rule: the levels, the 90 days, the average, the eight other ways to do it, the job scale |
+| `score.mjs` | Every rule: the levels, the 90 days, when the groups agree, the other ways to do it, the job scale |
 | `experts.mjs` | Finds expert pieces, checks their authors, and saves what each reader says |
 | `super.mjs` | Does the same for papers and essays about superintelligence |
 | `surveys.mjs` | Looks for new surveys that ask people about AI being conscious. It only prints them |

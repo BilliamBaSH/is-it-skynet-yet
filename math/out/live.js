@@ -33,10 +33,10 @@ export const WINDOW_DAYS = 90;
 export const MIN_ITEMS = 10;
 export const SIDES = ['yes', 'unsure', 'no'];
 
-export const levelIndex = (score) =>
+export const levelIndex = (score, levels = LEVELS) =>
   Math.max(
     0,
-    LEVELS.findLastIndex((l) => score >= l.from),
+    levels.findLastIndex((l) => score >= l.from),
   );
 export const skillIndex = (min) =>
   Math.max(
@@ -80,6 +80,7 @@ export function meters({ items, polls, today, picks }) {
   const last = polls.main.waves.at(-1);
   const split = [...polls.main.waves].reverse().find((w) => w.no != null);
   const m = polls.main.margin ?? 3;
+  const graded = (x) => (x.counts && x.score != null ? { ...x, level: LEVELS[levelIndex(x.score)].key } : x);
   const mk = (key, name, c, unit) => ({
     key,
     name,
@@ -110,38 +111,61 @@ export function meters({ items, polls, today, picks }) {
     mk('news', 'Superintelligence', of('news'), 'pieces'),
     // The AIs’ own answers are only for show. However many there are, they never count.
     { ...mk('models', 'The models', of('models'), 'answers'), counts: false },
-  ];
+  ].map(graded);
 }
 
-// The whole formula: a plain average of every meter that counts. With nothing to go on it gives no answer instead of a guess.
-export function verdict(ms) {
-  const used = ms.filter((m) => m.counts && m.score != null);
-  if (!used.length) return { score: null, level: null, used: [], near: null };
-  const score = used.reduce((s, m) => s + m.score, 0) / used.length;
+// The whole formula. Every group that counts gets its own level. If they all land on the same one, that's the word. If they don't,
+// the level is "split" and the page says who says what. With nothing to go on it gives no answer instead of a guess.
+export const SPLIT = 'split';
+const wordOf = (scores, levels) => {
+  const l = new Set(scores.map((s) => LEVELS[levelIndex(s, levels)].key));
+  return l.size > 1 ? SPLIT : [...l][0];
+};
+const counting = (ms) => ms.filter((m) => m.counts && m.score != null);
+
+// The closest edge to one score: which level is past it, how far, and which way.
+function edge(score) {
   const i = levelIndex(score);
   const down = i > 0 ? score - LEVELS[i].from : Infinity;
   const up = i < LEVELS.length - 1 ? LEVELS[i + 1].from - score : Infinity;
-  const near =
-    down <= up ? { to: LEVELS[i - 1].key, by: down, way: 'down' } : { to: LEVELS[i + 1].key, by: up, way: 'up' };
-  return { score, level: LEVELS[i].key, used: used.map((m) => m.key), near, split: splitOf(used) };
+  return down <= up ? { to: LEVELS[i - 1].key, by: down, way: 'down' } : { to: LEVELS[i + 1].key, by: up, way: 'up' };
 }
-// The same average for all three answers. The word only follows the yes part, so the page shows the other two beside it.
-const splitOf = (used) =>
-  Object.fromEntries(
-    SIDES.map((k) => [
-      k,
-      used.reduce((s, m) => s + (k === 'yes' ? m.score : (100 * m[k]) / (m.yes + m.unsure + m.no)), 0) / used.length,
-    ]),
-  );
 
-// A whole-number cutoff that would change today's word, for the list of weak spots. It moves up or down a step, whichever works.
-export function cutoffExample(score) {
-  const i = levelIndex(score);
+export function verdict(ms) {
+  const used = counting(ms);
+  if (!used.length) return { level: null, used: [], near: null };
+  // Whoever is closest to changing levels.
+  const near = used.map((m) => ({ key: m.key, ...edge(m.score) })).sort((a, b) => a.by - b.by)[0];
+  // What the page would say if only that group moved.
+  const after = new Set(used.map((m) => (m.key === near.key ? near.to : LEVELS[levelIndex(m.score)].key)));
+  near.word = after.size > 1 ? SPLIT : near.to;
+  return { level: wordOf(used.map((m) => m.score)), used: used.map((m) => m.key), near };
+}
+
+// A whole-number cutoff that would change today's word, for the list of weak spots. It tries the group closest to an edge first.
+export function cutoffExample(ms) {
   const place = ['first', 'second', 'third', 'fourth', 'fifth'];
-  const down = Math.floor(score);
-  if (i < LEVELS.length - 1 && down > LEVELS[i].from)
-    return `Start the ${place[i + 1]} one at ${down} and today’s word changes.`;
-  return i > 0 ? `Start the ${place[i]} one at ${down + 1} and today’s word changes.` : '';
+  const scores = counting(ms)
+    .map((m) => m.score)
+    .sort((a, b) => edge(a).by - edge(b).by);
+  for (const s of scores) {
+    const i = levelIndex(s);
+    const down = Math.floor(s);
+    for (const [step, from] of [
+      [i + 1, down],
+      [i, down + 1],
+    ]) {
+      if (step < 1 || step >= LEVELS.length || from <= LEVELS[step - 1].from) continue;
+      if (
+        wordOf(
+          scores,
+          LEVELS.map((l, k) => (k === step ? { ...l, from } : l)),
+        ) !== wordOf(scores)
+      )
+        return `Start the ${place[step]} one at ${from} and today’s word changes.`;
+    }
+  }
+  return '';
 }
 
 // How far off a share could be if the sample were random (95%, Wilson). Ours isn't random, so the real doubt is bigger.
@@ -159,15 +183,16 @@ export function whatIf(d) {
   const ms = meters(d);
   const v = verdict(ms);
   const used = (k) => v.used.includes(k);
-  if (v.score == null) return [];
-  const run = (label, list) => {
-    const r = verdict(list);
-    return { label, score: r.score, level: r.level };
-  };
+  if (!v.level) return [];
+  const run = (label, list) => ({
+    label,
+    level: verdict(list).level,
+    parts: counting(list).map((m) => ({ key: m.key, score: m.score, level: LEVELS[levelIndex(m.score)].key })),
+  });
   const edit = (f) => ms.map((m) => (m.counts ? { ...m, ...f(m) } : m));
   const out = [{ ...run('How we do it', ms), ours: true }];
-  const down = v.near.way === 'down';
   const one = ms.find((m) => used(m.key) && m.key === 'experts');
+  const down = one && edge(one.score).way === 'down';
   if (one && (down ? one.yes : one.no))
     out.push(
       run(
@@ -222,6 +247,12 @@ export function whatIf(d) {
       edit((m) => ({ score: m.yes + m.no ? (100 * m.yes) / (m.yes + m.no) : 0 })),
     ),
   );
+  // How this site did it until version 0.10.
+  if (v.used.length > 1) {
+    const score = counting(ms).reduce((s, m) => s + m.score, 0) / v.used.length;
+    const level = LEVELS[levelIndex(score)].key;
+    out.push({ label: 'The old way, with the groups averaged', level, parts: [{ key: 'all', score, level }] });
+  }
   return out;
 }
 

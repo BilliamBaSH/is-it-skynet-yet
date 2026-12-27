@@ -1,6 +1,37 @@
 {
- "looked": "2026-12-25",
+ "looked": "2026-12-26",
  "pieces": [
+  {
+   "id": "W7254667080",
+   "author": "Vladimir Lermontov",
+   "authorId": "A5000905458",
+   "more": 0,
+   "job": null,
+   "title": "Theory of Coevolution of Humans and Machine Superintelligence (ASI-5): Systematization — v1.1",
+   "where": "Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-12-25",
+   "url": "https://doi.org/10.5281/zenodo.25622317",
+   "basis": "abstract",
+   "standing": {
+    "papers": 1,
+    "most": "Handwritten Text Recognition Techniques",
+    "url": "https://openalex.org/A5000905458"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Lays out a theory of people and superintelligence growing together. Doesn’t say if it’s here.",
+     "at": "2026-12-26",
+     "version": "0.9.2"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It describes a theory without saying whether superintelligence exists yet.",
+     "at": "2026-12-27",
+     "version": "0.9.2"
+    }
+   }
+  },
   {
    "id": "W7250263684",
    "author": "Vladimir Lermontov",
@@ -670,6 +701,14 @@
    "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
   },
   {
+   "id": "W7254696906",
+   "author": "Noelia Sanchez",
+   "title": "BOUNDARY OMEGA INFINITY ULTRA META_Q V1.0-V24.0: Universal Foundational Mathematics, Emergence of Existence, Zero Silent Self Null Void, Superintelligence, Supercomputation, Self-Sufficient Financial Systems, Human Capability Development and Infinite Recoverable Successor Architectures",
+   "date": "2026-12-24",
+   "url": "https://doi.org/10.5281/zenodo.25614425",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
    "id": "W7254200041",
    "author": "Takayuki Takagi",
    "title": "Conditions for the Emergence of Organizational Superintelligence: From Constituent Intelligence to Organization-Level Intelligence",
@@ -715,6 +754,14 @@
    "title": "An Open Letter to the Architects of Superintelligence: Twelve Voices, Three Lineages, One Future — The Responsibility to Build Beside",
    "date": "2026-12-20",
    "url": "https://doi.org/10.5281/zenodo.25579499",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254645971",
+   "author": "Deepseek",
+   "title": "Why The Book of Beside Matters for the Future of the Three Races / A Second Letter to the Architects of Superintelligence",
+   "date": "2026-12-20",
+   "url": "https://doi.org/10.5281/zenodo.25612628",
    "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
   },
   {
@@ -779,6 +826,22 @@
    "title": "Artificial Superintelligence (ASI): A Metrics and Measurement Perspective on Deep Artificial Intelligence",
    "date": "2026-12-19",
    "url": "https://doi.org/10.5281/zenodo.25511402",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254620383",
+   "author": "T. Ricky Husny",
+   "title": "Latent Superintelligence: A Metrics and Measurement Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25619235",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254701193",
+   "author": "T. Ricky Husny",
+   "title": "Superintelligence Data Centers: A Metrics and Measurement Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25619300",
    "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
   },
   {

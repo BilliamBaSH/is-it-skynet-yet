@@ -1,6 +1,6 @@
 # The website
 
-Shows whatever is in `math/out/results.json`, takes votes and runs the arguments. It never works out a number itself.
+Shows whatever is in `math/out/results.json`, takes votes and runs the arguments. It never works out a number itself, except on the explore page, where the browser counts the papers a visitor picked.
 
 ## See it
 
@@ -21,7 +21,7 @@ Remove-Item Env:RESULTS
 ## The two pages
 
 - **The front page** (`front.html`) has to work for somebody who knows nothing about AI: the word, four facts and the AI panel. Everything you can join in with sits in one section, "Your turn", that people can skip. If something needs explaining, it goes on the other page.
-- **Check our math** (`math.html`) holds everything else, the shares first. Anything long starts closed, as one line you tap. A link to a closed part opens it. We call their average an index, because it isn't a share of any real group.
+- **Check our math** (`math.html`) holds everything else, the shares first. Anything long starts closed, as one line you tap. A link to a closed part opens it. Each group keeps its own number. When they land on different levels the word is “They don’t agree.” (`SPLIT` in `public/core.js`), and the page says who says what.
 
 **The dataset's spot** and the 90 days, 1 year and 3 years switch come from `math/data/dataset.json`. Neither one feeds the score. While `file` in there is null, the page says the papers aren't up yet. Set it to `dataset/papers.csv` and the build copies the main `dataset/` folder over.
 
@@ -90,7 +90,7 @@ When a limit runs out, the page keeps working and says the counter is full. Vote
 | `build.mjs` | Puts pages, results and pictures together |
 | `quotes.json` | The three opening quotes in the arguments |
 | `proof.json`, `public/proof/` | A picture, table or short quote for every claim, with its source, date and link |
-| `site.json` | Your address, credit line, support links and Firebase settings |
+| `site.json` | Your address, credit line, your own pages, support links and Firebase settings |
 | `public/core.js` | The word and color for each level, the windows, the 14 results, the rules for arguments |
 | `public/render.js` | Draws the parts of the math page |
 | `public/front.js`, `math.js` | What happens when somebody taps |

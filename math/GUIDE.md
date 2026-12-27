@@ -50,7 +50,7 @@ npm run build
 The first one looks for new pieces. `--words` prints the ones that reader hasn't read, and `--add` saves what it said. Do those two for each reader in `data/expert-rule.json`.
 
 - **Nothing new:** stop there. Nothing gets published.
-- **The big word would change, or a test fails:** stop there. A person looks at it before it goes up.
+- **The big word would change (“They don’t agree.” counts as a change), or a test fails:** stop there. A person looks at it before it goes up.
 - **One reader can't be reached:** save the other's calls. The new pieces wait and don't count.
 - **A day was missed:** nothing to fix. The search always covers the whole 90 days.
 - **Merge to `main` at most once a day.** Every merge publishes the site.

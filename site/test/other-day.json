@@ -1,17 +1,18 @@
 {
- "format": 4,
+ "format": 5,
  "today": "2027-03-02",
- "score": 60.666666666666664,
- "level": "high",
+ "level": "split",
  "used": [
   "people",
   "experts",
   "models"
  ],
  "near": {
-  "to": "elevated",
-  "by": 0.6666666666666643,
-  "way": "down"
+  "key": "people",
+  "to": "guarded",
+  "by": 3,
+  "way": "up",
+  "word": "split"
  },
  "levels": [
   {
@@ -59,7 +60,8 @@
     14,
     20
    ],
-   "asOf": "Nov 2026"
+   "asOf": "Nov 2026",
+   "level": "low"
   },
   {
    "key": "experts",
@@ -74,7 +76,8 @@
    "range": [
     46.768966087934004,
     91.10599603710386
-   ]
+   ],
+   "level": "high"
   },
   {
    "key": "models",
@@ -89,55 +92,168 @@
    "range": [
     69.89617935882066,
     97.21341060158468
-   ]
+   ],
+   "level": "severe"
   }
  ],
  "whatIf": [
   {
    "label": "How we do it",
-   "score": 60.666666666666664,
-   "level": "high",
+   "level": "split",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 75,
+     "level": "high"
+    },
+    {
+     "key": "models",
+     "score": 90,
+     "level": "severe"
+    }
+   ],
    "ours": true
   },
   {
    "label": "One expert’s yes was really a no",
-   "score": 57.88888888888889,
-   "level": "elevated"
+   "level": "split",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 66.7,
+     "level": "high"
+    },
+    {
+     "key": "models",
+     "score": 90,
+     "level": "severe"
+    }
+   ]
   },
   {
    "label": "Only the second reader’s calls",
-   "score": 60.666666666666664,
-   "level": "high"
+   "level": "split",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 75,
+     "level": "high"
+    },
+    {
+     "key": "models",
+     "score": 90,
+     "level": "severe"
+    }
+   ]
   },
   {
    "label": "Only the poll",
-   "score": 17,
-   "level": "low"
+   "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    }
+   ]
   },
   {
    "label": "YouGov’s poll instead",
-   "score": 58.666666666666664,
-   "level": "elevated"
+   "level": "split",
+   "parts": [
+    {
+     "key": "people",
+     "score": 11,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 75,
+     "level": "high"
+    },
+    {
+     "key": "models",
+     "score": 90,
+     "level": "severe"
+    }
+   ]
   },
   {
    "label": "“Not sure” is half a yes",
-   "score": 72.0,
-   "level": "high"
+   "level": "split",
+   "parts": [
+    {
+     "key": "people",
+     "score": 36,
+     "level": "guarded"
+    },
+    {
+     "key": "experts",
+     "score": 87.5,
+     "level": "severe"
+    },
+    {
+     "key": "models",
+     "score": 92.5,
+     "level": "severe"
+    }
+   ]
   },
   {
    "label": "“Not sure” doesn’t count at all",
-   "score": 74.05206564799094,
-   "level": "high"
+   "level": "split",
+   "parts": [
+    {
+     "key": "people",
+     "score": 27.4,
+     "level": "guarded"
+    },
+    {
+     "key": "experts",
+     "score": 100,
+     "level": "severe"
+    },
+    {
+     "key": "models",
+     "score": 94.7,
+     "level": "severe"
+    }
+   ]
+  },
+  {
+   "label": "The old way, with the groups averaged",
+   "level": "high",
+   "parts": [
+    {
+     "key": "all",
+     "score": 60.7,
+     "level": "high"
+    }
+   ]
   }
  ],
  "log": [
   {
    "date": "2027-03-02",
-   "score": 60.7,
-   "level": "high",
+   "level": "split",
    "parts": {
     "people": 17,
-    "news": 75,
+    "experts": 75,
     "models": 90
    }
   },

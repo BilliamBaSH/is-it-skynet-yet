@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>See it your way</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{EXPLOREDESC}}">
+<meta name="theme-color" content="#ffd100">
+{{SOCIAL}}<link rel="stylesheet" href="explore.css">
+</head>
+<body>
+<nav class="back" aria-label="Other pages"><p><a href="./">Back to the question</a><a href="math.html">Check our math</a></p></nav>
+<header class="top">
+<h1>See it your way</h1>
+<p class="lead"><span>Pick how far back to look, who’s speaking, and whose reading to go by. None of this changes the big word on the front page.</span></p>
+<noscript><p class="lead">This page needs JavaScript. <a href="math.html#dataset">The math page</a> has the same data without it.</p></noscript>
+<form class="picks" id="picks">
+<fieldset><legend>Who’s speaking</legend><div class="opts" id="who"></div></fieldset>
+<fieldset><legend>How far back</legend><div class="opts" id="span"></div><p class="hint" id="spanhint" hidden></p></fieldset>
+<fieldset id="readerbox"><legend>Which AI read it</legend><div class="opts" id="reader"></div></fieldset>
+<fieldset id="placebox"><legend>Where it was posted</legend><div class="opts" id="place"></div></fieldset>
+</form>
+</header>
+<main>
+<div id="result"><p class="fine">Loading the papers…</p></div>
+<section id="threebox" hidden><h2>Same papers, three readers</h2><p>Claude, Astra and Gemini each read the same titles and summaries, and none of them saw the others’ answers. Here’s how each one called the papers you picked.</p><div id="three"></div></section>
+<section id="timebox" hidden><h2 id="timeh"></h2><p id="timesay"></p><ol class="cols" id="cols"></ol><p class="fine" id="timefine"></p></section>
+<section id="listbox" hidden><h2>Read them yourself</h2><p id="listsay"></p>
+<div class="find"><div class="opts" id="side" role="radiogroup" aria-label="What it says"></div><input type="search" id="q" aria-label="Search titles" placeholder="Search the titles"></div>
+<p class="fine" id="hits" role="status" style="margin-top:12px"></p><ul id="list"></ul><button type="button" class="more" id="more">Show 10 more</button></section>
+</main>
+<footer>
+<p class="fine">{{HELD}}</p>
+<p class="fine" style="margin-top:10px">Papers are close matches a script found on OpenAlex and arXiv. The AIs went by the title and up to two sentences of the summary, so some calls are wrong. Claude is made by Anthropic, Astra by OpenAI and Gemini by Google. <a href="math.html#dataset">What’s in the data, and what’s wrong with it</a>. Updated {{DATE}}.</p>
+</footer>
+<script id="data" type="application/json">{{DATA}}</script>
+{{JS}}
+</body>
+</html>

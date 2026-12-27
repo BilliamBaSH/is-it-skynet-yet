@@ -1,6 +1,6 @@
 {
- "format": 4,
- "today": "2026-12-26",
+ "format": 5,
+ "today": "2026-12-27",
  "picks": [
   "polls",
   "experts",
@@ -21,7 +21,8 @@
     14,
     20
    ],
-   "asOf": "Nov 2026"
+   "asOf": "Nov 2026",
+   "level": "low"
   },
   {
    "key": "experts",
@@ -36,21 +37,22 @@
    "range": [
     0,
     11.3517091390478
-   ]
+   ],
+   "level": "low"
   },
   {
    "key": "news",
    "name": "Superintelligence",
    "yes": 0,
    "unsure": 0,
-   "no": 5,
-   "n": 5,
+   "no": 6,
+   "n": 6,
    "unit": "pieces",
    "score": 0,
    "counts": false,
    "range": [
     0,
-    43.4491494752081
+    39.03430336530645
    ]
   },
   {
@@ -66,68 +68,169 @@
    "range": null
   }
  ],
- "score": 8.5,
  "level": "low",
  "used": [
   "people",
   "experts"
  ],
  "near": {
+  "key": "people",
   "to": "guarded",
-  "by": 11.5,
-  "way": "up"
- },
- "split": {
-  "yes": 8.5,
-  "unsure": 40.83333333333333,
-  "no": 50.66666666666667
+  "by": 3,
+  "way": "up",
+  "word": "split"
  },
  "whatIf": [
   {
    "label": "How we do it",
-   "score": 8.5,
    "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 0,
+     "level": "low"
+    }
+   ],
    "ours": true
   },
   {
    "label": "One expert’s no was really a yes",
-   "score": 10.166666666666666,
-   "level": "low"
+   "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 3.3333333333333335,
+     "level": "low"
+    }
+   ]
   },
   {
    "label": "Only the first reader’s calls",
-   "score": 8.5,
-   "level": "low"
+   "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 0,
+     "level": "low"
+    }
+   ]
   },
   {
    "label": "Only the second reader’s calls",
-   "score": 8.5,
-   "level": "low"
+   "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 0,
+     "level": "low"
+    }
+   ]
   },
   {
    "label": "Without anyone paid by an AI company",
-   "score": 8.5,
-   "level": "low"
+   "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 0,
+     "level": "low"
+    }
+   ]
   },
   {
    "label": "Only the poll",
-   "score": 17,
-   "level": "low"
+   "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 17,
+     "level": "low"
+    }
+   ]
   },
   {
    "label": "YouGov’s poll instead",
-   "score": 5.5,
-   "level": "low"
+   "level": "low",
+   "parts": [
+    {
+     "key": "people",
+     "score": 11,
+     "level": "low"
+    },
+    {
+     "key": "experts",
+     "score": 0,
+     "level": "low"
+    }
+   ]
   },
   {
    "label": "“Not sure” is half a yes",
-   "score": 28.916666666666664,
-   "level": "guarded"
+   "level": "guarded",
+   "parts": [
+    {
+     "key": "people",
+     "score": 34.5,
+     "level": "guarded"
+    },
+    {
+     "key": "experts",
+     "score": 23.333333333333332,
+     "level": "guarded"
+    }
+   ]
   },
   {
    "label": "“Not sure” doesn’t count at all",
-   "score": 13.076923076923077,
-   "level": "low"
+   "level": "split",
+   "parts": [
+    {
+     "key": "people",
+     "score": 26.153846153846153,
+     "level": "guarded"
+    },
+    {
+     "key": "experts",
+     "score": 0,
+     "level": "low"
+    }
+   ]
+  },
+  {
+   "label": "The old way, with the groups averaged",
+   "level": "low",
+   "parts": [
+    {
+     "key": "all",
+     "score": 8.5,
+     "level": "low"
+    }
+   ]
   }
  ],
  "levels": [
@@ -171,17 +274,17 @@
    "name": "Expert voices",
    "sphere": "experts",
    "fresh": 30,
-   "waiting": 1,
-   "looked": "2026-12-25T19:34Z",
-   "read": "2026-12-25"
+   "waiting": 0,
+   "looked": "2026-12-26T19:34Z",
+   "read": "2026-12-26"
   },
   {
    "key": "news",
    "name": "Superintelligence",
    "sphere": "news",
-   "fresh": 5,
+   "fresh": 6,
    "waiting": 3,
-   "looked": "2026-12-25T19:35Z"
+   "looked": "2026-12-26T19:35Z"
   },
   {
    "key": "models",
@@ -301,6 +404,18 @@
    },
    "second": "unsure",
    "why2": "Claude shows similarities to conscious processing, but important differences leave the question open."
+  },
+  {
+   "id": "news-2026-12-18-the-psychology-of-superintelligence",
+   "sphere": "news",
+   "src": "Psychology Today",
+   "date": "2026-12-18",
+   "text": "The Psychology of Superintelligence",
+   "url": "https://www.psychologytoday.com/us/blog/psychological-science-meets-the-streets/202612/the-psychology-of-superintelligence",
+   "side": "no",
+   "why": "It says superintelligence is likely within two years, so it isn’t here yet.",
+   "by": "person",
+   "from": "news"
   },
   {
    "id": "tc-299162",
@@ -926,9 +1041,14 @@
   }
  ],
  "method": {
-  "version": "0.9.2",
-  "date": "2026-12-25",
+  "version": "0.10",
+  "date": "2026-12-27",
   "changes": [
+   {
+    "version": "0.10",
+    "date": "2026-12-27",
+    "what": "The poll and the experts get their own numbers now, and I stopped averaging them. If every group that counts lands on the same level, that’s the word. If they don’t, the page says who says what. The average mixed two different things, and it could move when nobody had changed their mind: if no new expert pieces came in, the old ones would run out and 8.5 would have jumped to 17. The script also searches for “phenomenal consciousness” now, which is what philosophers call having an inner experience. The word stayed the same."
+   },
    {
     "version": "0.9.2",
     "date": "2026-12-25",
@@ -987,8 +1107,8 @@
   ],
   "poke": [
    {
-    "what": "The average",
-    "why": "A poll of 1,344 adults and a small pile of papers and essays each get half the say. Nothing in statistics says that’s the right split."
+    "what": "The poll is close to the line",
+    "why": "It’s good to about 3 points either way, and it’s 3 points from the next step. So the next poll could split the word by luck, without anybody changing their mind."
    },
    {
     "what": "Who’s an expert",
@@ -1004,11 +1124,11 @@
    },
    {
     "what": "The cutoffs",
-    "why": "There are five steps of 20 points, and they only got picked because 20 is a round number. Start the second one at 8 and today’s word changes."
+    "why": "There are five steps of 20 points, and they only got picked because 20 is a round number. Start the second one at 17 and today’s word changes."
    },
    {
     "what": "The question",
-    "why": "The poll asks about “sentient.” Experts mostly say “conscious.” The score treats them as the same thing, and philosophers don’t."
+    "why": "The poll asks about “sentient.” Experts mostly say “conscious.” I treat them as the same thing, and philosophers don’t."
    },
    {
     "what": "Who’s counted",
@@ -1051,12 +1171,13 @@
    "AI sentience",
    "machine consciousness",
    "artificial consciousness",
-   "LLM consciousness"
+   "LLM consciousness",
+   "phenomenal consciousness"
   ],
-  "found": 582,
+  "found": 584,
   "passed": 84,
-  "both": 83,
-  "agreed": 67,
+  "both": 84,
+  "agreed": 68,
   "talk": {
    "split": 10,
    "small": 6,
@@ -1417,19 +1538,11 @@
     "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
    }
   ],
-  "silent": 16
+  "silent": 17
  },
  "waiting": {
-  "n": 1,
-  "list": [
-   {
-    "id": "W7254315496",
-    "src": "Pierre Orhan, arXiv",
-    "date": "2026-12-23",
-    "url": "https://arxiv.org/abs/2612.38943",
-    "text": "Assessing consciousness during text processing: Neural correlates of the J-space in large language models"
-   }
-  ]
+  "n": 0,
+  "list": []
  },
  "polls": {
   "main": {

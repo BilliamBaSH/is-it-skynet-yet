@@ -1167,6 +1167,12 @@
    "why": "Finds a part of language models that lines up with a brain network tied to consciousness. Doesn’t say if they’re conscious.",
    "at": "2026-12-25",
    "version": "0.9.2"
+  },
+  "astra": {
+   "side": "none",
+   "why": "They find similarities between AI and human consciousness-related brain activity without saying whether AI itself is conscious.",
+   "at": "2026-12-26",
+   "version": "0.9.2"
   }
  }
 }

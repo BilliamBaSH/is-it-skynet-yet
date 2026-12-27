@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { LOOK } from '../public/core.js';
+import { look } from '../public/core.js';
 import { team, sortedBy, superNews, gauge, proofs } from '../parts.mjs';
 
 // Builds the page three times: from today's results with the made-up panel from other-day.json, so the panel can be tested whatever
@@ -93,8 +93,11 @@ test('the first screen is the answer, and one quiet way into the rest', async ()
   const p = await open();
   save(p, 'start');
   assert.deepEqual(p.errors, []);
-  assert.equal(p.txt('#word'), LOOK[now.level].word);
-  assert.equal(p.txt('.tabs .on'), now.levels.find((l) => l.key === now.level).name);
+  assert.equal(p.txt('#word'), look(now.level).word);
+  assert.deepEqual(
+    p.all('.tabs .on').map((x) => x.textContent),
+    now.levels.filter((l) => now.meters.some((m) => now.used.includes(m.key) && m.level === l.key)).map((l) => l.name),
+  );
   assert.equal(p.all('.tabs li').length, 5);
   assert.match(
     p.txt('.hero'),
@@ -127,34 +130,50 @@ test('the name, and the real question under it', async () => {
     ],
   );
 });
-test('the scale shows today’s score, and dragging it is only a test', async () => {
+test('each group has its own number, and dragging one is only a test', async () => {
   const p = await open();
-  const score = now.score.toFixed(1);
-  const drag = (v) => {
-    p.$('#dial').value = v;
-    p.$('#dial').dispatchEvent(new p.w.Event('input'));
+  const pct = (x) => `${+x.toFixed(1)}%`;
+  const used = now.meters.filter((m) => now.used.includes(m.key));
+  const dials = p.all('.dial');
+  const drag = (i, v) => {
+    dials[i].value = v;
+    dials[i].dispatchEvent(new p.w.Event('input'));
   };
+  const on = () => p.all('.tabs .on').map((x) => x.textContent);
+  assert.deepEqual(
+    p
+      .all('.group')
+      .map((g) => [g.dataset.k, g.querySelector('.score b').textContent, g.querySelector('.flag').textContent]),
+    used.map((m) => [m.key, pct(m.score), now.levels.find((l) => l.key === m.level).name]),
+  );
+  assert.deepEqual(
+    dials.map((x) => +x.value),
+    used.map((m) => +m.score.toFixed(1)),
+  );
   assert.match(
     p.txt('#gauge'),
     new RegExp(
-      `^Do people think it’s conscious\\? ?${score} out of 100 ?Low ?That’s the yes part\\. Not sure is [\\d.]+ and no is [\\d.]+\\. ?${(20 - now.score).toFixed(1)} more points and it says “Maybe a little\\.”.*The poll ?17\\.0 ?The experts ?${expertsCount ? experts.score.toFixed(1) : fresh.length ? 'Too few' : 'Nothing new'} ?Super AI ?${news.counts ? news.score.toFixed(1) : news.n ? 'Too few' : now.news.waiting.length ? 'Not read yet' : 'Nothing new'} ?The AIs ?Not asked yet`,
+      `(?:points?|Any lower) .*Drag one and see\\..*The poll ?17% ?The experts ?${expertsCount ? pct(experts.score) : fresh.length ? 'Too few' : 'Nothing new'} ?Super AI ?${news.counts ? pct(news.score) : news.n ? 'Too few' : now.news.waiting.length ? 'Not read yet' : 'Nothing new'} ?The AIs ?Not asked yet`,
     ),
   );
-  assert.equal(p.$('#dial').value, score);
   assert.equal(p.all('.feeds u').length, 1);
-  drag(45);
-  assert.equal(p.$('#split').hidden, true);
+  dials.forEach((x, i) => drag(i, 45));
   assert.equal(p.txt('#word'), 'Depends who you ask.');
-  assert.equal(p.txt('.tabs .on'), 'Elevated');
-  assert.equal(p.txt('#flag'), 'Elevated');
+  assert.deepEqual(on(), ['Elevated']);
   assert.equal(p.$('#sub').hidden, true);
-  assert.match(p.txt('#drill'), exact(`This is only a test. Today it’s ${score}.`));
+  assert.match(
+    p.txt('#drill'),
+    exact(`This is only a test. Today it’s ${used.map((m) => pct(m.score)).join(' and ')}.`),
+  );
   assert.equal(p.txt('#scoreh'), 'Just trying it');
-  drag(100);
-  assert.equal(p.txt('#word'), 'Yes.');
+  if (dials.length > 1) {
+    drag(0, 100);
+    assert.equal(p.txt('#word'), 'They don’t agree.');
+    assert.deepEqual(on(), ['Elevated', 'Severe']);
+  }
   assert.equal(p.w.localStorage.getItem('aicrn-v1'), null);
   await p.click('#today');
-  assert.equal(p.txt('#word'), 'Not right now.');
+  assert.equal(p.txt('#word'), look(now.level).word);
   assert.equal(p.$('#drill').hidden, true);
   assert.equal(p.$('#sub').hidden, false);
   assert.deepEqual(p.errors, []);
@@ -165,9 +184,9 @@ test('the second dial says what AI can do, how unsure that is, and stays out of 
   assert.match(t, /^Can it do your job\? ?40 hours ?High ?That’s the size of job.*doubling about every 3\.6 months\./);
   assert.match(t, /13 to 2,645 hours/);
   assert.match(t, /got 29 and 32\./);
-  assert.match(t, /it’s not in the score/);
-  p.$('#dial').value = 45;
-  p.$('#dial').dispatchEvent(new p.w.Event('input'));
+  assert.match(t, /it doesn’t count toward the big word/);
+  p.$('.dial').value = 45;
+  p.$('.dial').dispatchEvent(new p.w.Event('input'));
   assert.equal(p.txt('#job'), t);
   await p.click('#job [data-proof=job]');
   assert.match(p.txt('#proofbox'), /3\.61.*2\.08 to 4\.94/);
@@ -236,7 +255,7 @@ test('who’s home: light windows, get a result, share it', async () => {
     /In 2020, 1,092 philosophers were asked.*Adult humans ?95%.*Cats ?89%.*Newborn babies ?84%.*AI in 2020 ?3%.*your dog, cow and chicken.*Didn’t say ?AI/,
   );
   await p.click('#share');
-  assert.match(p.copied[0], /I got The Pond Keeper\.\n🟨🟨🟨🟨⬛🟨⬛⬛\nWhat do you get\?/);
+  assert.match(p.copied[0], /I got The Pond Keeper\.\n🟨🟨🟨🟨⬛🟨⬛⬛\nWhat do you get\? #isitskynetyet\n/);
   assert.match(p.copied[0], /#vs-[0-9a-z]+$/);
   await p.click('#savepic');
   assert.match(p.txt('#sharemsg'), /screenshot works too/);
@@ -414,15 +433,20 @@ test('the dataset has its own spot, says how far the sorting got, and links real
   assert.match(p.txt('#proofbox').replace(/ /g, ''), exact(`Allofthem${n(s.collected)}${n(s.close)}`));
   assert.deepEqual(p.errors, []);
 });
-test('experts can be read over longer stretches, and only the 90 days feed the score', async () => {
+test('experts can be read over longer stretches, and only the 90 days count toward the big word', async () => {
   const p = await open();
   const l = now.windows;
   assert.equal(p.all('.spans input').length, l.length);
   assert.equal(p.$('.spans input:checked').id, `span${now.rule.windowDays}`);
   const said = p.all('.spans div').map((x) => x.textContent);
-  l.forEach((w, i) => assert.match(said[i], w.counts ? /This one feeds the score/ : /doesn’t feed the score/));
+  l.forEach((w, i) =>
+    assert.match(said[i], w.counts ? /This one counts toward the big word/ : /doesn’t count toward the big word/),
+  );
   assert.equal(p.all('#windows .stretch').length, l.length);
-  assert.equal(p.all('#windows .stretch small').filter((x) => /Feeds the score/.test(x.textContent)).length, 1);
+  assert.equal(
+    p.all('#windows .stretch small').filter((x) => /Counts toward the big word/.test(x.textContent)).length,
+    1,
+  );
   assert.match(p.txt('#windows'), /Only one AI, Claude, has read the older ones/);
   assert.equal(p.all('#older tbody tr').length, now.older.length);
   const q = await open('', undefined, other);
@@ -436,7 +460,7 @@ test('what the two AIs said to each other shows up only when they talked', async
   const t = json('other-day.json').experts.talk;
   assert.equal(!!p.$('#talk'), !!now.experts.talk);
   assert.equal(q.all('#talk .item').length, t.list.length);
-  assert.match(q.txt('#talk'), /None of this changes the score/);
+  assert.match(q.txt('#talk'), /None of this changes the big word/);
   assert.match(q.txt('#talk'), /Astra: Invented line two\./);
   assert.match(q.txt('#talk'), /both said not sure/);
   assert.equal(q.$('#talk .item b b'), null);
@@ -477,14 +501,14 @@ test('every claim on the front page opens to its proof', async () => {
   save(p, 'proof');
   assert.match(
     p.txt('#proofbox'),
-    /an index we made up.*One study checked 2024’s AI 13 ways: 9 pushed toward no, 4 toward yes/,
+    /we made them up, me and Claude.*One study checked 2024’s AI 13 ways: 9 pushed toward no, 4 toward yes/,
   );
   assert.match(
     p.txt('#proofbox'),
     exact(
       expertsCount
-        ? `17% of US adults and ${pct}% of ${fresh.length} expert pieces say yes. The score averages those`
-        : '17% of US adults say yes. The score takes that number',
+        ? `17% of US adults and ${pct}% of ${fresh.length} expert pieces say yes. They land on ${now.level === 'split' ? 'different steps' : 'the same step'} of the scale`
+        : '17% of US adults say yes. That’s the only number that counts today',
     ),
   );
   assert.equal(p.all('#proofbox figure').length, 4);
@@ -593,7 +617,7 @@ test('the math page starts closed, and a link into a closed part opens it', asyn
   assert.equal(q.$('#spheres').open, true);
   assert.deepEqual([...p.errors, ...q.errors], []);
 });
-test('the math page: the shares first, then the index', async () => {
+test('the math page: the shares first, then where the word comes from', async () => {
   const p = await open('#math');
   const d = JSON.parse(p.$('#data').textContent);
   assert.equal(p.$('#mathpage').hidden, false);
@@ -607,15 +631,12 @@ test('the math page: the shares first, then the index', async () => {
       news.counts ? `${Math.round(news.score)}%` : `${news.n} of ${now.rule.minItems}`,
     ],
   );
-  assert.match(p.txt('#index'), /an index we invented, me and Claude, not a share of any real group/);
-  const used = now.meters.filter((m) => now.used.includes(m.key)).map((m) => m.score);
-  const sum = used.reduce((a, b) => a + b, 0);
   assert.match(
-    p.txt('.eq'),
-    exact(
-      `${used.length > 1 ? `${used.map((x) => x.toFixed(1)).join(' + ')} = ${sum.toFixed(1)}. Split ${{ 2: 'two', 3: 'three' }[used.length]} ways, that’s` : 'Only one counts today, so it’s'} ${(sum / used.length).toFixed(1)}`,
-    ),
+    p.txt('#index'),
+    /If every group that counts lands on the same step, that’s the word\..*something we invented, me and Claude/,
   );
+  assert.match(p.txt('.eq'), exact(`The poll is at 17%`));
+  assert.match(p.txt('.eq'), exact(`“${look(now.level).word}”`));
   assert.ok(!/20 in 100|undefined|NaN|\[object/.test(p.$('#front').textContent + p.$('#mathpage').textContent));
   assert.match(p.txt('#learn'), /Three things\. I keep what you tap and what you type, and I never ask who you are/);
   assert.equal(p.all('.views li').length, 13);
@@ -663,12 +684,19 @@ test('search and filters', async () => {
 test('a different day needs no change to the website', async () => {
   const p = await open('', undefined, other);
   assert.deepEqual(p.errors, []);
-  assert.equal(p.txt('#word'), 'Looks like it.');
-  assert.equal(p.txt('.tabs .on'), 'High');
+  assert.equal(p.txt('#word'), 'They don’t agree.');
+  assert.deepEqual(
+    p.all('.tabs .on').map((x) => x.textContent),
+    ['Low', 'High', 'Severe'],
+  );
+  assert.match(
+    p.txt('#sub'),
+    /^The poll says “Not right now\.” The experts say “Looks like it\.” The models say “Yes\.”/,
+  );
   assert.doesNotMatch(p.$('#front').textContent + p.$('#mathpage').textContent, /undefined|NaN|null|\[object/);
   assert.match(p.txt('.hero'), /One study checked .+ 13 ways: 7 pushed toward yes, 5 toward no\./);
-  assert.match(p.txt('.eq'), /17\.0 \+ 75\.0 \+ 90\.0 = 182\.0\. Split three ways, that’s 60\.7/);
-  assert.match(p.txt('.log'), /Looks like it\..*Not right now\./);
+  assert.match(p.txt('.eq'), /They land on different steps\..*So the big word is: “They don’t agree\.”/);
+  assert.match(p.txt('.log'), /They don’t agree\..*Not right now\./);
   assert.match(p.txt('#index'), /changed its mind 1 time/);
   assert.equal(p.all('.views').length, 3);
   assert.match(p.txt('#spheres'), /Newest ones waiting/);
@@ -749,7 +777,7 @@ test('the math page splits paper answers by where they were posted, and what it 
 test('published surveys sit outside the score, each with its catch and a link', async () => {
   const p = await open('#surveys');
   const l = now.surveys.list;
-  assert.match(p.txt('#surveys'), /None of them feed the score/);
+  assert.match(p.txt('#surveys'), /None of them count toward the big word/);
   assert.equal(p.all('#surveys li').length, l.length);
   for (const s of l) {
     assert.match(p.txt('#surveys'), exact(s.catch));
@@ -800,6 +828,16 @@ test('people can say what we got wrong', async () => {
   assert.match(p.txt('#wrong'), /my student project.*No researcher has checked any of it yet.*Method 0\.\d/);
   assert.doesNotMatch(p.$('body').textContent, /data scien(?:ce|tist)|peer.reviewed/i);
 });
+test('my own pages are linked at the bottom, and only the ones that have an address', async () => {
+  const p = await open();
+  const site = JSON.parse(fs.readFileSync(here('../site.json')));
+  const l = p.all('#front footer a').map((a) => a.href);
+  assert.ok(site.follow.length);
+  for (const x of site.follow) assert.ok(l.includes(x.url), x.url);
+  const { follow } = await import('../public/render.js');
+  assert.equal(follow({ credit: 'x' }), '');
+  assert.equal(follow({ credit: 'x', follow: [{ name: 'X', url: '' }] }), '');
+});
 test('the support line is one quiet line at the bottom, and goes away when it’s empty', async () => {
   const p = await open();
   assert.deepEqual(
@@ -816,7 +854,19 @@ test('the support line is one quiet line at the bottom, and goes away when it’
 });
 // The preview is one big file, so a forgotten import only shows up on the real site. This looks for them.
 test('every file imports what it uses', () => {
-  const files = ['core.js', 'art.js', 'render.js', 'card.js', 'store.js', 'shared.js', 'front.js', 'math.js', 'mod.js'];
+  const files = [
+    'core.js',
+    'art.js',
+    'render.js',
+    'card.js',
+    'store.js',
+    'shared.js',
+    'front.js',
+    'math.js',
+    'mod.js',
+    'explore.js',
+    'explore-core.js',
+  ];
   const names = new Map();
   const code = (f) => fs.readFileSync(here('../public/' + f), 'utf8');
   for (const f of files)
@@ -849,7 +899,7 @@ test('results the website can’t read stop the build', () => {
   fs.writeFileSync(bad, JSON.stringify(r));
   assert.throws(
     () => build('test/.bad.html', { RESULTS: bad }),
-    (e) => /reads format 4/.test(e.stderr) && /items is missing/.test(e.stderr),
+    (e) => /reads format 5/.test(e.stderr) && /items is missing/.test(e.stderr),
   );
   fs.rmSync(bad);
 });

@@ -1,7 +1,7 @@
 // What the two halves share: what math/out/results.json has to contain, and what math/out/live.js has to offer.
 // live.js is the math's own rules in one file, so the page can work out a visitor's mix without a second copy of the formula.
 // The math runs this before it saves. The website runs it before it builds. An empty list means it's fine.
-export const FORMAT = 4;
+export const FORMAT = 5;
 export const LIVE = ['answer', 'SOURCES'];
 
 const isDate = (x) => /^20\d\d-\d\d-\d\d$/.test(x);
@@ -39,16 +39,25 @@ export function checkResults(r) {
   const levels = r.levels.map((l) => l.key);
   const known = (k) => levels.includes(k);
   need(isDate(r.today), 'today isn’t a date like 2026-12-23');
-  need(isNum(r.score) && r.score >= 0 && r.score <= 100, `score is ${r.score}, not 0 to 100`);
-  need(known(r.level), `level "${r.level}" isn’t one of the levels`);
-  need(known(r.near.to) && isNum(r.near.by), 'near has no level or distance');
+  // "split" means the groups that count didn't land on the same level.
+  const word = (list) => (new Set(list.map((x) => x.level)).size > 1 ? 'split' : list[0]?.level);
+  const graded = (x) => isNum(x.score) && x.score >= 0 && x.score <= 100 && known(x.level);
+  need(known(r.level) || r.level === 'split', `level "${r.level}" isn’t one of the levels`);
+  need(r.level === word(r.meters.filter((m) => r.used.includes(m.key))), 'the level doesn’t match what the groups say');
+  need(
+    r.used.includes(r.near.key) &&
+      known(r.near.to) &&
+      (known(r.near.word) || r.near.word === 'split') &&
+      isNum(r.near.by),
+    'near has no group, level or distance',
+  );
   need(
     r.levels.every((l, i) => l.name && isNum(l.from) && (!i || l.from > r.levels[i - 1].from)),
     'levels need a name and a rising "from"',
   );
   for (const m of r.meters)
     need(
-      m.key && m.name && isNum(m.n) && (!r.used.includes(m.key) || (isNum(m.score) && m.range?.every(isNum))),
+      m.key && m.name && isNum(m.n) && (!r.used.includes(m.key) || (graded(m) && m.range?.every(isNum))),
       `meter "${m.key}" is missing a number`,
     );
   need(
@@ -59,16 +68,14 @@ export function checkResults(r) {
     r.meters.some((m) => m.key === 'people' && m.asOf),
     'the people meter needs asOf',
   );
-  for (const w of r.whatIf) need(w.label && isNum(w.score) && known(w.level), `what-if "${w.label}" is incomplete`);
-  if (r.split)
+  for (const w of r.whatIf)
     need(
-      SIDES.every((k) => isNum(r.split[k])) &&
-        Math.abs(SIDES.reduce((s, k) => s + r.split[k], 0) - 100) < 0.5 &&
-        Math.abs(r.split.yes - r.score) < 0.01,
-      'split doesn’t add up to 100, or its yes isn’t the score',
+      w.label && w.parts?.length && w.parts.every(graded) && w.level === word(w.parts),
+      `what-if "${w.label}" is incomplete`,
     );
   need(r.whatIf[0].ours, 'the first what-if has to be the real one');
-  for (const x of r.log) need(isDate(x.date) && known(x.level), 'the log has a line without a date or level');
+  for (const x of r.log)
+    need(isDate(x.date) && (known(x.level) || x.level === 'split'), 'the log has a line without a date or level');
   need(
     r.places.every((p) => p.key && p.name && isNum(p.fresh) && isNum(p.waiting)) &&
       r.picks.every((k) => r.places.some((p) => p.key === k)),
@@ -267,5 +274,26 @@ export function checkResults(r) {
         i.standing?.url && i.why && ['title', 'abstract', 'whole article'].includes(i.basis),
         `expert piece "${i.id}" doesn’t say who checked the author, why, or what was read`,
       );
+  return bad;
+}
+
+// math/out/papers.json: one line per paper, as [date, where it was posted, each AI's call], then a title, a link and a place if any AI found an answer.
+export function checkPapers(x) {
+  const bad = [];
+  const need = (ok, why) => {
+    if (!ok) bad.push(why);
+  };
+  need(
+    x?.readers?.length === 3 && Number.isInteger(x.held) && Array.isArray(x.papers) && x.papers.length > 0,
+    'papers.json needs its readers, how many were held back, and the papers',
+  );
+  const off = (x?.papers || []).filter(
+    ([date, place, code, title, url]) =>
+      !/^\d{4}-\d\d-\d\d$/.test(date) ||
+      !/^[jze]$/.test(place) ||
+      !/^[yun\-o]{3}$/.test(code) ||
+      (/[yun]/.test(code) ? !title || (url && !/^https?:\/\//.test(url)) : title),
+  );
+  need(!off.length, `${off.length} papers in papers.json are incomplete, starting with ${JSON.stringify(off[0])}`);
   return bad;
 }

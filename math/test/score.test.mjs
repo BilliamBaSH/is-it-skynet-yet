@@ -39,7 +39,7 @@ test('the level follows the five steps', () => {
   ])
     assert.equal(C.LEVELS[C.levelIndex(s)].key, k);
 });
-test('meters: window, minimum size, plain average', () => {
+test('meters: window, minimum size, a level for each group that counts', () => {
   const mk = (n, side, date) =>
     Array.from({ length: n }, (_, i) => ({ id: side + i + date, sphere: 'experts', side, date }));
   const ms = C.meters({
@@ -49,14 +49,31 @@ test('meters: window, minimum size, plain average', () => {
   });
   const s = ms.find((m) => m.key === 'experts');
   assert.deepEqual([s.n, s.score, s.counts], [10, 50, true]);
-  assert.equal(C.verdict(ms).score, (17 + 50) / 2);
+  assert.deepEqual(
+    ms.map((m) => m.level),
+    ['low', 'elevated', undefined, undefined],
+  );
+  assert.equal(C.verdict(ms).level, 'split');
   assert.deepEqual(C.verdict(ms).used, ['people', 'experts']);
   assert.equal(C.meters({ items: mk(9, 'yes', '2026-12-01'), polls, today: '2026-12-23' })[1].counts, false);
 });
+test('groups that match give the word, and groups that don’t give a split', () => {
+  const v = (...s) => C.verdict(s.map((score, i) => ({ key: 'g' + i, counts: score != null, score })));
+  assert.equal(v(17, 0).level, 'low');
+  assert.equal(v(19.9, 20).level, 'split');
+  assert.equal(v(85, 99).level, 'severe');
+  assert.equal(v(17, 0, 61).level, 'split');
+  assert.equal(v(45, null).level, 'elevated');
+  assert.deepEqual(v(17, 0).near, { key: 'g0', to: 'guarded', by: 3, way: 'up', word: 'split' });
+  assert.equal(v(19, 30).near.word, 'guarded');
+  assert.equal(v(39, 90).near.word, 'split');
+  assert.equal(v(45).near.word, 'guarded');
+  assert.deepEqual(v(null), { level: null, used: [], near: null });
+});
 test('the numbers behind Dec 24, 2026 haven’t moved', () => {
   const { out } = results({ ...raw, ...made, runs: [], hidden: [], history: [] }, '2026-12-24');
-  assert.equal(out.score.toFixed(1), '16.2');
   assert.equal(out.level, 'low');
+  assert.ok(!('score' in out));
   assert.equal(out.skills.latest.level, 'high');
   assert.deepEqual(
     out.meters.filter((m) => m.counts).map((m) => [m.key, m.yes, m.n, m.score.toFixed(1)]),
@@ -66,8 +83,16 @@ test('the numbers behind Dec 24, 2026 haven’t moved', () => {
     ],
   );
   assert.deepEqual(
-    out.whatIf.map((w) => w.score.toFixed(1)),
-    ['16.2', '20.0', '17.0', '13.2', '30.7', '23.1'],
+    out.whatIf.map((w) => [w.level, ...w.parts.map((p) => p.score.toFixed(1))].join(' ')),
+    [
+      'low 17.0 15.4',
+      'split 17.0 23.1',
+      'low 17.0',
+      'low 11.0 15.4',
+      'guarded 34.5 26.9',
+      'guarded 26.2 20.0',
+      'low 16.2',
+    ],
   );
 });
 test('a superintelligence headline only gets in the door, and counts once it’s been read', () => {
@@ -113,15 +138,15 @@ test('a superintelligence headline only gets in the door, and counts once it’s
   const unread = day(ten(null));
   assert.equal(m(unread).n, 0);
   assert.equal(unread.news.waiting.length, 10);
-  assert.equal(unread.score.toFixed(1), '16.2');
+  assert.equal(unread.level, 'low');
   assert.equal(unread.places.find((p) => p.key === 'news').waiting, 10);
   assert.equal(m(day(ten({ claude: c('yes') }))).n, 0, 'one AI isn’t enough');
   assert.equal(m(day(ten({ claude: c('yes'), astra: c('none') }))).n, 0);
   const half = day(ten({ claude: c('yes'), astra: c('no') }));
   assert.deepEqual([m(half).yes, m(half).no, m(half).counts], [5, 5, true]);
-  assert.equal(half.score.toFixed(1), ((17 + 200 / 13 + 50) / 3).toFixed(1));
+  assert.equal(half.level, 'split');
   assert.deepEqual(checkResults(half), []);
-  assert.equal(half.whatIf.find((w) => /Without the superintelligence/.test(w.label)).score.toFixed(1), '16.2');
+  assert.equal(half.whatIf.find((w) => /Without the superintelligence/.test(w.label)).level, 'low');
   assert.equal(m(day(ten({ person: c('no') }))).score, 0);
   assert.equal(m(day(ten({ person: c('no') }).slice(1))).counts, false);
 });
@@ -184,7 +209,7 @@ test('model answers are shown but never count, newest run only', () => {
   const m = out.meters.find((x) => x.key === 'models');
   assert.deepEqual([m.n, m.score, m.counts], [20, 100, false]);
   assert.deepEqual(out.used, ['people', 'experts']);
-  assert.equal(out.score, results({ ...raw, runs: [] }, '2026-12-23').out.score);
+  assert.equal(out.level, results({ ...raw, runs: [] }, '2026-12-23').out.level);
   assert.equal(out.modelRuns['made-up'].yes, 20);
   assert.deepEqual(checkResults(out), []);
 });
@@ -211,22 +236,19 @@ test('any day from here to 2028 gives results the website can read', () => {
   for (const day of ['2026-12-31', '2027-01-01', '2027-03-20', '2028-02-29'])
     assert.deepEqual(checkResults(results(raw, day).out), [], day);
 });
-test('the split averages all three answers the way the score does', () => {
-  const s = results({ ...raw, ...made, runs: [] }, '2026-12-24').out;
-  assert.equal(s.split.yes, s.score);
-  assert.ok(Math.abs(s.split.yes + s.split.unsure + s.split.no - 100) < 1e-9);
-  assert.equal(s.split.unsure.toFixed(1), ((35 + 300 / 13) / 2).toFixed(1));
-});
 test('the cutoff example really would change today’s word', () => {
+  const ex = (...s) => C.cutoffExample(s.map((score) => ({ score, counts: true })));
   for (const [s, say] of [
-    [8.5, 'second one at 8'],
-    [17, 'second one at 17'],
-    [20.5, 'second one at 21'],
-    [39, 'third one at 39'],
-    [90, 'fifth one at 91'],
+    [[17], 'second one at 17'],
+    [[17, 0], 'second one at 17'],
+    [[20.5], 'second one at 21'],
+    [[39], 'third one at 39'],
+    [[90], 'fifth one at 91'],
+    [[19, 30], 'second one at 19'],
   ])
-    assert.ok(C.cutoffExample(s).includes(say), `${s}: ${C.cutoffExample(s)}`);
-  assert.equal(C.cutoffExample(0.4), '');
+    assert.ok(ex(...s).includes(say), `${s}: ${ex(...s)}`);
+  assert.equal(ex(0.4), '');
+  assert.equal(ex(), '');
   for (const day of ['2026-12-24', '2027-03-20'])
     assert.doesNotMatch(JSON.stringify(results(raw, day).out.method), /\{cutoff\}/);
 });
@@ -265,18 +287,22 @@ test('other ways to do the math', () => {
     }));
   const d = { today: '2026-12-23', polls, items: mk('experts', 2, 3, 8) };
   const w = Object.fromEntries(whatIf(d).map((x) => [x.label, x]));
-  assert.equal(w['How we do it'].score.toFixed(1), '16.2');
+  const at = (l) => w[l].parts.map((p) => +p.score.toFixed(1));
+  assert.deepEqual(at('How we do it'), [17, 15.4]);
   assert.equal(w['How we do it'].ours, true);
-  assert.equal(w['One expert’s no was really a yes'].score.toFixed(1), ((17 + 300 / 13) / 2).toFixed(1));
-  assert.equal(w['One expert’s no was really a yes'].level, 'guarded');
-  assert.equal(w['Only the second reader’s calls'].score, w['How we do it'].score);
-  assert.equal(w['Only the poll'].score, 17);
-  assert.equal(w['“Not sure” is half a yes'].score.toFixed(1), ((36 + 350 / 13) / 2).toFixed(1));
-  assert.equal(w['“Not sure” doesn’t count at all'].score.toFixed(1), ((1700 / 62 + 20) / 2).toFixed(1));
+  assert.deepEqual(at('One expert’s no was really a yes'), [17, 23.1]);
+  assert.equal(w['One expert’s no was really a yes'].level, 'split');
+  assert.deepEqual(at('Only the second reader’s calls'), at('How we do it'));
+  assert.deepEqual(at('Only the poll'), [17]);
+  assert.deepEqual(at('The old way, with the groups averaged'), [16.2]);
+  assert.deepEqual(at('“Not sure” is half a yes'), [36, 26.9]);
+  assert.deepEqual(at('“Not sure” doesn’t count at all'), [27.4, 20]);
   assert.deepEqual(d.items.filter((i) => i.side === 'yes').length, 2);
   // with too few pieces the expert rows drop out instead of dividing by nothing
   assert.ok(
-    whatIf({ ...d, items: mk('experts', 1, 0, 2) }).every((x) => Number.isFinite(x.score) && !/expert/.test(x.label)),
+    whatIf({ ...d, items: mk('experts', 1, 0, 2) }).every(
+      (x) => x.parts.every((p) => Number.isFinite(p.score)) && !/expert/.test(x.label),
+    ),
   );
   const [a, b] = fairRange(9, 31);
   assert.ok(Math.abs(a - 16.1) < 0.2 && Math.abs(b - 46.6) < 0.2);
@@ -298,19 +324,18 @@ test('the evidence line is counted from its views and changes nothing else', () 
   });
   const all = results(flip, '2026-12-24').out;
   assert.equal(all.evidence.yes, 13);
-  assert.equal(all.score, now.score);
+  assert.deepEqual(all.meters, now.meters);
   assert.equal(all.level, now.level);
 });
 
 test('picking places changes the answer, and too little to go on gives none', () => {
   const now = results({ ...raw, ...made }, '2026-12-24').out;
   const by = (...p) => C.answer(now, p);
-  assert.equal(by('polls').score, 17);
-  assert.equal(by('experts').score.toFixed(1), '15.4');
-  assert.equal(by(...now.picks).score, now.score);
+  assert.deepEqual([by('polls').used, by('polls').level], [['people'], 'low']);
+  assert.deepEqual([by('experts').used, by('experts').level], [['experts'], 'low']);
+  assert.equal(by(...now.picks).level, now.level);
   assert.deepEqual(by(...now.picks).whatIf, now.whatIf);
-  for (const none of [by(), by('models')])
-    assert.deepEqual([none.score, none.level, none.near, none.whatIf], [null, null, null, []]);
+  for (const none of [by(), by('models')]) assert.deepEqual([none.level, none.near, none.whatIf], [null, null, []]);
   assert.deepEqual(
     by('experts').meters.map((m) => !!m.off),
     [true, false, false, false],
