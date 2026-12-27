@@ -5,6 +5,8 @@ import {
   PAIRS,
   KINDS,
   THE,
+  CROWD,
+  MOST_SAVES,
   kind,
   loneliest,
   encode,
@@ -48,7 +50,11 @@ function drawVote() {
     unsure: [`You and ${p.unsure}% of Americans.`, 'The rest don’t know either. They just say it louder.'],
   }[me.ai];
   $('react').hidden = !line;
-  if (line) $('react').innerHTML = `<p><b>${line[0]}</b> ${line[1]} ${says('people')}</p>`;
+  // Screen readers read this out each time it's drawn, so it only gets drawn when the answer changes.
+  if (line && $('react').dataset.ai !== me.ai) {
+    $('react').dataset.ai = me.ai;
+    $('react').innerHTML = `<p><b>${line[0]}</b> ${line[1]} ${says('people')}</p>`;
+  }
 }
 
 $('vote').onclick = (e) => {
@@ -66,10 +72,15 @@ const dials = [...document.querySelectorAll('.dial')];
 const start = d.dials.map((x) => x.score);
 const percent = (n) => `${+n.toFixed(1)}%`;
 
+// Each step is a whole point counted from today's number, so the last stop on each side can be a little short of the end.
+const reading = (x, i) => {
+  const n = +x.value;
+  return Math.abs(n - start[i]) < 0.05 ? start[i] : n < 1 ? 0 : n > 99 ? 100 : n;
+};
 function tryScores() {
-  const now = dials.map((x) => +x.value);
+  const now = dials.map(reading);
   const at = now.map((n) => d.levels.findLastIndex((l) => n >= l.from));
-  const today = now.every((n, i) => Math.abs(n - start[i]) < 0.05);
+  const today = now.every((n, i) => n === start[i]);
   const top = $('top');
   const say = top.querySelector('.say');
   const l = look(new Set(at).size > 1 ? 'split' : d.levels[at[0]].key);
@@ -111,24 +122,58 @@ function tryScores() {
   }
 }
 
-for (const x of dials) x.oninput = tryScores;
+for (const x of dials) {
+  // A finger that only scrolls past a slider isn't trying it. A touch counts once it moves sideways or lets go, and a scroll puts the number back.
+  let from = null;
+  let was;
+  x.oninput = () => {
+    if (from === null) tryScores();
+  };
+  x.onpointerdown = (e) => {
+    from = e.pointerType === 'mouse' ? null : e.clientX;
+    was = x.value;
+  };
+  x.onpointermove = (e) => {
+    if (from !== null && Math.abs(e.clientX - from) > 6) {
+      from = null;
+      tryScores();
+    }
+  };
+  x.onpointerup = x.onchange = () => {
+    from = null;
+    tryScores();
+  };
+  x.onpointercancel = () => {
+    from = null;
+    x.value = was;
+    tryScores();
+  };
+}
 
 // ---------- windows
 function drawWins() {
-  const s = crowd && finished ? tallyShares(crowd) : null;
-  $('wins').classList.toggle('crowd', !!s && crowd.n > 1);
+  const s = finished && crowd?.n >= CROWD ? tallyShares(crowd) : null;
+  // The numbers come in a moment after the result. Their room is there from the start, so nothing moves under a thumb.
+  $('wins').classList.toggle('crowd', !!s);
+  $('pcs').hidden = !finished;
+  $('pcs').textContent = s ? 'The number is how many visitors lit it.' : '\u00a0';
   for (const w of $('wins').children) {
     const k = w.dataset.k;
     w.setAttribute('aria-pressed', isLit(me, k));
     w.classList.toggle('maybe', k === 'ai' && me.ai === 'unsure');
     w.querySelector('.pane').style.setProperty('--p', s ? s[k].toFixed(2) : 0);
     const pc = w.querySelector('.pc');
-    pc.hidden = !(s && crowd.n > 1);
-    if (s) pc.textContent = `${Math.round(100 * s[k])}%`;
+    pc.hidden = !finished;
+    pc.textContent = s ? `${Math.round(100 * s[k])}%` : '\u00a0';
     w.disabled = finished;
   }
-  $('done').hidden = finished;
-  $('redo').hidden = !finished;
+  // A button that vanishes while it still has the focus leaves some screen readers silent, so the focus moves on first.
+  const swap = () => {
+    $('done').hidden = finished;
+    $('redo').hidden = !finished;
+  };
+  if ([$('done'), $('redo')].includes(document.activeElement)) setTimeout(swap, 100);
+  else swap();
 }
 
 $('wins').onclick = (e) => {
@@ -142,11 +187,18 @@ $('wins').onclick = (e) => {
   drawVote();
   drawWins();
 };
+// Moves the page there, and the focus too, so a keyboard or a screen reader carries on from the same spot.
+const go = (x, block) => {
+  x.focus({ preventScroll: true });
+  x.scrollIntoView({ block });
+};
 $('done').onclick = () => {
+  if (finished) return;
   me.ai ??= 'no';
   me.fresh = true;
   finished = true;
   drawVote();
+  if (rival) drawRival();
   save(true);
 };
 $('redo').onclick = () => {
@@ -156,74 +208,99 @@ $('redo').onclick = () => {
   drawVote();
   drawWins();
   drawFloor();
+  if (rival) drawRival();
+  $('wins').firstElementChild.focus({ preventScroll: true });
+  $('wins').scrollIntoView({ block: 'center' });
 };
 
+let saves = 0;
 async function save(jump) {
   drawWins();
   drawResult();
   drawFloor();
-  if (jump) $('result').scrollIntoView({ block: 'nearest' });
-  let err;
+  if (jump) go($('result'), 'nearest');
+  let note;
+  const my = ++saves;
   try {
-    await store.vote({ ai: me.ai, home: me.home, trust: me.trust }, era.id);
+    if ((await store.vote({ ai: me.ai, home: me.home, trust: me.trust }, era.id)).over)
+      note = `The counter only takes ${MOST_SAVES} saves from one person, so it still has an older answer of yours. This one stays on your device.`;
   } catch (e) {
     console.error(e);
-    err = e.full
+    note = e.full
       ? 'So many people voted today that the counter is full. Your answer is saved on this device and goes in the next time you open the page.'
       : 'Your answer is saved on this device, but the counter didn’t take it. It goes in the next time you open the page.';
+    // On a slow connection it can still go in after we've said it didn't. Then the note comes off.
+    e.later?.then(
+      () => {
+        if (my === saves) refresh();
+      },
+      () => {},
+    );
   }
   await refresh().catch(console.error);
-  if (err) drawResult(err);
+  if (note && my === saves) drawCount(note);
 }
 
 async function refresh() {
   crowd = await store.tally(era.id);
   drawWins();
-  drawResult();
+  if (d.live) drawCount();
+  else drawResult();
   drawTrust();
 }
 
 const base = d.live ? location.origin + '/' : 'https://your-site/';
-const link = () => `${base}${d.live ? `r/${kind(me)}` : ''}#${encode(me)}`;
+const link = () => `${base}${d.live ? `r/${kind(me)}/` : ''}#${encode(me)}`;
 const row = () =>
   THINGS.map((t) => (t.key === 'ai' && me.ai === 'unsure' ? '🟧' : isLit(me, t.key) ? '🟨' : '⬛')).join('');
 const shareText = () => `Who’s home? I got ${KINDS[kind(me)].name}.\n${row()}\nWhat do you get? #isitskynetyet`;
 
-function drawResult(err) {
+function drawResult() {
   if (!finished) return;
   const q = question(me);
   const k = KINDS[kind(me)];
   const n = crowd?.n || 0;
-  const lone = loneliest(me, crowd);
   const split = rival && splits(me, rival);
   let h = rival
-    ? `<h3>${split.length ? `You two split on ${esc(names(split.map((t) => THE[t.key])))}.` : 'You two agree on every window. That’s rare.'}</h3>${split.length ? `<p>They say ${sideWord[rival.ai]} on AI. You say ${sideWord[me.ai]}.</p>` : ''}`
+    ? `<h3 id="duel">${split.length ? `You two split on ${esc(names(split.map((t) => THE[t.key])))}.` : 'You two agree on every window. That’s rare.'}</h3>${rival.ai !== me.ai ? `<p>They say ${sideWord[rival.ai]} on AI. You say ${sideWord[me.ai]}.</p>` : ''}`
     : '';
-  h += `<div class="got"><div class="pic" id="pic">${toSvg(card(me, art, { site: d.live ? location.host : '' }))}</div><div><h3>${esc(q.q)}</h3>
-${lone ? `<p class="lone"><b>Your loneliest ${lone.on ? 'light' : 'dark window'} is ${esc(THE[lone.key])}.</b> Only ${Math.round(100 * lone.share)}% of ${n.toLocaleString('en-US')} visitors are with you.</p>` : ''}
-${err ? `<p class="note">${esc(err)}</p>` : ''}<div class="row"><button class="btn line" id="share">Share it</button><button class="btn line" id="savepic">Save the picture</button></div><p class="fine" id="sharemsg" aria-live="polite"></p></div></div>`;
+  h += `<div class="got"><div class="pic" id="pic">${toSvg(card(me, art, { site: d.live ? location.host : '' }))}</div><div><h3>${esc(q.q)}</h3><div class="row"><button class="btn line" id="share">Share it</button><button class="btn line" id="savepic">Save the picture</button></div><p class="fine" id="sharemsg" aria-live="polite"></p><div id="count"></div></div></div>`;
   if (!d.live)
     h += `<p class="fine only">Only in this preview:</p><div class="row"><button class="btn line small" id="pretend">${n > 1 ? 'Remove the made-up votes' : 'Show it with 400 made-up votes'}</button><button class="btn line small" id="asfriend">See what your friend sees</button></div>`;
   $('result').innerHTML = h;
   $('result').hidden = false;
   $('experts').hidden = false;
+  drawCount();
+  const tell = (t) => {
+    $('sharemsg').textContent = t;
+    $('sharemsg').scrollIntoView({ block: 'nearest' });
+  };
+  let busy = false;
   $('share').onclick = async () => {
+    if (busy) return;
+    busy = true;
     const text = `${shareText()}\n${link()}`;
     try {
       if (d.live && navigator.share) {
         const f = await file();
-        const data = {
-          text: shareText(),
-          url: link(),
-          ...(f && navigator.canShare?.({ files: [f] }) ? { files: [f] } : {}),
-        };
-        await navigator.share(data);
-      } else {
-        await navigator.clipboard.writeText(text);
-        $('sharemsg').textContent = 'Copied. Paste it wherever you like.';
+        // If the phone won't share it, there's still copying. Closing the share sheet isn't a problem to fix.
+        try {
+          await navigator.share({
+            text: shareText(),
+            url: link(),
+            ...(f && navigator.canShare?.({ files: [f] }) ? { files: [f] } : {}),
+          });
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+        }
       }
-    } catch (e) {
-      if (e.name !== 'AbortError') $('sharemsg').textContent = `Couldn’t copy it. Here it is: ${text}`;
+      await navigator.clipboard.writeText(text);
+      tell('Copied. Paste it wherever you like.');
+    } catch {
+      tell(`Couldn’t copy it. Here it is: ${text}`);
+    } finally {
+      busy = false;
     }
   };
   $('savepic').onclick = async () => {
@@ -231,17 +308,18 @@ ${err ? `<p class="note">${esc(err)}</p>` : ''}<div class="row"><button class="b
       const c = await toPicture(card(me, art, { site: d.live ? location.host : '' }));
       if (!c) throw new Error('no canvas');
       const url = c.toDataURL('image/png');
-      $('pic').innerHTML = `<img src="${url}" alt="${esc(k.name)}. ${esc(k.line)}">`;
+      $('pic').innerHTML =
+        `<img src="${url}" width="${c.width}" height="${c.height}" alt="${esc(k.name)}. ${esc(k.line)}">`;
       if (d.live) {
         const a = document.createElement('a');
         a.href = url;
         a.download = 'whos-home.png';
         a.click();
       }
-      $('sharemsg').textContent = 'It’s a picture now. Press and hold it to save it, or right-click on a computer.';
+      tell('It’s a picture now. Press and hold it to save it, or right-click on a computer.');
     } catch (e) {
       console.error(e);
-      $('sharemsg').textContent = 'Couldn’t make the picture here. A screenshot works too.';
+      tell('Couldn’t make the picture here. A screenshot works too.');
     }
   };
   if (!d.live) {
@@ -259,7 +337,7 @@ ${err ? `<p class="note">${esc(err)}</p>` : ''}<div class="row"><button class="b
       drawWins();
       drawRival();
       drawFloor();
-      $('challenge').scrollIntoView({ block: 'center' });
+      go($('challenge'), 'center');
     };
   }
 }
@@ -273,11 +351,18 @@ async function file() {
   }
 }
 
+// What the counter says comes in late, so it sits under the buttons. Drawing it leaves them alone, and a picture somebody is saving too.
+function drawCount(note) {
+  if (!finished) return;
+  const lone = loneliest(me, crowd);
+  $('count').innerHTML =
+    `${lone ? `<p class="lone"><b>Your loneliest ${lone.on ? 'light' : 'dark window'} is ${esc(THE[lone.key])}.</b> ${lone.share < 0.5 ? 'Only ' : ''}${Math.round(100 * lone.share)}% of ${crowd.n.toLocaleString('en-US')} visitors are with you.</p>` : ''}${note ? `<p class="note" role="alert">${esc(note)}</p>` : ''}`;
+}
 function drawRival() {
   const lit = THINGS.filter((t) => isLit(rival, t.key)).length;
   $('challenge').hidden = false;
   $('challenge').textContent =
-    `Somebody sent you this. They got ${KINDS[kind(rival)].name}, with ${lit} of 8 windows lit. Do yours and see where you split.`;
+    `Somebody sent you this. They got ${KINDS[kind(rival)].name}, with ${lit} of 8 windows lit. ${finished ? 'You already did yours, so here’s how you two compare.' : 'Do yours and see where you split.'}`;
 }
 
 // ---------- would you take an AI's word for it
@@ -288,7 +373,7 @@ function drawTrust() {
   if (!me.trust) return;
   const n = crowd ? crowd.tyes + crowd.tno + crowd.tunsure : 0;
   $('trustsay').textContent =
-    `${{ yes: 'Bold. It also says it loves your business idea.', no: 'Then what would it have to do?', unsure: 'You’ve got until they ask you back.' }[me.trust]}${n > 1 ? ` ${Math.round((100 * crowd.tyes) / n)}% of visitors would believe them.` : ''}`;
+    `${{ yes: 'Bold. It also says it loves your business idea.', no: 'Then what would it have to do?', unsure: 'You’ve got until they ask you back.' }[me.trust]}${n >= CROWD ? ` ${Math.round((100 * crowd.tyes) / n)}% of visitors would believe them.` : ''}`;
 }
 
 if ($('trustrow'))
@@ -334,8 +419,9 @@ ${a.who ? '' : '<button class="txt" data-act="report">Report</button>'}</div>`;
 
 async function loadFloor() {
   const got = await store.args();
+  // The file from the counter doesn't say where our own quotes come from, so that gets added back.
   floor = [
-    ...got,
+    ...got.map((g) => ({ ...g, proof: d.house.find((h) => h.id === g.id)?.proof })),
     ...d.house
       .filter((h) => !got.some((g) => g.id === h.id))
       .map((h) => ({ ...h, moved: 0, reports: 0, ghost: d.live })),
@@ -346,18 +432,30 @@ async function loadFloor() {
 $('args').onclick = async (e) => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
-  const id = b.closest('li').dataset.id;
+  const li = b.closest('li');
+  const id = li.dataset.id;
   const a = floor.find((x) => x.id === id);
+  const row = [...$('args').children].indexOf(li);
+  const moved = b.dataset.act === 'moved';
   b.disabled = true;
   try {
-    if (b.dataset.act === 'moved') {
+    if (moved) {
       await store.moved(id);
       if (d.live) a.moved++;
     } else await store.report(id, a);
+    // The list is drawn again, so say what happened and stay on the same row.
     drawFloor();
+    $('argsay').textContent = moved ? 'Counted. That one moved you.' : 'Reported. You won’t see it again.';
+    const at = $('args').children[row] || $('args').lastElementChild;
+    if (at) {
+      at.tabIndex = -1;
+      at.focus({ preventScroll: true });
+    }
   } catch (err) {
     console.error(err);
     b.textContent = 'Didn’t save. Try again later.';
+    b.disabled = false;
+    b.focus({ preventScroll: true });
   }
 };
 $('argue').onsubmit = async (e) => {
@@ -384,8 +482,10 @@ function readHash() {
   if (r) {
     rival = r;
     drawRival();
-    if (finished) drawResult();
-    $('challenge').scrollIntoView({ block: 'center' });
+    if (finished) {
+      drawResult();
+      go($('result'), 'start');
+    } else go($('challenge'), 'center');
   }
 }
 

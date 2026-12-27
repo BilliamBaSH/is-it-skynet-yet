@@ -3,3 +3,6 @@
 *.css text eol=lf
 *.png binary
 *.woff2 binary
+
+# Written by npm run math, so GitHub folds its changes away.
+math/out/* linguist-generated

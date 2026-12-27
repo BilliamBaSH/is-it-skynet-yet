@@ -48,17 +48,18 @@
 
 <div class="part" id="ask">
 <h3 id="askq">{{QUESTION}}</h3>
-<div class="row" id="vote"><button class="btn" data-ai="yes" aria-pressed="false">Yes</button><button class="btn" data-ai="no" aria-pressed="false">No</button><button class="btn" data-ai="unsure" aria-pressed="false">No idea</button></div>
+<div class="row" id="vote" role="group" aria-labelledby="askq"><button class="btn" data-ai="yes" aria-pressed="false">Yes</button><button class="btn" data-ai="no" aria-pressed="false">No</button><button class="btn" data-ai="unsure" aria-pressed="false">No idea</button></div>
 <div id="react" aria-live="polite" hidden></div>
 </div>
 
 <div class="part" id="home">
 <h3>Who’s home?</h3>
 <p>Tap the window of everyone you think is conscious. Leave the rest dark.</p>
-<p class="note" id="challenge" hidden></p>
-<div class="wins" id="wins">{{BUILDING}}</div>
+<p class="note" id="challenge" role="group" aria-labelledby="challenge" tabindex="-1" hidden></p>
+<div class="wins" id="wins" role="group" aria-label="Who’s home?">{{BUILDING}}</div>
+<p class="fine" id="pcs" hidden></p>
 <div class="row"><button class="btn lit" id="done">That’s everybody</button><button class="btn line" id="redo" hidden>Change my answers</button></div>
-<div id="result" hidden aria-live="polite"></div>
+<div id="result" hidden tabindex="-1" role="group" aria-labelledby="duel pic"></div>
 <div id="experts" hidden>{{EXPERTS}}</div>
 </div>
 
@@ -71,20 +72,21 @@
 <details class="fold" id="floor">
 <summary><h3>Change somebody’s mind</h3></summary>
 <p>Nobody can reply, so there aren’t any pile-ons. The only score is how many people on the other side you moved.</p>
+<p class="fine" id="argsay" aria-live="polite"></p>
 <ul class="args" id="args">{{ARGS}}</ul>
 <p class="fine" id="votefirst">Want to add one? Finish Who’s home first, so the page knows which side you’re on.</p>
 <details id="add" hidden><summary>Add your own</summary>
 <form class="argue" id="argue">
 <label for="argtext"><h4 id="argq"></h4></label>
 <textarea id="argtext" maxlength="240" placeholder="Make your case in 240 characters"></textarea>
-<div class="foot"><span class="fine" id="argmsg">Nothing goes up until it’s approved. No links.</span><button class="btn lit" type="submit">Put it on the floor</button></div>
+<div class="foot"><span class="fine" id="argmsg" aria-live="polite">Nothing goes up until it’s approved. No links.</span><button class="btn lit" type="submit">Put it on the floor</button></div>
 </form>
 </details>
 </details>
 </section>
 </main>
 <footer>
-<p>A student project by {{CREDIT}}, built with two AIs, Claude and Astra. <a href="{{MATH:team}}">Here’s who did what</a>. No expert has checked it, so <a href="{{MATH:wrong}}">tell me what’s wrong</a>.</p>
+<p>A student project by {{CREDIT}}, built with two AIs, Claude and Astra. <a href="{{MATH:team}}">Here’s who did what</a>{{CODE}}. No expert has checked it, so <a href="{{MATH:wrong}}">tell me what’s wrong</a>.</p>
 {{FOLLOW}}
 {{SUPPORT}}
 <p class="fine">Updated {{DATE}}. {{STORE}}</p>

@@ -158,11 +158,22 @@ legend {
   flex-wrap: wrap;
   gap: 6px;
 }
+.opts:empty {
+  min-height: 44px;
+}
+#say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .opts input {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
+  scroll-margin: 60px;
 }
 .opts label {
   min-height: 44px;
@@ -345,23 +356,27 @@ section > p:not(.fine) {
   padding: 4px 14px 0;
   font-size: 17px;
 }
+#q::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
 #list li {
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
   max-width: 860px;
+  overflow-wrap: anywhere;
 }
 #list a,
 #list strong {
   font-weight: 700;
-  overflow-wrap: anywhere;
 }
 .said {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  margin-top: 5px;
+  line-height: 1.8;
 }
 .said span {
+  display: inline-block;
+  margin-right: 2px;
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
@@ -387,6 +402,9 @@ section > p:not(.fine) {
   display: none !important;
 }
 @media (max-width: 600px) {
+  .picks fieldset {
+    flex: 1 0 100%;
+  }
   .opts label {
     padding-inline: 11px;
   }
@@ -404,5 +422,23 @@ section > p:not(.fine) {
   }
   .cols b {
     font-size: 14px;
+  }
+}
+/* Windows contrast themes drop every background color, and that's all the charts and the picked buttons are made of. */
+@media (forced-colors: active) {
+  .bar i,
+  .key i,
+  .cols u,
+  .said span {
+    forced-color-adjust: none;
+  }
+  .key i,
+  .cols u {
+    outline: 1px solid CanvasText;
+  }
+  .opts input:checked + label {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText !important;
   }
 }

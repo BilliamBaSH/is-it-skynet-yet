@@ -85,15 +85,16 @@ When a limit runs out, the page keeps working and says the counter is full. Vote
 
 | File | What it holds |
 |---|---|
-| `front.html`, `math.html` | The two pages' layout and fixed text |
+| `front.html`, `math.html`, `explore.html` | The three pages' layout and fixed text |
 | `parts.mjs` | The tabs, the facts, the panel, the proof and the shares |
 | `build.mjs` | Puts pages, results and pictures together |
 | `quotes.json` | The three opening quotes in the arguments |
 | `proof.json`, `public/proof/` | A picture, table or short quote for every claim, with its source, date and link |
-| `site.json` | Your address, credit line, your own pages, support links and Firebase settings |
-| `public/core.js` | The word and color for each level, the windows, the 14 results, the rules for arguments |
+| `site.json` | Your address, credit line, public code, your own pages, support links and Firebase settings |
+| `public/core.js` | The word and color for each level, the windows, the 13 results, the rules for arguments |
 | `public/render.js` | Draws the parts of the math page |
 | `public/front.js`, `math.js` | What happens when somebody taps |
+| `public/explore.js`, `explore-core.js`, `explore.css` | The explore page |
 | `public/card.js` | The result picture people send |
 | `public/og/` | The pictures a chat shows next to a link |
 | `public/store.js` | Saves votes and arguments, on the device or in Firestore |
@@ -101,6 +102,6 @@ When a limit runs out, the page keeps working and says the counter is full. Vote
 | `crowd.mjs` | Copies the votes into a file for visitors to read |
 | `firestore.rules` | Who can write what |
 
-`npm run test:rules` checks the rules on a Firestore emulator. It needs the Firebase tool and Java 25 (or firebase-tools 14, which takes Java 21).
+`npm run test:rules` checks the rules on a Firestore emulator. It needs the Firebase tool and Java 25 (or firebase-tools 14, which takes Java 21). Merging a change to the rules doesn't send it to Firebase. Run `firebase deploy --only firestore` from the `site` folder for that.
 
 Overpass is used under the SIL Open Font License, in `public/fonts/OFL.txt`.

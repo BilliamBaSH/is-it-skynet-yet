@@ -40,7 +40,7 @@ The rest is under [Check our math](https://is-it-skynet-yet.pages.dev/math.html)
 
 [`dataset/`](dataset/README.md) lists 10,770 papers, preprints, books and chapters from 2018 to 2026 that mention AI and consciousness, with what each AI called the close matches. Many aren't really about it, and [the guide](dataset/README.md) says how many are likely to be. None of this counts toward the big word.
 
-You can also [explore them on the site](https://is-it-skynet-yet.pages.dev/explore), by date, by where they were posted and by which AI read them. 156 are left out of that page for now. They're also expert or superintelligence pieces, and a person is still reading some of those without seeing what the AIs said.
+You can also [explore them on the site](https://is-it-skynet-yet.pages.dev/explore), by date, by where they were posted and by which AI read them. 160 are left out of that page for now. They're also expert or superintelligence pieces, and a person is still reading some of those without seeing what the AIs said.
 
 ## How it's put together
 

@@ -13,7 +13,7 @@ auth.onAuthStateChanged(au, async (u) => {
     $('who').textContent = 'Sign in with the Google account you use for this.';
     $('bar').innerHTML = '<button class="btn ink" id="in">Sign in with Google</button>';
     $('in').onclick = () =>
-      auth.signInWithPopup(au, new auth.GoogleAuthProvider()).catch((e) => {
+      auth.signInWithPopup(au, new auth.GoogleAuthProvider(), auth.browserPopupRedirectResolver).catch((e) => {
         $('who').textContent = `Sign-in didn’t work: ${e.code}`;
       });
     return;
@@ -26,6 +26,16 @@ auth.onAuthStateChanged(au, async (u) => {
   }
   draw();
 });
+
+// Puts up exactly the words that were on this screen. If they've changed since, nothing goes up and the new ones come back.
+// "cleared" means three reports can't take it down again, so only something that was already reported down gets that.
+const putUp = (ref, { text, side, status }) =>
+  fs.runTransaction(db, async (t) => {
+    const now = (await t.get(ref)).data();
+    if (!now) throw Object.assign(new Error('gone'), { code: 'it’s not there anymore' });
+    if (now.text !== text || now.side !== side) return now;
+    t.update(ref, { status: 'live', ...(status === 'held' ? { cleared: true } : {}) });
+  });
 
 async function draw() {
   const get = async (s) =>
@@ -49,6 +59,7 @@ async function draw() {
     `${pending.length} waiting, ${held.length} taken down by reports. The floor is ${open ? 'open' : 'closed'}.`;
   $('bar').innerHTML =
     `<button class="btn line" data-do="floor">${open ? 'Close the floor' : 'Open the floor'}</button>${seeded.exists() ? '' : '<button class="btn ink" data-do="seed">Put the opening quotes up</button>'}`;
+  const read = Object.fromEntries([...held, ...pending].map((x) => [x.id, x.data()]));
   $('list').innerHTML =
     [...held, ...pending]
       .map((x) => {
@@ -64,7 +75,20 @@ async function draw() {
     const id = b.closest('li')?.dataset.id;
     const ref = id && fs.doc(db, 'args', id);
     try {
-      if (b.dataset.do === 'up') await fs.updateDoc(ref, { status: 'live', cleared: true });
+      if (b.dataset.do === 'up') {
+        const swapped = await putUp(ref, read[id]);
+        if (swapped) {
+          read[id] = swapped;
+          const li = b.closest('li');
+          const side = li.querySelector('.chip');
+          li.querySelector('p').textContent = swapped.text;
+          side.textContent = swapped.side;
+          side.className = `chip ${swapped.side}`;
+          b.disabled = false;
+          b.textContent = 'The words changed, so read it again. Then put it up';
+          return;
+        }
+      }
       if (b.dataset.do === 'no') await fs.updateDoc(ref, { status: 'down' });
       if (b.dataset.do === 'floor') await fs.setDoc(fs.doc(db, 'config', 'site'), { open: !open });
       if (b.dataset.do === 'seed')

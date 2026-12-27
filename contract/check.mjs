@@ -117,6 +117,12 @@ export function checkResults(r) {
     s.points?.length && s.points.every((p) => isDate(p.date) && isNum(p.min) && p.name),
     'skills.points is incomplete',
   );
+  need(
+    s.points.every((p, i) => !i || (p.date > s.points[i - 1].date && p.min > s.points[i - 1].min)) &&
+      s.points.at(-1).name === s.latest?.name &&
+      s.points.at(-1).min === s.latest.min,
+    'skills.points has to climb up to skills.latest, because the page calls each one the best so far',
+  );
   need(s.steps?.length === levels.length, 'skills.steps needs one step per level');
   need(!s.pace || ['months', 'low', 'high'].every((k) => isNum(s.pace[k])), 'skills.pace is incomplete');
   for (const x of [s.latest, ...(s.latest?.alts || [])])

@@ -30,9 +30,11 @@ test('the stretches of time line up with the calendar and leave no gaps', () => 
   }
 });
 test('picking changes the number, the chart and the list, and titles can’t add markup', async () => {
+  // A year on with nothing new. The papers still count from the day they were gathered, and the newest poll still shows.
   const now = JSON.parse(read('../../math/out/results.json'));
   const data = JSON.stringify({
-    today: '2026-12-27',
+    today: '2027-12-27',
+    gathered: '2026-12-27',
     windows: now.windows,
     poll: now.polls.main,
     second: now.polls.second,
@@ -79,6 +81,7 @@ test('picking changes the number, the chart and the list, and titles can’t add
     assert.ok($('listbox').hidden);
     const x = now.windows.at(-1);
     assert.match(txt('result'), new RegExp(`of ${x.yes + x.no + x.unsure} expert pieces`));
+    set('span-90');
     set('who-people');
     assert.match(txt('result'), new RegExp(`^${Math.round(now.polls.main.waves.at(-1).yes)}%of US adults`));
   } finally {

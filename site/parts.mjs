@@ -66,7 +66,7 @@ ${used
     (
       m,
     ) => `<div class="group" data-k="${m.key}"><p class="score"><b>${one(m.score)}%</b> <span>${who[m.key](m)}</span> ${flag(level(d, m.level))}</p>
-<input type="range" class="dial" min="0" max="100" step="0.1" value="${m.score.toFixed(1)}" autocomplete="off" aria-label="Try another number for ${name[m.key].replace(/^The/, 'the')}"></div>`,
+<input type="range" class="dial" max="100" value="${m.score.toFixed(1)}" autocomplete="off" aria-label="Try another number for ${name[m.key].replace(/^The/, 'the')}"></div>`,
   )
   .join('\n')}
 <ol class="ticks" aria-hidden="true">${[...d.levels.map((l) => l.from), 100].map((x) => `<li data-n="${x}" style="left:${x}%"></li>`).join('')}</ol>
@@ -114,21 +114,21 @@ export function proofs(d, shots, to) {
       claim: evidenceShort(d),
       note: `One study took ${e.of} views of what makes something conscious and checked ${e.about} against each. ${e.yes} came out more likely, ${e.no} less.`,
       shots: get('dcm-b', 'dcm-c'),
-      but: 'Nobody has run it on today’s AI yet.',
+      but: 'It’s about 2024’s AI. A version for newer ones is planned, but Claude hasn’t found one yet.',
       more: to('evidence'),
     },
     people: {
       claim: p.no == null ? `${p.yes}% say yes` : `${p.yes}% yes, ${p.no}% no, ${p.unsure}% not sure`,
       note: `${p.n.toLocaleString('en-US')} US adults were asked if any AI today is “sentient.” That’s close to “conscious,” not the same.`,
       shots: get('aims2026', 'digitalminds', 'aims2026-sample'),
-      but: 'Two places say 17%. The split between no and not sure is only in the institute’s own chart. Claude worked out 2025 from its survey files.',
+      but: 'The institute says 17%, and a newsletter repeats it. The split between no and not sure is only in the institute’s own chart. Claude worked out 2025 from its survey files.',
       more: to('proofs'),
     },
     experts: {
       claim: m.experts.counts
         ? `${Math.round(m.experts.score)}% of ${m.experts.n} expert pieces say yes`
         : `${some(m.experts.n)} so far, and it takes ${d.rule.minItems}`,
-      note: `Free papers and essays from the last ${d.rule.windowDays} days, by people who study minds, brains or AI. Each person counts once. ${m.experts.n ? `${readBy(d)} ` : ''}${lean(m.experts)}`,
+      note: `Free papers and essays from the last ${d.rule.windowDays} days, by people with at least one earlier paper on brains, minds or AI, or a university or lab job in one of those. Each person counts once. ${m.experts.n ? `${readBy(d)} ` : ''}${lean(m.experts)}`,
       shots: [],
       list: 'experts',
       but: m.experts.n
@@ -139,7 +139,7 @@ export function proofs(d, shots, to) {
     },
     job: {
       claim: `${Math.round(d.skills.latest.min / 60)} hours, about half the time`,
-      note: `METR times people on a job, then sees how long a job the best AI can finish. Today that’s ${d.skills.latest.name}. The real number could be anywhere from ${Math.round(d.skills.latest.low / 60)} to ${Math.round(d.skills.latest.high / 60).toLocaleString('en-US')} hours.`,
+      note: `METR works out how long a job takes a person, then sees how long a job each AI can finish. ${d.skills.latest.name} is the best one it’s tested. METR timed people on most of its older jobs, but the times for most of the newest ones are estimates. The real number could be anywhere from ${Math.round(d.skills.latest.low / 60)} to ${Math.round(d.skills.latest.high / 60).toLocaleString('en-US')} hours.`,
       shots: get('metr', 'metr-pace'),
       but: `Being good at work says nothing about being awake. ${d.skills.catch}`,
       more: to('scale'),
@@ -148,9 +148,9 @@ export function proofs(d, shots, to) {
       ? {
           data: {
             claim: `${num(d.dataset.collected)} papers that mention AI and consciousness`,
-            note: `A script asked OpenAlex and arXiv for them on ${day(d.dataset.asOf)}. Claude read a random ${d.dataset.sample} to guess how many are really about AI being conscious.`,
+            note: `A script asked OpenAlex and arXiv for them on ${day(d.dataset.asOf)}${d.dataset.added ? `, and again on ${day(d.dataset.added.asOf)}` : ''}. ${reallyAbout(d.dataset, 'are really about AI being conscious')}`,
             shots: get('dataset'),
-            but: 'No person has checked Claude’s reading.',
+            but: 'No person has checked how the AIs sorted them.',
             more: to('dataset'),
           },
         }
@@ -189,7 +189,7 @@ export function jobDial(d, to) {
   return `<div class="gauge" id="job">
 <h2 class="gh">Can it do your job?</h2>
 <p class="score"><b>${hrs(x.min)}</b> hours ${flag(level(d, x.level))}</p>
-<p class="near">That’s the size of job the best AI finishes about half the time.${s.pace ? ` It’s been doubling about every ${one(s.pace.months)} months.` : ''} <a class="says" href="${to('scale')}" data-proof="job">Says who?</a></p>
+<p class="near">That’s the size of job the best AI METR has tested finishes about half the time.${s.pace ? ` It’s been doubling about every ${one(s.pace.months)} months.` : ''} <a class="says" href="${to('scale')}" data-proof="job">Says who?</a></p>
 <div class="track" role="img" aria-label="${hrs(x.min)} hours, and it could be anywhere from ${hrs(x.low)} to ${hrs(x.high)}"><u style="left:${x.lowPlace.toFixed(1)}%;width:${(x.highPlace - x.lowPlace).toFixed(1)}%"></u><i style="left:${x.place.toFixed(1)}%"></i></div>
 <ol class="ticks" aria-hidden="true">${s.steps.map((t, i) => `<li data-n="${i ? `${hrs(t.from)} h` : '0'}" style="left:${20 * i}%"></li>`).join('')}</ol>
 <p class="fine">The gray line is how far off it could be, ${hrs(x.low)} to ${hrs(x.high)} hours.${alts.length ? ` METR also counted it other ways and got ${join(alts)}.` : ''} These are computer jobs, mostly coding. Being good at them doesn’t mean it’s awake, so it doesn’t count toward the big word.</p>
@@ -251,7 +251,7 @@ function climb(d) {
     const [x, y] = at.at(-1);
     const first = l[0];
     const last = l.at(-1);
-    return `<div><b>${name}</b><span class="plot" role="img" aria-label="${name}: ${say(first)} in ${first.date.slice(0, 4)}, ${say(last)} in ${last.date.slice(0, 4)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${at.map(([u, v]) => `${u.toFixed(1)} ${(100 - v).toFixed(1)}`).join('L')}"/></svg><i style="left:${x.toFixed(1)}%;bottom:${y.toFixed(1)}%"></i></span><p><span>${say(first)}<br>${first.date.slice(0, 4)}</span><span>${say(last)}<br>${last.date.slice(0, 4)}</span></p></div>`;
+    return `<div><b>${name}</b><span class="plot" role="img" aria-label="${name}: ${say(first)} in ${first.date.slice(0, 4)}, ${say(last)} in ${last.date.slice(0, 4)}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${at.map(([u, v]) => `${u.toFixed(1)} ${(100 - v).toFixed(1)}`).join('L')}"/></svg><i style="left:${x.toFixed(1)}%;bottom:${y.toFixed(1)}%"></i></span><p aria-hidden="true"><span>${say(first)}<br>${first.date.slice(0, 4)}</span><span>${say(last)}<br>${last.date.slice(0, 4)}</span></p></div>`;
   };
   return `<div class="climb">${strip(
     'Think AI is sentient',
@@ -312,7 +312,7 @@ export function topFacts(d, to) {
         )) +
     one(
       `${Math.round(h.plant)}%`,
-      `say plants are conscious. Only ${Math.round(h.ai)}% say AI is.`,
+      `say plants are conscious. Only ${Math.round(h.ai)}% say AI is. That’s a different poll, and it asked about “consciousness.”`,
       says('plants'),
       rows(
         [
@@ -331,12 +331,20 @@ export function topFacts(d, to) {
 // ---------- the dataset: what it is, how far the sorting has got, and the files
 const num = (n) => n.toLocaleString('en-US');
 const SHORT = { claude: 'Claude', astra: 'Astra', gemini: 'Gemini' };
+// How many are really about AI being conscious. Once every AI has read every close match, that's what they say. Before that, it's Claude's guess from a sample.
+function reallyAbout(s, are = 'are') {
+  const r = s.sorted.readers;
+  const on = r.map((x) => x.n - x.off).sort((a, b) => a - b);
+  return r.length > 1 && r.every((x) => x.n >= s.close)
+    ? `The AIs that read the ${num(s.close)} closest ones say ${num(on[0])} to ${num(on.at(-1))} of those ${are}.`
+    : `Claude read a random ${s.sample} and guesses ${num(s.onTopic[0])} to ${num(s.onTopic[1])} ${are}.`;
+}
 export function dataset(d, to, files = '', explore = '') {
   const s = d.dataset;
   if (!s) return '';
   const top = Math.max(...s.byYear.map((y) => y[1]));
   return `<div class="haul"><div><b class="n">${num(s.collected)}</b>
-<p>papers that mention AI and consciousness, ${s.byYear[0][0]} to ${s.byYear.at(-1)[0]}. Not all of them are really about it. Claude read a sample and guesses ${num(s.onTopic[0])} to ${num(s.onTopic[1])} are. <a class="says" href="${to('dataset')}" data-proof="data">Says who?</a></p>
+<p>papers that mention AI and consciousness, ${s.byYear[0][0]} to ${s.byYear.at(-1)[0]}. Not all of them are really about it. ${reallyAbout(s)} <a class="says" href="${to('dataset')}" data-proof="data">Says who?</a></p>
 <p class="who">${sortedBy(s)}</p>
 <ul class="grab"><li><a class="btn go dark" href="${files}dataset/papers.csv" download>Download the papers</a><span>All of them, with links, as a spreadsheet file</span></li>
 <li><a class="btn go line" href="${files}dataset/sorted.csv" download>Download the sorted ones</a><span>${s.sorted.done < s.close ? `${num(s.sorted.done)} of the ${num(s.close)} close matches so far` : `All ${num(s.close)} close matches`}, with what the AI called each one</span></li></ul>
@@ -369,7 +377,7 @@ ${byPlace(s)}<details class="fold"><summary><h3>The files</h3><span>Papers, summ
 <ul class="dots"><li>The sorting is a quick read of the title and a line or two of the summary, so some of it is wrong.</li>
 <li>Several of the yes ones are by people writing about an AI they built or talked to.</li>${s.gaps.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></details>
 <details class="fold"><summary><h3>How the script collected it</h3><span>${s.added ? `Two searches, on ${day(s.asOf)} and ${day(s.added.asOf)}` : `One search, on ${day(s.asOf)}`}.</span></summary>
-<p>A script asked ${join(s.sources.map((x) => src(x.url, esc(x.who))))} for papers with words like “AI consciousness” or “sentient AI” in the title or summary, then dropped the copies.${s.added ? ` On ${day(s.added.asOf)} it looked again for “${esc(s.added.phrase)}” and found ${s.added.papers} more.` : ''} ${num(s.close)} are close matches. Claude read a random ${s.sample}, and from that it guesses ${num(s.onTopic[0])} to ${num(s.onTopic[1])} are really about it.</p></details>
+<p>A script asked ${join(s.sources.map((x) => src(x.url, esc(x.who))))} for papers with words like “AI consciousness” or “sentient AI” in the title or summary, then dropped the copies.${s.added ? ` On ${day(s.added.asOf)} it looked again for “${esc(s.added.phrase)}” and found ${s.added.papers} more.` : ''} ${num(s.close)} are close matches, and those are the ones the AIs sort. Before that, Claude read a random ${s.sample} from the whole list and guessed ${num(s.onTopic[0])} to ${num(s.onTopic[1])} of the ${num(s.collected)} are really about it.</p></details>
 <details class="fold"><summary><h3>What you’re allowed to do with it</h3><span>Titles and links are free to use.</span></summary>
 <p>Titles, names, dates and links have no limits. Each summary keeps its own license, and I only share the ones that allow it. The AI labels and the match column are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, so use them for anything, as long as you credit “BilliamBaSH, Is it Skynet yet?”, link here and say if you changed them.</p></details></div>`;
 }
@@ -396,7 +404,7 @@ const ASKED = {
   chance: ['What are the chances?', 'These asked for a percent, so 1% means “almost surely not.”'],
   scale: [
     'Even a little bit?',
-    'These count anybody who gave AI more than nothing, so they come out a lot higher than a plain yes or no.',
+    'These count anybody who gave AI more than nothing, so they come out a lot higher than the polls.',
   ],
   country: ['Does it depend where you live?', 'These compared countries.'],
 };
@@ -410,7 +418,7 @@ export function surveys(d) {
   ].map((x) => Math.round(x.yes));
   return `<details class="fold" id="surveys">
 <summary><h3>Surveys other people ran</h3><span>${s.list.length} published studies. None of them count toward the big word.</span></summary>
-<p class="lead">How you ask changes the answer a lot, so these aren’t mixed in with the polls. A plain yes or no question gets ${Math.min(...plain)} to ${Math.max(...plain)} in 100 people saying yes in the newest polls. Ask if AI is conscious even a little, and it’s half or more.</p>
+<p class="lead">How you ask changes the answer a lot, so these aren’t mixed in with the polls. Ask if any AI is already conscious or sentient, and ${Math.min(...plain)} to ${Math.max(...plain)} in 100 people say yes in the newest polls, depending on the wording. Ask if AI is conscious even a little, and it’s half or more.</p>
 ${Object.entries(ASKED)
   .map(
     ([k, [t, why]]) =>
@@ -449,7 +457,7 @@ export function sortedBy(s, short) {
       ? `${join(pairs[0].who.map(name))} gave the same answer on ${num(pairs[0].agreed)} of the ${num(pairs[0].both)} they both read, or ${pct(pairs[0].agreed, pairs[0].both)}.`
       : `Here’s how often two of them gave a paper the same answer: ${pairs.map((p) => `${join(p.who.map(name))} ${pct(p.agreed, p.both)} (${num(p.agreed)} of ${num(p.both)})`).join(', ')}.`;
   const match = pairs.length
-    ? ` ${said} Most of the gap is over whether a paper is off the topic or just doesn’t say. Count those as one and ${pairs.length === 1 ? 'they match on' : 'it’s'} ${join(pairs.map((p) => pct(p.agreedOnSide, p.both)))}${pairs.length > 1 ? ', in the same order' : ''}.`
+    ? ` ${said} Most of the gap is over whether a paper is off the topic or just doesn’t say. Count those as one and ${pairs.length === 1 ? 'they match on' : 'it’s'} ${join(pairs.map((p) => pct(p.agreedOnSide, p.both)))}${pairs.length > 1 ? ', in the same order' : ''}.${pairs.every((p) => p.found) ? ` That sounds better than it is, because most papers don’t have an answer in them. Where at least one of the two found an answer, they gave the same one ${join(pairs.map((p) => pct(p.foundSame, p.found)))} of the time.` : ''}`
     : '';
   return `${short ? '' : 'A script found them. '}Claude, an AI, has sorted ${c < s.close ? `${num(c)} so far` : `all ${num(c)} close matches`}. ${others}${match} No person has checked${short ? ' any of it' : ''}.`;
 }
@@ -468,7 +476,7 @@ export function team(d, credit) {
 ${row('Scripts', '', `They search ${join(d.experts.sources.map((x) => esc(x.who)))} for expert pieces, ${s ? `search ${join(s.sources.map((x) => esc(x.who)))} for the dataset, ` : ''}look up what each expert has published before, and do the math.`)}
 ${row('Claude', 'An AI made by Anthropic', `It wrote the code and most of the words here. It reads the expert pieces and calls each one a yes, a no or a not sure${c ? `, and it’s sorted ${c < s.close ? `${num(c)} of the papers so far` : `all ${num(c)} of the closest papers`}` : ''}.`)}
 ${row('Astra', 'An AI made by OpenAI', `It reviewed the site, the math and the dataset on Dec 24, 2026. ${read.length ? `It’s also read ${join(read)}, without seeing Claude’s answers.` : 'It hasn’t sorted any pieces or papers yet. That’s its next job, to see where it disagrees with Claude.'}`)}
-${g ? row('Gemini', 'An AI made by Google', `All it does here is sort papers. It’s read ${num(g)} of them, without seeing anybody else’s answers. It doesn’t read the expert pieces, so it has no say in the big word.`) + '\n' : ''}${row('Experts', '', 'None yet. No researcher has checked this, and no person has checked how the AIs sorted things.')}</ul>`;
+${g ? row('Gemini', 'An AI made by Google', `It sorts papers. It’s read ${num(g)} of them, without seeing anybody else’s answers.${d.panel && !d.panel.madeUp ? ' It’s also one of the three AIs I asked if they’re conscious.' : ''} It doesn’t read the expert pieces, so it has no say in the big word.`) + '\n' : ''}${row('Experts', '', 'None yet. No researcher has checked this, and no person has checked how the AIs sorted things.')}</ul>`;
 }
 
 // What the experts say over longer stretches, one bar each, and the pieces behind them.
@@ -482,7 +490,7 @@ export function windowBars(d) {
 ${d.windows.map((x) => `<div class="stretch"><b>${back(x)}</b>${bar(x, `Expert pieces, ${back(x)}`)}<small>${n(x)} people: ${x.yes} yes, ${x.unsure} not sure, ${x.no} no. ${x.counts ? 'Counts toward the big word' : 'Doesn’t count toward the big word'}</small></div>`).join('')}
 <div class="key"><i class="chip yes">Yes</i><i class="chip unsure">Not sure</i><i class="chip no">No</i></div>
 <details id="older"><summary>The older pieces, all ${d.older.length} with links</summary>
-<div class="scroll"><table><tbody>${d.older.map((o) => `<tr><td>${SAY[o.side]}</td><td>${src(o.url, esc(o.text))}<br><small>${esc(o.src)}, ${day(o.date)}. ${esc(o.why)}</small></td></tr>`).join('')}</tbody></table></div><p class="fine">Each person counts once, with their latest piece, so there are more pieces here than people.</p></details></details></div>`;
+<div class="scroll"><table><thead><tr><th>Says</th><th>The piece</th></tr></thead><tbody>${d.older.map((o) => `<tr><td>${SAY[o.side]}</td><td>${src(o.url, esc(o.text))}<br><small>${esc(o.src)}, ${day(o.date)}. ${esc(o.why)}</small></td></tr>`).join('')}</tbody></table></div><p class="fine">Each person counts once, with their latest piece, so there are more pieces here than people.</p></details></details></div>`;
 }
 
 // ---------- after somebody lights their windows: what people who study this said
@@ -490,7 +498,7 @@ export function experts(d, to) {
   const m = d.polls.minds;
   const says = (k) => `<a class="says" href="${to('proofs')}" data-proof="${k}">Says who?</a>`;
   return `<h3>What the experts said</h3>
-<div class="versus"><div><p>In ${m.when}, ${m.n.toLocaleString('en-US')} ${m.who} were asked which groups have at least some conscious members. ${says('minds')}</p>
+<div class="versus"><div><p>In ${m.when}, ${m.n.toLocaleString('en-US')} ${m.who} answered a question about which groups have at least some conscious members. ${says('minds')}</p>
 ${rows(
   m.vals.map(([k, v]) => [k, v, k.startsWith('AI')]),
   100,

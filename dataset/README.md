@@ -2,26 +2,29 @@
 
 A list of 10,770 papers, preprints, books and chapters whose title or summary talks about AI and consciousness. It's a student project by BilliamBaSH, made for "Is it Skynet yet?" (https://is-it-skynet-yet.pages.dev). No researcher has checked it.
 
-**Who did what:** I'm BilliamBaSH, and "I" in here is me. Scripts collected the papers and wrote the files. Claude, an AI made by Anthropic, wrote the scripts and most of this guide, and it sorted the papers. Astra, an AI made by OpenAI, reviewed the dataset on Dec 24, 2026. It sorted the papers too, and so did Gemini, an AI made by Google. Each one has its own column in `sorted.csv`. All Gemini does here is sort papers.
+**Who did what:** I'm BilliamBaSH, and "I" in here is me. Scripts collected the papers and wrote the files. Claude, an AI made by Anthropic, wrote the scripts and most of this guide, and it sorted the papers. Astra, an AI made by OpenAI, reviewed the dataset on Dec 24, 2026. It sorted the papers too, and so did Gemini, an AI made by Google. Each one has its own column in `sorted.csv`. Sorting is all Gemini did for this list.
 
 **Version:** the papers were collected on 2026-12-24. A second search on 2026-12-25 added 21 that never say "conscious" or "sentient," only "subjective experience," and moved 17 from loose to close. All three AIs have sorted all 4,562 close matches.
 
 ## Read this first
 
-**This is a list of papers that use the words. It isn't a list of papers that say AI is conscious, and many aren't about that at all.** Claude, an AI, read a random 200 to see how good the match is:
+**This is a list of papers that use the words. It isn't a list of papers that say AI is conscious, and many aren't about that at all.** The script calls each one `close` or `loose`, going by how well the words match. Three AIs read the title and a line or two of every `close` one, and they don't agree on how many are really about AI being conscious:
 
-| `match` | Papers | Really about AI consciousness, in that sample | So in the whole file, probably |
-|---|---|---|---|
-| `close` | 4,562 | 77 of 150 | 2,000 to 2,700 |
-| `loose` | 6,208 | 4 of 50 | 200 to 1,200 |
+| Of the 4,562 `close` ones | Really about it | Not about it |
+|---|---|---|
+| Claude says | 3,248 | 1,314 |
+| Astra says | 1,821 | 2,741 |
+| Gemini says | 1,613 | 2,949 |
 
-The sample is from before the second search. It read mostly from titles and short extracts. Then it read 45 of the 200 again in full and changed 3 of them. No person has checked it, so treat the last column as a rough guess.
+No AI has sorted the 6,208 `loose` ones. Before the second search and the full sort, Claude read a random 200 to see how good the match is. 77 of the 150 `close` ones were really about AI being conscious, and 4 of the 50 `loose` ones, so probably 200 to 1,200 of all the `loose` ones are. It read mostly from titles and short extracts, then read 45 of the 200 again in full and changed 3 of them. No person has checked any of this, so treat it as a rough guess.
+
+**Some of these aren't papers.** 322 of them are datasets, software, peer reviews or plans for a study. The `type` column says which.
 
 ## The files
 
 - **`papers.csv`** has one row for each paper.
 - **`abstracts.csv`** has the summaries I'm allowed to share, 5,504 of them. Join it to `papers.csv` by `id`.
-- **`sorted.csv`** has the close matches an AI has read so far, and what it called each one.
+- **`sorted.csv`** has the close matches, and what each AI called them.
 
 They all open in Excel and Google Sheets. They're UTF-8.
 
@@ -44,7 +47,7 @@ They all open in Excel and Google Sheets. They're UTF-8.
 
 ## How the papers are sorted
 
-`sorted.csv` has `id`, `date`, `title` and `link`, then a column for each AI: `claude` is Claude Opus 5.6, made by Anthropic, `astra` is GPT-6.3 Astra, made by OpenAI, and `gemini` is Gemini Helium on high, made by Google. Each one got the same rules and never saw the others' answers. If it says `not read`, that AI hasn't gotten to it.
+`sorted.csv` has `id`, `date`, `title` and `link`, then a column for each AI: `claude` is Claude Opus 5.6, made by Anthropic, `astra` is GPT-6.3 Astra, made by OpenAI, and `gemini` is Gemini Helium on high, made by Google. Each one got the same rules and never saw the others' answers. If it says `not read`, that AI hasn't gotten to it yet. Right now none of them say that.
 
 | Label | When |
 |---|---|
@@ -56,7 +59,7 @@ They all open in Excel and Google Sheets. They're UTF-8.
 
 - **It's a quick read.** They go by the title and up to two sentences of the summary, not the paper. They miss answers that are deeper in, and some calls are wrong.
 - **No person has checked any of it.** A label is an AI's guess about a paper, not what the author told us.
-- **The order is random,** so the part that's done is a fair sample of the close matches.
+- **They agree less than it looks.** Count `none` and `off` as one, and two of them gave the same label 91 to 95% of the time. But that's mostly both of them finding no answer. Where at least one of the two found an answer, they gave the same one 40 to 72% of the time.
 - **Anybody can upload a paper.** Several of the yes papers are by people writing about an AI they built or talked to, and most of these were never reviewed. So don't read the count as what scientists think.
 - **It doesn't feed the site's score.** That only uses the expert pieces.
 

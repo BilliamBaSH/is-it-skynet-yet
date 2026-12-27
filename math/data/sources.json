@@ -9,7 +9,7 @@
    "note": ""
   },
   {
-   "what": "The 2026 poll’s 17%, a second place",
+   "what": "The 2026 poll’s 17%, repeated by a newsletter",
    "who": "Digital Minds Newsletter",
    "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
    "link": "opened",
@@ -86,18 +86,18 @@
    "note": "Jan 2026, about 2024’s AI. The score for each view is only in a chart, so Claude read which way each one went from the text."
   },
   {
-   "what": "What AI can do, latest",
+   "what": "What AI can do, GPT-4o to GPT-6",
    "who": "METR, November 2026 update",
    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
    "link": "opened",
    "note": ""
   },
   {
-   "what": "What AI can do, 2022 to early 2026",
-   "who": "METR’s results, listed on Wikipedia",
-   "url": "https://en.wikipedia.org/wiki/METR",
+   "what": "What AI can do, GPT-3.5 and GPT-4",
+   "who": "METR, results from its older tests",
+   "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
    "link": "opened",
-   "note": ""
+   "note": "METR fixed a mistake in its numbers on Mar 3, 2026. These are from after that."
   },
   {
    "what": "Press articles a year",
@@ -105,13 +105,6 @@
    "url": "https://isaiconsciousyet.com/timeline",
    "link": "opened",
    "note": "Their count. Nobody here recounted it."
-  },
-  {
-   "what": "OpenAI’s rules for its models",
-   "who": "Digital Minds newsletter",
-   "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
-   "link": "opened",
-   "note": "Secondhand, so it says “reportedly.”"
   },
   {
    "what": "The color chart",
@@ -133,6 +126,20 @@
    "url": "https://en.wikipedia.org/wiki/GPT-4",
    "link": "opened",
    "note": ""
+  },
+  {
+   "what": "Launch days for Claude 3, GPT-4o, Claude 3.7 and Claude 4.5",
+   "who": "METR, results from its older tests",
+   "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+   "link": "opened",
+   "note": "METR lists the day each one came out."
+  },
+  {
+   "what": "Launch day, Claude Opus 5",
+   "who": "METR, November 2026 update",
+   "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "link": "opened",
+   "note": "It’s in the file behind the chart of job sizes by release date."
   },
   {
    "what": "Launch day, GPT-5",

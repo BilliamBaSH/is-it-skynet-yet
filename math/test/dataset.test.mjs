@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { rows, merge, sorted, progress, placeOf } from '../dataset.mjs';
 import { isSurvey } from '../surveys.mjs';
 import { windows } from '../build.mjs';
+import { explorer } from '../explorer.mjs';
 
 test('one bad label stops the whole batch, and each AI keeps its own column', () => {
   const ids = new Set(['W1', 'W2']);
@@ -39,7 +40,9 @@ test('one bad label stops the whole batch, and each AI keeps its own column', ()
       ['astra', 1, 0, 1],
     ],
   );
-  assert.deepEqual(p.pairs, [{ who: ['claude', 'astra'], both: 1, agreed: 0, agreedOnSide: 0 }]);
+  assert.deepEqual(p.pairs, [
+    { who: ['claude', 'astra'], both: 1, agreed: 0, agreedOnSide: 0, found: 1, foundSame: 0 },
+  ]);
   assert.equal(p.all, undefined);
   const q = progress({
     W1: { claude: 'none', astra: 'off' },
@@ -99,6 +102,39 @@ test('answers are split by where the paper was posted, and every paper lands in 
       ['other', 0, 0],
     ],
   );
+});
+test('the explore page leaves out what a person is still reading blind, and papers with one of those titles inside their own', () => {
+  const paper = (id, title, more) => ({
+    id,
+    title,
+    date: '2026-01-02',
+    where: 'Zenodo',
+    type: 'preprint',
+    link: `https://a.example/${id}`,
+    ...more,
+  });
+  const long = 'A made-up title that’s long enough to match';
+  const papers = [
+    paper('P1', 'By its ID'),
+    paper('P2', 'BY ITS TITLE'),
+    paper('P3', 'By its link', { link: 'http://www.b.example/x/' }),
+    paper('P4', 'By its DOI', { doi: '10.1/ABC' }),
+    paper('P5', `Review of ${long}`),
+    paper('P6', 'Review of a short one'),
+    paper('P7', 'Not read by everybody'),
+  ];
+  const said = { claude: 'yes', astra: 'none', gemini: 'off' };
+  const labels = Object.fromEntries(papers.map((p) => [p.id, p.id === 'P7' ? { claude: 'yes' } : said]));
+  const x = explorer(papers, labels, [
+    { id: 'P1', title: 'a' },
+    { id: 'N2', title: 'By its title' },
+    { id: 'N3', title: 'c', url: 'https://b.example/x' },
+    { id: 'N4', title: 'd', url: 'https://doi.org/10.1/abc' },
+    { id: 'N5', title: long.toUpperCase() },
+    { id: 'N6', title: 'A short one' },
+  ]);
+  assert.equal(x.held, 5);
+  assert.deepEqual(x.papers, [['2026-01-02', 'z', 'y-o', 'Review of a short one', 'https://a.example/P6', 'Zenodo']]);
 });
 test('the survey search keeps surveys about AI being conscious and drops the rest', () => {
   assert.ok(isSurvey('Do people think ChatGPT is conscious?', 'We asked 1,736 participants what they believe.'));

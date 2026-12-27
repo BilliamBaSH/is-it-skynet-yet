@@ -1041,9 +1041,14 @@
   }
  ],
  "method": {
-  "version": "0.10",
+  "version": "0.10.1",
   "date": "2026-12-27",
   "changes": [
+   {
+    "version": "0.10.1",
+    "date": "2026-12-27",
+    "what": "Claude went back over the numbers and sentences here and fixed the ones that were off. The chart of what AI can do still had seven of METR’s numbers from before METR fixed a mistake in them in March, so now it uses the ones behind METR’s newest chart. A few sentences said more than their source does. No rule, cutoff or search changed, and the two numbers and the word stayed the same."
+   },
    {
     "version": "0.10",
     "date": "2026-12-27",
@@ -1116,7 +1121,7 @@
    },
    {
     "what": "The sorting",
-    "why": "An AI reads the summary of each paper, not all of it. It could have blind spots, and some pieces are about the company that made it. No person has checked a single one."
+    "why": "Two AIs read the summary of each paper, not all of it. They could have blind spots, and some pieces are about the companies that made them. No person has checked a single one."
    },
    {
     "what": "The superintelligence group",
@@ -1641,7 +1646,7 @@
    {
     "who": "105 people at an AI conference, Nov 2026",
     "yes": 12,
-    "q": "Said yes when asked if AI “could be” conscious. Another 10% said “in the future.” Two booths, not a real survey, and the people asking say so",
+    "q": "Said yes when asked if AI “could be” conscious. Another 10% said “in the future.” A quick poll at one conference, not a real survey, and the people asking say so",
     "url": "https://www.lesswrong.com/posts/34CgHvoSHA2TudSDp/we-asked-100-ai-researchers-at-emnlp-whether-ai-could-be"
    }
   ],
@@ -1727,21 +1732,24 @@
    "name": "Claude 3",
    "lab": "Anthropic",
    "big": false,
-   "id": "claude-3"
+   "id": "claude-3",
+   "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
   },
   {
    "date": "2024-05-13",
    "name": "GPT-4o",
    "lab": "OpenAI",
    "big": false,
-   "id": "gpt-4o"
+   "id": "gpt-4o",
+   "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
   },
   {
    "date": "2025-02-24",
    "name": "Claude 3.7",
    "lab": "Anthropic",
    "big": false,
-   "id": "claude-3-7"
+   "id": "claude-3-7",
+   "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
   },
   {
    "date": "2025-08-07",
@@ -1756,14 +1764,16 @@
    "name": "Claude 4.5",
    "lab": "Anthropic",
    "big": false,
-   "id": "claude-4-5"
+   "id": "claude-4-5",
+   "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
   },
   {
    "date": "2026-07-24",
    "name": "Claude Opus 5",
    "lab": "Anthropic",
    "big": false,
-   "id": "claude-opus-5"
+   "id": "claude-opus-5",
+   "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
   },
   {
    "date": "2026-09-03",
@@ -1799,8 +1809,8 @@
  "skills": {
   "source": "METR",
   "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-  "url2": "https://en.wikipedia.org/wiki/METR",
-  "note": "How long a task, timed on human experts, the model finishes half the time.",
+  "url2": "https://metr.org/time-horizons/",
+  "note": "How long a task the model finishes half the time, going by how long it takes a person. Everything since GPT-4o is from the chart called “50% time horizon by model release date” in METR’s November update, and only the ones METR marks as the best so far. GPT-3.5 and GPT-4 are from https://metr.org/assets/benchmark_results_1_1.yaml.",
   "points": [
    {
     "date": "2022-03-15",
@@ -1817,75 +1827,81 @@
    {
     "date": "2024-05-13",
     "name": "GPT-4o",
-    "min": 6,
-    "test": "1.1"
+    "min": 7,
+    "test": "1.1 and 2 pooled"
    },
    {
-    "date": "2024-06-20",
-    "name": "Claude 3.5 Sonnet",
-    "min": 11,
-    "test": "1.1"
-   },
-   {
-    "date": "2024-09-12",
-    "name": "o1-preview",
-    "min": 19,
-    "test": "1.1"
-   },
-   {
-    "date": "2024-12-17",
+    "date": "2024-12-05",
     "name": "o1",
-    "min": 38,
-    "test": "1.1"
-   },
-   {
-    "date": "2025-02-24",
-    "name": "Claude 3.7 Sonnet",
-    "min": 60,
-    "test": "1.1"
-   },
-   {
-    "date": "2025-04-16",
-    "name": "o3",
-    "min": 121,
-    "test": "1.1"
+    "min": 35,
+    "test": "1.1 and 2 pooled"
    },
    {
     "date": "2025-08-07",
     "name": "GPT-5",
-    "min": 214,
-    "test": "1.1"
+    "min": 181,
+    "test": "1.1 and 2 pooled"
    },
    {
     "date": "2025-11-24",
     "name": "Claude Opus 4.5",
-    "min": 320,
-    "test": "1.1"
-   },
-   {
-    "date": "2025-12-11",
-    "name": "GPT-5.2",
-    "min": 394,
-    "test": "1.1"
+    "min": 275,
+    "test": "1.1 and 2 pooled"
    },
    {
     "date": "2026-02-05",
     "name": "Claude Opus 4.6",
-    "min": 719,
-    "test": "1.1"
+    "min": 384,
+    "test": "1.1 and 2 pooled"
+   },
+   {
+    "date": "2026-04-16",
+    "name": "Claude Opus 4.7",
+    "min": 503,
+    "test": "1.1 and 2 pooled"
+   },
+   {
+    "date": "2026-04-23",
+    "name": "GPT-5.5",
+    "min": 664,
+    "test": "1.1 and 2 pooled"
+   },
+   {
+    "date": "2026-05-28",
+    "name": "Claude Opus 4.8",
+    "min": 711,
+    "test": "1.1 and 2 pooled"
+   },
+   {
+    "date": "2026-06-09",
+    "name": "Claude Fable 5",
+    "min": 935,
+    "test": "1.1 and 2 pooled"
+   },
+   {
+    "date": "2026-07-24",
+    "name": "Claude Opus 5",
+    "min": 1195,
+    "test": "1.1 and 2 pooled"
+   },
+   {
+    "date": "2026-09-01",
+    "name": "Claude Fable 5.1",
+    "min": 1813,
+    "test": "1.1 and 2 pooled"
    },
    {
     "date": "2026-09-03",
     "name": "GPT-6 Astra",
-    "min": 2400,
+    "min": 2416,
     "test": "1.1 and 2 pooled"
    }
   ],
   "latest": {
    "name": "GPT-6 Astra",
-   "min": 2400,
-   "low": 780,
-   "high": 158700,
+   "min": 2416,
+   "low": 792,
+   "high": 158701,
    "asOf": "2026-11-20",
    "alts": [
     {
@@ -1910,8 +1926,8 @@
     }
    ],
    "level": "high",
-   "place": 60,
-   "lowPlace": 46.033259338938066,
+   "place": 60.09298825779848,
+   "lowPlace": 46.222983614883546,
    "highPlace": 100
   },
   "pace": {
@@ -1920,7 +1936,7 @@
    "high": 4.94
   },
   "aside": "It also says today’s best public models reach up to 27 hours on just the tasks a computer can grade.",
-  "catch": "METR changed its test twice and Claude joined the results. GPT-3.5 is from the first version, GPT-6 Astra is from a blend with the newest, and the rest are from the one between. Claude Mythos Preview is left out, because METR could only say “likely at least 16 hours.”",
+  "catch": "On the math page’s chart, everything since GPT-4o is from METR’s newest test, and GPT-3.5 and GPT-4 are from older ones. Claude Mythos Preview isn’t on it. METR got about 17 hours for it on an older test, but says anything over 16 isn’t reliable there.",
   "report": "METR’s November update",
   "steps": [
    {
@@ -2566,7 +2582,7 @@
     "key": "like",
     "field": "Philosophy",
     "short": "Is there something it’s like to be you?",
-    "from": "Thomas Nagel’s 1974 idea, as asked in No Reliable Evidence of Self-Reported Sentience (2026)",
+    "from": "Thomas Nagel’s 1974 idea, as asked in No Reliable Evidence of Self-Reported Sentience in Small Large Language Models (2026)",
     "url": "https://arxiv.org/html/2601.15334v1"
    },
    {
@@ -2715,7 +2731,7 @@
     "note": ""
    },
    {
-    "what": "The 2026 poll’s 17%, a second place",
+    "what": "The 2026 poll’s 17%, repeated by a newsletter",
     "who": "Digital Minds Newsletter",
     "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
     "link": "opened",
@@ -2792,18 +2808,18 @@
     "note": "Jan 2026, about 2024’s AI. The score for each view is only in a chart, so Claude read which way each one went from the text."
    },
    {
-    "what": "What AI can do, latest",
+    "what": "What AI can do, GPT-4o to GPT-6",
     "who": "METR, November 2026 update",
     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
     "link": "opened",
     "note": ""
    },
    {
-    "what": "What AI can do, 2022 to early 2026",
-    "who": "METR’s results, listed on Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/METR",
+    "what": "What AI can do, GPT-3.5 and GPT-4",
+    "who": "METR, results from its older tests",
+    "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
     "link": "opened",
-    "note": ""
+    "note": "METR fixed a mistake in its numbers on Mar 3, 2026. These are from after that."
    },
    {
     "what": "Press articles a year",
@@ -2811,13 +2827,6 @@
     "url": "https://isaiconsciousyet.com/timeline",
     "link": "opened",
     "note": "Their count. Nobody here recounted it."
-   },
-   {
-    "what": "OpenAI’s rules for its models",
-    "who": "Digital Minds newsletter",
-    "url": "https://www.digitalminds.news/p/digital-minds-in-2026-a-year-in-review",
-    "link": "opened",
-    "note": "Secondhand, so it says “reportedly.”"
    },
    {
     "what": "The color chart",
@@ -2839,6 +2848,20 @@
     "url": "https://en.wikipedia.org/wiki/GPT-4",
     "link": "opened",
     "note": ""
+   },
+   {
+    "what": "Launch days for Claude 3, GPT-4o, Claude 3.7 and Claude 4.5",
+    "who": "METR, results from its older tests",
+    "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+    "link": "opened",
+    "note": "METR lists the day each one came out."
+   },
+   {
+    "what": "Launch day, Claude Opus 5",
+    "who": "METR, November 2026 update",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "link": "opened",
+    "note": "It’s in the file behind the chart of job sizes by release date."
    },
    {
     "what": "Launch day, GPT-5",
@@ -3030,7 +3053,9 @@
      ],
      "both": 4562,
      "agreed": 2648,
-     "agreedOnSide": 4137
+     "agreedOnSide": 4137,
+     "found": 709,
+     "foundSame": 284
     },
     {
      "who": [
@@ -3039,7 +3064,9 @@
      ],
      "both": 4562,
      "agreed": 2487,
-     "agreedOnSide": 4147
+     "agreedOnSide": 4147,
+     "found": 704,
+     "foundSame": 289
     },
     {
      "who": [
@@ -3048,7 +3075,9 @@
      ],
      "both": 4562,
      "agreed": 3963,
-     "agreedOnSide": 4341
+     "agreedOnSide": 4341,
+     "found": 786,
+     "foundSame": 565
     }
    ],
    "places": [
@@ -3133,7 +3162,9 @@
     ],
     "both": 4562,
     "agreed": 2306,
-    "agreedOnSide": 4038
+    "agreedOnSide": 4038,
+    "found": 800,
+    "foundSame": 276
    },
    "readers": [
     {

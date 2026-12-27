@@ -20,21 +20,24 @@
   "name": "Claude 3",
   "lab": "Anthropic",
   "big": false,
-  "id": "claude-3"
+  "id": "claude-3",
+  "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
  },
  {
   "date": "2024-05-13",
   "name": "GPT-4o",
   "lab": "OpenAI",
   "big": false,
-  "id": "gpt-4o"
+  "id": "gpt-4o",
+  "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
  },
  {
   "date": "2025-02-24",
   "name": "Claude 3.7",
   "lab": "Anthropic",
   "big": false,
-  "id": "claude-3-7"
+  "id": "claude-3-7",
+  "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
  },
  {
   "date": "2025-08-07",
@@ -49,14 +52,16 @@
   "name": "Claude 4.5",
   "lab": "Anthropic",
   "big": false,
-  "id": "claude-4-5"
+  "id": "claude-4-5",
+  "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
  },
  {
   "date": "2026-07-24",
   "name": "Claude Opus 5",
   "lab": "Anthropic",
   "big": false,
-  "id": "claude-opus-5"
+  "id": "claude-opus-5",
+  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
  },
  {
   "date": "2026-09-03",

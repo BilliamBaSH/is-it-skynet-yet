@@ -68,6 +68,15 @@ function drawYears() {
       `${t.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}${re ? `, after ${re.name}` : ''}. ${sk ? `Best task length: ${hours(sk.min)} (${sk.name}).` : 'No model measured yet.'} ${be ? `Last poll: ${be.yes}% said yes.` : 'No poll yet.'} Press: ${d.press.years[iso.slice(0, 4)] == null ? 'not counted yet for that year.' : `${d.press.years[iso.slice(0, 4)]} articles that year.`}`;
   };
   svg.onpointermove = svg.onpointerdown = (e) => at(e.clientX - svg.getBoundingClientRect().left);
+  // The same reading for a keyboard or a screen reader, one month at a time, taken on the month's last day.
+  const m = $('month');
+  const { from, t0, t1 } = span(d);
+  m.value = m.max = (d.today.slice(0, 4) - from) * 12 + +d.today.slice(5, 7) - 1;
+  m.setAttribute('aria-valuetext', 'Today');
+  m.oninput = () => {
+    at((w * (Date.UTC(from, +m.value + 1) - 432e5 - t0)) / (t1 - t0));
+    m.setAttribute('aria-valuetext', $('readout').textContent);
+  };
 }
 
 new ResizeObserver(drawYears).observe($('chart'));
@@ -103,17 +112,27 @@ $('q').oninput = (e) => {
   shown = 8;
   drawList();
 };
+// Both of these move the focus along, or a keyboard is left behind.
 $('more').onclick = () => {
+  const next = shown;
   shown += 12;
   drawList();
+  const li = $('items').children[next];
+  if (li) {
+    li.tabIndex = -1;
+    li.focus();
+  }
 };
 $('meters').onclick = (e) => {
   const m = e.target.closest('.meter');
   if (!m) return;
-  if (m.dataset.to) reveal(m.dataset.to);
-  else {
+  if (m.dataset.to) {
+    reveal(m.dataset.to);
+    $(m.dataset.to)?.querySelector('summary')?.focus({ preventScroll: true });
+  } else {
     pick('sphere', m.dataset.sphere);
     $('receipts').scrollIntoView();
+    $('hits').focus({ preventScroll: true });
   }
 };
 
