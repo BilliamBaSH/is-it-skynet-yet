@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { look } from '../public/core.js';
-import { team, sortedBy, superNews, gauge, proofs } from '../parts.mjs';
+import { team, sortedBy, superNews, gauge, proofs, dataset } from '../parts.mjs';
 
 // Builds the page three times: from today's results with the made-up panel from other-day.json, so the panel can be tested whatever
 // math/data/panel.json holds, from today's results exactly as they are, and from a made-up day where nearly every number is different.
@@ -36,6 +36,11 @@ const expertsCount = now.used.includes('experts');
 const news = now.meters.find((m) => m.key === 'news');
 const exact = (s) => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 const matches = (n) => `${n} ${n === 1 ? 'match' : 'matches'}`;
+const noPanel = () => {
+  const f = here('.no-panel.json');
+  fs.writeFileSync(f, JSON.stringify({ ...now, panel: null }));
+  return f;
+};
 const tick = () => new Promise((r) => setTimeout(r, 30));
 export async function open(hash = '', storage, html = today, setup = () => {}) {
   const errors = [];
@@ -178,6 +183,45 @@ test('each group has its own number, and dragging one is only a test', async () 
   assert.equal(p.$('#sub').hidden, false);
   assert.deepEqual(p.errors, []);
 });
+test('a finger that only scrolls past a scale changes nothing, a tap or a sideways drag does', async () => {
+  const p = await open();
+  const x = p.$('.dial');
+  const was = x.value;
+  const word = p.txt('#word');
+  const put = (v) => {
+    x.value = v;
+    x.oninput();
+  };
+  x.onpointerdown({ pointerType: 'touch', clientX: 200 });
+  put(95);
+  x.onpointermove({ clientX: 203 });
+  assert.equal(p.txt('#word'), word, 'not while it might still be a scroll');
+  x.onpointercancel();
+  assert.deepEqual([x.value, p.txt('#word'), p.$('#drill').hidden], [was, word, true]);
+  x.onpointerdown({ pointerType: 'touch', clientX: 200 });
+  put(95);
+  x.onpointerup();
+  assert.equal(p.txt('.group .score b'), '95%');
+  await p.click('#today');
+  x.onpointerdown({ pointerType: 'touch', clientX: 60 });
+  x.onpointermove({ clientX: 80 });
+  put(70);
+  assert.equal(p.txt('.group .score b'), '70%');
+  assert.deepEqual(p.errors, []);
+});
+test('one key press on a scale is one point, and both ends can be reached', async () => {
+  const p = await open();
+  const x = p.$('.dial');
+  const to = (v) => {
+    x.value = v;
+    x.oninput();
+    return p.txt('.group .score b');
+  };
+  assert.equal(x.step, '');
+  assert.equal(to(99.6), '100%');
+  assert.equal(to(0.4), '0%');
+  assert.match(x.getAttribute('aria-valuetext'), /^0%, Low\. The page says: /);
+});
 test('the second dial says what AI can do, how unsure that is, and stays out of the score', async () => {
   const p = await open();
   const t = p.txt('#job');
@@ -202,7 +246,7 @@ test('facts come first, and everything social sits in one section', async () => 
   );
   assert.match(
     p.txt('#facts'),
-    /of Americans say some AI is sentient\. It was 18% in 2021, .*17%.*36 seconds.*40 hours.*Only 9% say AI is\./,
+    /of Americans say some AI is sentient\. It was 18% in 2021, .*17%.*36 seconds.*40 hours.*Only 9% say AI is\. That’s a different poll, and it asked about “consciousness\.”/,
   );
   assert.match(
     p.txt('#facts'),
@@ -252,7 +296,7 @@ test('who’s home: light windows, get a result, share it', async () => {
   assert.equal(p.$('#experts').hidden, false);
   assert.match(
     p.txt('#experts'),
-    /In 2020, 1,092 philosophers were asked.*Adult humans ?95%.*Cats ?89%.*Newborn babies ?84%.*AI in 2020 ?3%.*your dog, cow and chicken.*Didn’t say ?AI/,
+    /In 2020, 1,092 philosophers answered.*Adult humans ?95%.*Cats ?89%.*Newborn babies ?84%.*AI in 2020 ?3%.*your dog, cow and chicken.*Didn’t say ?AI/,
   );
   await p.click('#share');
   assert.match(p.copied[0], /I got The Pond Keeper\.\n🟨🟨🟨🟨⬛🟨⬛⬛\nWhat do you get\? #isitskynetyet\n/);
@@ -282,6 +326,39 @@ test('a challenge link opens as a challenge', async () => {
   assert.ok(p.$('#yours').contains(p.$('#challenge')));
   assert.equal(p.$('#front').hidden, false);
   assert.equal((await open('#home')).$('#challenge').hidden, true);
+});
+test('a friend’s link still works after you’ve done yours', async () => {
+  const mine = {
+    ai: 'no',
+    home: { you: true, dog: true },
+    era: now.today && JSON.parse((await open()).$('#data').textContent).era.id,
+    flips: 0,
+  };
+  const p = await open('#vs-2', { vote: mine });
+  assert.match(p.txt('#challenge'), /You already did yours, so here’s how you two compare\./);
+  assert.match(p.txt('#duel'), /^You two split on yourself and the dog\./);
+  assert.equal(p.w.document.activeElement.id, 'result');
+  assert.doesNotMatch(p.txt('#result'), /They say/, 'both said no on AI, so there’s nothing to add');
+  await p.click('#redo');
+  assert.match(p.txt('#challenge'), /Do yours and see where you split\./);
+  assert.equal(p.w.document.activeElement.dataset.k, 'you');
+  assert.deepEqual(p.errors, []);
+});
+test('no percentages until there’s a crowd, and the picture stays when the numbers come in', async () => {
+  const p = await open();
+  await p.click('[data-ai=unsure]');
+  await p.click('[data-k=you]');
+  await p.click('#done');
+  assert.equal(p.$('.lone'), null);
+  assert.ok(
+    p.all('.pc').every((x) => !x.textContent.trim() && !x.hidden),
+    'their room is there from the start',
+  );
+  assert.equal(p.txt('#pcs'), '');
+  assert.equal(p.w.document.activeElement.id, 'result');
+  await p.click('#pretend');
+  assert.equal(p.txt('#pcs'), 'The number is how many visitors lit it.');
+  assert.deepEqual(p.errors, []);
 });
 test('coming back after a new release asks again and counts the flip', async () => {
   const p = await open('', { vote: { ai: 'no', home: { you: true }, era: 'gpt-6', flips: 0 } });
@@ -383,6 +460,8 @@ test('the floor: only the other side can be moved, links are refused, arguments 
   assert.equal(p.all('#args textarea').length, 0);
   await p.click(b('house_hinton'));
   assert.match(p.txt('[data-id=house_hinton]'), /Moved you ?Moved 1/);
+  assert.equal(p.txt('#argsay'), 'Counted. That one moved you.');
+  assert.equal(p.w.document.activeElement.parentNode.id, 'args');
   const say = async (t) => {
     p.$('#argtext').value = t;
     p.$('#argue').dispatchEvent(new p.w.Event('submit', { cancelable: true }));
@@ -564,7 +643,10 @@ test('the proof is a short list, and each picture opens where you tap', async ()
   await p.click('#proofx');
   const see = p.all('#math a').find((a) => a.textContent === 'See the proof');
   await p.click(see);
-  assert.match(p.txt('#proofbox'), /17% yes, 48% no.*Digital Minds Newsletter.*Two places say 17%/);
+  assert.match(
+    p.txt('#proofbox'),
+    /17% yes, 48% no.*Digital Minds Newsletter.*The institute says 17%, and a newsletter repeats it/,
+  );
   assert.equal(p.w.location.hash, '#proofs');
   assert.deepEqual(p.errors, []);
 });
@@ -616,6 +698,32 @@ test('the math page starts closed, and a link into a closed part opens it', asyn
   const q = await open('#receipts');
   assert.equal(q.$('#spheres').open, true);
   assert.deepEqual([...p.errors, ...q.errors], []);
+});
+test('every row on the math page opens something, with or without a panel', async () => {
+  for (const html of [today, build('test/.no-panel.html', { RESULTS: noPanel() })]) {
+    const p = await open('#math', undefined, html);
+    for (const m of p.all('.meter')) {
+      if (m.dataset.to) assert.ok(p.$('#' + m.dataset.to), m.dataset.to);
+      await p.click(m);
+    }
+    assert.deepEqual(p.errors, []);
+  }
+  fs.rmSync(here('.no-panel.html'));
+  fs.rmSync(here('.no-panel.json'));
+});
+test('the chart can be read with a slider too, one month at a time', async () => {
+  const p = await open('#years');
+  const m = p.$('#month');
+  const to = (v) => {
+    m.value = v;
+    m.oninput();
+    return p.txt('#readout');
+  };
+  assert.equal(m.max, m.value);
+  assert.match(to(m.max), new RegExp(`${now.today.slice(0, 4)}, after`));
+  assert.match(to(0), /^January \d{4}\. No model measured yet\. No poll yet\./);
+  assert.equal(m.getAttribute('aria-valuetext'), p.txt('#readout'));
+  assert.deepEqual(p.errors, []);
 });
 test('the math page: the shares first, then where the word comes from', async () => {
   const p = await open('#math');
@@ -761,6 +869,35 @@ test('who did what only gives an AI credit for what the data says it did', async
     exact(`all ${s.close.toLocaleString('en-US')} close matches. So have Astra and Gemini.`),
   );
 });
+test('how many papers are really on topic comes from what the AIs said, and how often they agree isn’t oversold', () => {
+  const s = now.dataset;
+  const n = (x) => x.toLocaleString('en-US');
+  const read = (some) => ({
+    dataset: {
+      ...s,
+      sorted: { ...s.sorted, readers: s.sorted.readers.map((r, i) => ({ ...r, n: i && some ? 300 : s.close })) },
+    },
+  });
+  const on = s.sorted.readers.map((r) => s.close - r.off);
+  const to = (id) => `#${id}`;
+  assert.match(
+    dataset(read(), to),
+    exact(
+      `The AIs that read the ${n(s.close)} closest ones say ${n(Math.min(...on))} to ${n(Math.max(...on))} of those are.`,
+    ),
+  );
+  assert.match(
+    dataset(read('some'), to),
+    exact(`Claude read a random ${s.sample} and guesses ${n(s.onTopic[0])} to ${n(s.onTopic[1])} are.`),
+  );
+  const [a, b, c] = s.sorted.pairs.map((p) => `${Math.round((100 * p.foundSame) / p.found)}%`);
+  assert.match(
+    sortedBy(s, true),
+    exact(`Where at least one of the two found an answer, they gave the same one ${a}, ${b} and ${c} of the time.`),
+  );
+  assert.match(team(now, 'X'), /It’s also one of the three AIs I asked if they’re conscious/);
+  assert.doesNotMatch(team({ ...now, panel: null }, 'X'), /three AIs I asked/);
+});
 test('the math page splits paper answers by where they were posted, and what it says about them is true', async () => {
   const p = await open('#dataset');
   const l = now.dataset.sorted.places;
@@ -834,6 +971,7 @@ test('my own pages are linked at the bottom, and only the ones that have an addr
   const l = p.all('#front footer a').map((a) => a.href);
   assert.ok(site.follow.length);
   for (const x of site.follow) assert.ok(l.includes(x.url), x.url);
+  assert.ok(l.includes(site.repo), 'the code');
   const { follow } = await import('../public/render.js');
   assert.equal(follow({ credit: 'x' }), '');
   assert.equal(follow({ credit: 'x', follow: [{ name: 'X', url: '' }] }), '');

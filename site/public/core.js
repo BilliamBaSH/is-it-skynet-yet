@@ -50,7 +50,7 @@ export function encode(a) {
   return 'vs-' + (bits * 3 + Math.max(0, SIDES.indexOf(a.ai))).toString(36);
 }
 export function decode(hash) {
-  const m = /^#?vs-([0-9a-z]{1,2})$/.exec(hash || '');
+  const m = /^#?vs-([0-9a-z]{1,2})(?:[&?].*)?$/.exec(hash || ''); // some apps glue their own tags onto the end of a link
   if (!m) return null;
   const n = parseInt(m[1], 36);
   if (n >= 128 * 3) return null;
@@ -68,6 +68,7 @@ export function question(a) {
   const h = a.home;
   const ai = a.ai === 'yes';
   if (!h.you) return { pair: 'you', q: 'You turned your own light off. So who tapped the screen?' };
+  if (a.ai === 'unsure') return { pair: 'ai', q: 'You left the AI’s light half on. What would settle it?' };
   if (ai && !h.bee)
     return { pair: 'bee-ai', q: 'The AI is home and the bee isn’t. What has the AI got that a bee hasn’t?' };
   if (ai) return { pair: 'ai', q: 'You’d say the AI is home. What would change your mind?' };
@@ -76,7 +77,8 @@ export function question(a) {
   if (h.chicken)
     return { pair: 'chicken-ai', q: 'The chicken made it in and the AI didn’t. What has the chicken got?' };
   if (h.cow) return { pair: 'cow-ai', q: 'The cow made it in and the AI didn’t. What has the cow got?' };
-  if (h.dog || h.baby) return { pair: 'dog-ai', q: 'What would the AI have to do to get the same light as a dog?' };
+  if (h.dog) return { pair: 'dog-ai', q: 'What would the AI have to do to get the same light as a dog?' };
+  if (h.baby) return { pair: 'ai', q: 'What would the AI have to do to get the same light as a newborn?' };
   return { pair: 'you', q: 'Only you? How did you rule out everybody else?' };
 }
 // What a visitor's lights say about them. This is the part people send each other, so each one has to work with no explaining.
@@ -105,9 +107,11 @@ export function kind(a) {
   if (a.ai === 'unsure') return 'porch';
   return h.bee ? 'bee' : h.frog ? 'frog' : h.cow || h.chicken ? 'farm' : h.dog ? 'dog' : h.baby ? 'human' : 'solo';
 }
-// The window where the fewest people agree with you. Only means something with a crowd.
+// With fewer visitors than this, a percent is only a handful of people, so the page leaves it out.
+export const CROWD = 30;
+// The window where the fewest people agree with you.
 export function loneliest(a, t) {
-  if (!(t?.n > 1)) return null;
+  if (!(t?.n >= CROWD)) return null;
   return THINGS.map(({ key, name }) => {
     const lit = (key === 'ai' ? t.yes : t[key]) / t.n;
     const on = isLit(a, key);

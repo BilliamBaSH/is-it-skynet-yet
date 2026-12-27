@@ -85,11 +85,13 @@ export const whoSays = (d) =>
 
 export function bar(c, label) {
   const t = c.yes + c.unsure + c.no;
+  // The word goes in when there's room, so nobody has to tell the colors apart.
+  const word = { yes: [20, 'yes'], unsure: [32, 'not sure'], no: [20, 'no'] };
   const seg = ['yes', 'unsure', 'no']
     .filter((k) => c[k] > 0)
     .map((k) => {
       const p = (100 * c[k]) / t;
-      return `<i class="${k}${p < 11 ? ' thin' : ''}" style="width:${p.toFixed(2)}%">${p >= 4.5 ? Math.round(p) : ''}</i>`;
+      return `<i class="${k}${p < 11 ? ' thin' : ''}" style="width:${p.toFixed(2)}%">${p >= 4.5 ? Math.round(p) : ''}${p >= word[k][0] ? ` ${word[k][1]}` : ''}</i>`;
     });
   return `<span class="bar" role="img" aria-label="${esc(label)}: ${['yes', 'unsure', 'no'].map((k) => `${Math.round((100 * c[k]) / t)}% ${k === 'unsure' ? 'not sure' : k}`).join(', ')}">${seg.join('')}</span>`;
 }
@@ -112,7 +114,7 @@ export function meterRows(d) {
   return ms
     .map(
       (m) =>
-        `<button class="meter" type="button" data-sphere="${m.key}" ${m.key === 'people' || (!m.n && m.key !== 'news') ? 'data-to="' + (m.key === 'people' ? 'years' : 'models') + '"' : ''}><b>${m.name}</b>${m.n ? bar(m, m.name) : `<span class="bar empty">${m.key === 'news' && d.news?.waiting.length ? 'Not read yet' : m.key === 'experts' || m.key === 'news' ? 'Nothing new enough' : 'No answers yet'}</span>`}<small>${note[m.key](m)}${m.n && !m.counts && m.key !== 'models' ? ` Needs ${minItems} to count.` : ''}</small></button>`,
+        `<button class="meter" type="button" data-sphere="${m.key}" ${m.key === 'people' || (!m.n && m.key !== 'news') ? 'data-to="' + (m.key === 'people' ? 'years' : 'panelmath') + '"' : ''}><b>${m.name}</b>${m.n ? bar(m, m.name) : `<span class="bar empty">${m.key === 'news' && d.news?.waiting.length ? 'Not read yet' : m.key === 'experts' || m.key === 'news' ? 'Nothing new enough' : 'No answers yet'}</span>`}<small>${note[m.key](m)}${m.n && !m.counts && m.key !== 'models' ? ` Needs ${minItems} to count.` : ''}</small></button>`,
     )
     .join('');
 }
@@ -138,9 +140,7 @@ export function list(d, f, max) {
   const hits = search(d.items, f);
   return {
     n: hits.length,
-    html:
-      hits.slice(0, max).map(item).join('') ||
-      '<li class="none">Nothing matches. Try one word, like “rock” or “Hinton.”</li>',
+    html: hits.slice(0, max).map(item).join('') || '<li class="none">Nothing matches. Try one short word.</li>',
   };
 }
 
@@ -164,7 +164,13 @@ export function years(d, W) {
   const { from, to, t0, t1 } = span(d);
   const x = (s) => L + (w * (Date.parse(s) - t0)) / (t1 - t0);
   const wide = W > 620;
-  const top = wide ? 34 : 70;
+  // Newest first. A line never runs through a newer name: where it would, its own name goes one row lower.
+  const labels = d.releases.filter((r) => r.big).map((r, i) => ({ name: r.name, at: x(r.date), end: i !== 1, row: 0 }));
+  [...labels].reverse().forEach((r, i, l) => {
+    for (const n of l.slice(0, i))
+      if (n.end && n.at - 12 - 9 * n.name.length < r.at) r.row = Math.max(r.row, n.row + 1);
+  });
+  const top = 34 + 18 * Math.max(...labels.map((r) => r.row));
   const A = 150;
   const B = 150;
   const C = 130;
@@ -180,13 +186,8 @@ export function years(d, W) {
   let s = '';
   for (let y = from; y < to; y++)
     s += `<line class="yr" x1="${f(x(y + '-01-01'))}" x2="${f(x(y + '-01-01'))}" y1="${top}" y2="${yC + C}"/><text class="ax" x="${f(x(y + '-01-01') + 4)}" y="${H - 8}">${wide ? y : '’' + String(y).slice(2)}</text>`;
-  const labels = d.releases.filter((r) => r.big);
-  labels.forEach((r) => {
-    const i = labels.indexOf(r);
-    const end = i !== 1;
-    const row = wide ? 0 : { 1: 1, 2: 1, 3: 2 }[i] || 0;
-    s += `<line class="rel" x1="${f(x(r.date))}" x2="${f(x(r.date))}" y1="${14 + row * 18}" y2="${yC + C}"/><text class="rl" x="${f(x(r.date) + (end ? -4 : 4))}" y="${16 + row * 18}" text-anchor="${end ? 'end' : 'start'}">${esc(r.name)}</text>`;
-  });
+  for (const { name, at, end, row } of labels)
+    s += `<line class="rel" x1="${f(at)}" x2="${f(at)}" y1="${14 + row * 18}" y2="${yC + C}"/><text class="rl" x="${f(at + (end ? -4 : 4))}" y="${16 + row * 18}" text-anchor="${end ? 'end' : 'start'}">${esc(name)}</text>`;
   s += `<text class="hd" x="0" y="${yA - 8}">What it can do</text>`;
   for (const [m, n] of [
     [1, '1 min'],
@@ -198,9 +199,10 @@ export function years(d, W) {
   s +=
     `<path class="ln" d="M${P.map((p) => `${f(x(p.date))} ${f(la(p.min))}`).join('L')}"/>` +
     P.map(
-      (p, i) => `<circle class="pt" r="${i === P.length - 1 ? 5 : 3}" cx="${f(x(p.date))}" cy="${f(la(p.min))}"/>`,
+      (p, i) =>
+        `<circle class="pt${i === P.length - 1 ? '' : ' small'}" r="${i === P.length - 1 ? 5 : 3}" cx="${f(x(p.date))}" cy="${f(la(p.min))}"/>`,
     ).join('');
-  s += `<text class="hd" x="0" y="${yB - 8}">Who thinks it’s conscious</text>`;
+  s += `<text class="hd" x="0" y="${yB - 8}">Who says some AI is sentient</text>`;
   for (const p of [0, 50])
     s += `<line class="gr" x1="0" x2="${W}" y1="${f(lb(p))}" y2="${f(lb(p))}"/><text class="ax" x="0" y="${f(lb(p) - 4)}">${p}%</text>`;
   const V = d.polls.main.waves;
@@ -221,7 +223,7 @@ export function years(d, W) {
     if (i < 0 || +y >= to) return;
     s += `<rect class="br" x="${f(L + i * bw + 3)}" width="${f(bw - 6)}" y="${f(lc(n))}" height="${f(yC + C - lc(n))}"/><text class="vl" x="${f(L + (i + 0.5) * bw)}" y="${f(lc(n) - 6)}" text-anchor="middle">${n}</text>`;
   });
-  return `<svg class="years" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Since ${from} AI went from tasks of ${P[0].min < 1 ? 'under a minute' : hours(P[0].min)} to about ${hours(P.at(-1).min).replace(' h', ' hours')}. Belief that AI is conscious stayed between ${Math.round(Math.min(...V.map((p) => p.yes)))} and ${Math.round(Math.max(...V.map((p) => p.yes)))} percent. Press articles per year went ${Object.values(d.press.years).join(', ')}.">${s}<line class="cur" y1="${top}" y2="${yC + C}" visibility="hidden"/></svg>`;
+  return `<svg class="years" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Since ${from} AI went from tasks of ${P[0].min < 1 ? 'under a minute' : hours(P[0].min)} to about ${hours(P.at(-1).min).replace(' h', ' hours')}. The share who say some AI is sentient stayed between ${Math.round(Math.min(...V.map((p) => p.yes)))} and ${Math.round(Math.max(...V.map((p) => p.yes)))} percent. Press articles per year went ${Object.values(d.press.years).join(', ')}.">${s}<line class="cur" y1="${top}" y2="${yC + C}" visibility="hidden"/></svg>`;
 }
 
 export function yearsTable(d) {
@@ -230,7 +232,7 @@ export function yearsTable(d) {
     r([
       w.label,
       `${w.yes}%`,
-      w.no != null ? `${w.no}% no, ${w.unsure}% not sure` : 'split not published',
+      w.no != null ? `${w.no}% no, ${w.unsure}% not sure` : 'we don’t have the split',
       `<a href="${w.url}">${w.n.toLocaleString('en-US')} adults</a>`,
     ]),
   );

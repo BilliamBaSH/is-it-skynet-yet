@@ -2,7 +2,11 @@
 import { HOME_KEYS, MOST_SAVES, SHARDS, SIDES, THINGS } from './core.js';
 
 const KEY = 'aicrn-v1';
+// Some browsers let a page read here but not write. Then it's this visit only, and what got written has to win over what gets read.
+let memory = {};
+let blocked = false;
 const read = () => {
+  if (blocked) return memory;
   try {
     return JSON.parse(localStorage.getItem(KEY)) || {};
   } catch {
@@ -13,11 +17,11 @@ const write = (o) => {
   memory = o;
   try {
     localStorage.setItem(KEY, JSON.stringify(o));
+    blocked = false;
   } catch {
-    /* private mode: this visit only */
+    blocked = true;
   }
 };
-let memory = {};
 export const mine = () => read().vote || null;
 const keep = (vote) => write({ ...read(), vote });
 
@@ -121,7 +125,12 @@ export async function connect(settings, load = (m) => import(FIREBASE + m)) {
     settings || fetch('/__/firebase/init.json').then((r) => r.json()),
   ]);
   const a = app.initializeApp(cfg);
-  return { auth, fs, db: fs.getFirestore(a), au: auth.getAuth(a) };
+  const db = fs.getFirestore(a);
+  // getAuth() would do, but it makes phones load Google's sign-in window before anybody can vote. Only the moderator page needs that, and it brings its own.
+  const au = auth.initializeAuth(a, {
+    persistence: [auth.indexedDBLocalPersistence, auth.browserLocalPersistence, auth.browserSessionPersistence],
+  });
+  return { auth, fs, db, au };
 }
 
 // The crowd's numbers and the approved arguments come from crowd.json, a plain file that refreshes every few hours.
@@ -149,19 +158,28 @@ const sameAnswer = (a, b) =>
   HOME_KEYS.every((k) => !!a.home[k] === !!b.home[k]);
 const spent = (e) => /resource-exhausted|quota/i.test(`${e.code} ${e.message}`);
 const refused = (e) => /permission-denied|PERMISSION_DENIED/i.test(`${e.code} ${e.message}`);
+const crowded = (e) => /aborted/i.test(`${e.code}`);
 export function fireStore(getConn = connect, crowdFile = readCrowd, patience = PATIENCE) {
   let c;
   let crowd;
+  let signing;
+  let saving;
+  let turn = 0;
   const conn = () =>
     (c ??= getConn().catch((e) => {
       c = undefined;
       throw e;
     }));
-  const me = async () => {
+  // One sign-in at a time. Two at once give one visitor two IDs, and then they get counted twice.
+  const signIn = async () => {
     const { auth, au } = await conn();
     if (!au.currentUser) await au.authStateReady?.();
     return au.currentUser || (await auth.signInAnonymously(au)).user;
   };
+  const me = () =>
+    (signing ??= signIn().finally(() => {
+      signing = undefined;
+    }));
   const remember = (k, id) => {
     const s = read();
     write({ ...s, [k]: [...(s[k] || []), id] });
@@ -204,44 +222,67 @@ export function fireStore(getConn = connect, crowdFile = readCrowd, patience = P
     return { ai: a.ai, home, trust: a.trust || '', era, flips, saves };
   }
 
+  // Sends one save at a time, always the newest answer on this device, until the counter has it. Side by side, an older answer could land on top of a newer one.
+  async function sendAll(my) {
+    try {
+      const { fs, db } = await conn();
+      const uid = (await me()).uid;
+      // What this device sent before only counts if it was sent under the same ID.
+      let known = mine().sent?.uid === uid ? mine().sent : undefined;
+      let tries = 0;
+      while (mine().waiting && my === turn) {
+        const a = mine();
+        try {
+          if (!known || !sameAnswer(known, a)) known = { ...(await send(a, a.era, known, uid)), uid };
+        } catch (e) {
+          if (++tries > 2 || !(refused(e) || crowded(e))) throw e;
+          // Refused: this device forgot what it sent before, so ask. Crowded: somebody else was on that counter, so try another one in a moment.
+          if (refused(e)) {
+            const had = (await fs.getDoc(fs.doc(db, 'votes', uid))).data();
+            known = had && {
+              ai: had.ai,
+              home: had.home,
+              trust: had.trust,
+              era: had.era,
+              flips: had.flips,
+              saves: had.saves,
+              uid,
+            };
+          } else await new Promise((r) => setTimeout(r, Math.random() * 1000));
+          continue;
+        }
+        // The answer may have changed while this one was on its way. Then the new one goes next.
+        const now = mine();
+        keep({ ...now, sent: known, ...(sameAnswer(now, a) ? { flips: known.flips, waiting: false } : {}) });
+      }
+    } finally {
+      if (my === turn) saving = undefined;
+    }
+  }
   return {
     live: true,
     async vote(a, era) {
       // Kept here first, so the visitor's answer survives whatever happens to the counter.
       const was = mine();
-      const known = was?.sent;
       keep({
         ...a,
         era,
         flips: was ? was.flips + (was.ai !== a.ai ? 1 : 0) : 0,
-        sent: known,
+        sent: was?.sent,
         first: was?.era === era ? was.first : new Date().toISOString(),
         waiting: true,
       });
-      const save = async () => {
-        const { fs, db } = await conn();
-        const uid = (await me()).uid;
-        // What this device sent before only counts if it was sent under the same ID.
-        let done;
-        try {
-          done = await send(a, era, known?.uid === uid ? known : undefined, uid);
-        } catch (e) {
-          if (!refused(e)) throw e;
-          // This device forgot what it sent before. Ask once, then try again.
-          done = await send(a, era, (await fs.getDoc(fs.doc(db, 'votes', uid))).data(), uid);
-        }
-        // This can finish after we stopped waiting, so a newer answer may be on the device by now. That one still has to go.
-        const now = mine();
-        const latest = sameAnswer(now, { ...a, era });
-        keep({ ...now, sent: { ...done, uid }, ...(latest ? { flips: done.flips, waiting: false } : {}) });
-        return { flips: done.flips };
-      };
+      const work = (saving ??= sendAll(++turn));
       try {
-        return await inTime(save(), patience);
+        await inTime(work, patience);
       } catch (e) {
-        e.full = spent(e);
-        throw e;
+        // The next save starts over and doesn't wait for this one. This one can still go in late, and "later" says when.
+        if (saving === work) saving = undefined;
+        throw Object.assign(e, { full: spent(e), later: work });
       }
+      const now = mine();
+      // "over" means this visitor has used up their saves, so the counter still has an older answer.
+      return { flips: now.flips, over: !now.waiting && !sameAnswer(now.sent, now) };
     },
     async tally(era) {
       const f = await file();

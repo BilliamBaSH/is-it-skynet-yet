@@ -202,7 +202,7 @@ small,
 }
 #vote .btn,
 #trustrow .btn {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   max-width: 220px;
   padding: 10px 6px;
   white-space: nowrap;
@@ -453,6 +453,7 @@ input[type='search'] {
   font-size: 21px;
   line-height: 1.3;
   quotes: none;
+  overflow-wrap: anywhere;
 }
 .args .top {
   display: flex;
@@ -559,6 +560,9 @@ input[type='search'] {
   fill: var(--ink);
   stroke: var(--bg);
   stroke-width: 2;
+}
+.years .pt.small {
+  stroke: none;
 }
 .years .br {
   fill: var(--ink);
@@ -1525,6 +1529,10 @@ footer .fine {
 }
 #result {
   margin-top: 30px;
+  scroll-margin-top: 20px;
+}
+#yours #pcs {
+  margin-top: 10px;
 }
 .plist {
   margin-top: 0;
@@ -2386,6 +2394,11 @@ footer {
   margin-top: 12px;
   font-size: 15px;
 }
+@media (max-width: 379px) {
+  .cols li:nth-child(even) span {
+    visibility: hidden;
+  }
+}
 .halves {
   display: grid;
   gap: 34px 64px;
@@ -2706,12 +2719,19 @@ code {
 
 /* ---------- easier to find your way: a focus ring that shows on every background, and a short list of places to jump to */
 .hero :focus-visible,
-footer :focus-visible,
-#data-spot :focus-visible {
+footer :focus-visible {
   outline-color: currentcolor;
+}
+#data-spot :focus-visible {
+  outline-color: #111;
 }
 .dial:focus-visible {
   outline-color: #fff;
+}
+/* These two only get the focus so a screen reader starts reading there. There's nothing in them to press. */
+#challenge:focus,
+#result:focus {
+  outline: 0;
 }
 .unseen {
   position: absolute;
@@ -2768,4 +2788,62 @@ footer :focus-visible,
 }
 .group .dial {
   margin-top: 0;
+}
+.bar i {
+  white-space: pre;
+}
+#month {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--link);
+}
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+/* The + and - in front of a closed part are only for looking at. */
+.fold > summary:before,
+.plist summary:before {
+  content: '+';
+  content: '+' / '';
+}
+.fold[open] > summary:before,
+.plist[open] summary:before {
+  content: '\2212';
+  content: '\2212' / '';
+}
+/* ---------- Windows contrast themes drop every background color, so whatever is drawn with one keeps its own, and buttons get an edge */
+@media (forced-colors: active) {
+  .dial,
+  .track,
+  .bar,
+  .chip,
+  .mini i,
+  .feeds i,
+  .cols i,
+  .steps i,
+  .tabs li,
+  .flag,
+  .scale li,
+  .pane,
+  .plot i {
+    forced-color-adjust: none;
+  }
+  .btn,
+  .meter .bar {
+    border: 2px solid;
+  }
+  .cols li i,
+  .k1 {
+    outline: 1px solid CanvasText;
+  }
+  .btn[aria-pressed='true'],
+  .pick button[aria-pressed='true'],
+  .spans input:checked + label {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
 }

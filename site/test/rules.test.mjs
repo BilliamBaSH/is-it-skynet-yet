@@ -163,9 +163,14 @@ test('one visitor can save 20 times, and no more', async () => {
   for (let i = 2; i <= MOST_SAVES; i++) await raw(fay, 'fay', i);
   await denied(raw(fay, 'fay', MOST_SAVES + 1));
   assert.equal((await tally(era)).n, 1);
-  // The page stops by itself at the limit, and the counter keeps the last answer it took.
-  for (let i = 0; i < MOST_SAVES + 2; i++)
-    await gus.store.vote({ ai: i < MOST_SAVES ? 'no' : 'yes', home: H('you') }, era);
+  // Sending the same answer again doesn't use up a save.
+  for (let i = 0; i < 3; i++) await gus.store.vote({ ai: 'unsure', home: H('you') }, era);
+  assert.equal((await getDoc(doc(gus.db, 'votes', 'gus'))).data().saves, 1);
+  // The page stops by itself at the limit and says so, and the counter keeps the last answer it took.
+  for (let i = 1; i < MOST_SAVES + 2; i++) {
+    const said = await gus.store.vote({ ai: i >= MOST_SAVES ? 'yes' : i % 2 ? 'no' : 'unsure', home: H('you') }, era);
+    assert.equal(said.over, i >= MOST_SAVES, `save ${i + 1}`);
+  }
   const kept = (await getDoc(doc(gus.db, 'votes', 'gus'))).data();
   const t = await tally(era);
   assert.deepEqual([kept.saves, kept.ai, t.n, t.no, t.yes], [MOST_SAVES, 'no', 2, 2, 0]);

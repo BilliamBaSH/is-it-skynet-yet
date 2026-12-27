@@ -60,6 +60,33 @@ test('every sorted paper is a close match, and its row says which AI read it', (
   }
   assert.equal(new Set(sorted.map((s) => s.id)).size, sorted.length);
   assert.equal(sorted.length, done.done);
+  // What the guide says about the sorting has to match the sorting.
+  const guide = fs.readFileSync(at('README.md'), 'utf8');
+  const n = (x) => x.toLocaleString('en-US');
+  const range = (f) => {
+    const l = done.pairs.map((p) => Math.round(100 * f(p)));
+    return `${Math.min(...l)} to ${Math.max(...l)}%`;
+  };
+  for (const r of done.readers)
+    assert.ok(
+      guide.includes(`| ${r.reader[0].toUpperCase()}${r.reader.slice(1)} says | ${n(r.n - r.off)} | ${n(r.off)} |`),
+      `the guide is out of date about ${r.reader}`,
+    );
+  for (const x of [
+    `the same label ${range((p) => p.agreedOnSide / p.both)} of the time`,
+    `the same one ${range((p) => p.foundSame / p.found)} of the time`,
+  ])
+    assert.ok(guide.includes(x), `the guide should say ${x}`);
+  assert.equal(
+    /Right now none of them say that/.test(guide),
+    !sorted.some((s) => [s.claude, s.astra, s.gemini].includes('not read')),
+  );
+  assert.ok(
+    guide.includes(
+      `${[...papers.values()].filter((p) => ['dataset', 'software', 'peer-review', 'study-registration'].includes(p.type)).length} of them are datasets, software, peer reviews or plans for a study`,
+    ),
+    'the guide is out of date about what isn’t a paper',
+  );
   for (const f of fs.readdirSync(at(''))) assert.ok(fs.statSync(at(f)).size < 24 * 1024 * 1024, f);
 });
 test('only summaries with an open licence are shared', () => {

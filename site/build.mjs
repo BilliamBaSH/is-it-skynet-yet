@@ -177,10 +177,11 @@ if (!preview && !trial && !url)
   );
 if (!preview && !site.firebase)
   console.warn('site.json has no "firebase" settings yet, so votes can’t be saved. README.md says where to get them.');
-const social = (t, about, card, alt, at = '') =>
+// Each result page says its own address in og:url, or some apps go fetch the front page's picture instead. Search engines still get sent to the front page.
+const social = (t, about, card, alt, at = '', own = at) =>
   preview
     ? ''
-    : `${trial ? '<meta name="robots" content="noindex">' : ''}<meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${url}/og/${card}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}"><meta property="og:url" content="${url}/${at}"><meta name="twitter:card" content="summary_large_image">${url ? `<link rel="canonical" href="${url}/${at}">` : ''}\n<link rel="icon" href="${url}/icon.svg">\n`;
+    : `${trial ? '<meta name="robots" content="noindex">' : ''}<meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(about)}"><meta property="og:image" content="${url}/og/${card}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(alt)}"><meta property="og:url" content="${url}/${own}"><meta name="twitter:card" content="summary_large_image">${url ? `<link rel="canonical" href="${url}/${at}">` : ''}\n<link rel="icon" href="${url}/icon.svg" type="image/svg+xml" sizes="any"><link rel="icon" href="${url}/icon.png" type="image/png" sizes="180x180"><link rel="apple-touch-icon" href="${url}/icon.png">\n`;
 
 let css = read('public/style.css');
 const strip = (s) => s.replace(/^import [^;]*;$/gm, '').replace(/^export (?=(async )?(function|const))/gm, '');
@@ -277,6 +278,7 @@ const fill = {
   FOLLOW: follow(site),
   SUPPORT: support(site),
   CREDIT: esc(site.credit),
+  CODE: site.repo ? `, and <a href="${esc(site.repo)}">here’s the code</a>` : '',
   SOURCES: sourceTable(d),
   ALLCOUNT: d.items.length,
   STORE: preview
@@ -358,6 +360,8 @@ if (preview) {
           'Tap everyone you think is conscious, and see where we split.',
           `r-${k}`,
           `${NAME} I got ${x.name}.`,
+          '',
+          `r/${k}/`,
         ),
       })
         .replace('<head>', '<head>\n<base href="/">')
@@ -376,7 +380,13 @@ if (preview) {
         EXPLOREDESC: about,
         SOCIAL: social(`See it your way: ${NAME}`, about, v.key, pictured, 'explore'),
         HELD: `${papers.held} papers that are also on the expert or superintelligence lists are left out for now.`,
-        DATA: json({ today: d.today, windows: d.windows, poll: poll(d.polls.main), second: poll(d.polls.second) }),
+        DATA: json({
+          today: d.today,
+          gathered: [d.dataset.asOf, d.dataset.added?.asOf || ''].sort().at(-1),
+          windows: d.windows,
+          poll: poll(d.polls.main),
+          second: poll(d.polls.second),
+        }),
         JS: module('explore.js'),
       }),
     );

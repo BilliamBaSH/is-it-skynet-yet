@@ -1,8 +1,8 @@
 {
  "source": "METR",
  "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
- "url2": "https://en.wikipedia.org/wiki/METR",
- "note": "How long a task, timed on human experts, the model finishes half the time.",
+ "url2": "https://metr.org/time-horizons/",
+ "note": "How long a task the model finishes half the time, going by how long it takes a person. Everything since GPT-4o is from the chart called “50% time horizon by model release date” in METR’s November update, and only the ones METR marks as the best so far. GPT-3.5 and GPT-4 are from https://metr.org/assets/benchmark_results_1_1.yaml.",
  "points": [
   {
    "date": "2022-03-15",
@@ -19,75 +19,81 @@
   {
    "date": "2024-05-13",
    "name": "GPT-4o",
-   "min": 6,
-   "test": "1.1"
+   "min": 7,
+   "test": "1.1 and 2 pooled"
   },
   {
-   "date": "2024-06-20",
-   "name": "Claude 3.5 Sonnet",
-   "min": 11,
-   "test": "1.1"
-  },
-  {
-   "date": "2024-09-12",
-   "name": "o1-preview",
-   "min": 19,
-   "test": "1.1"
-  },
-  {
-   "date": "2024-12-17",
+   "date": "2024-12-05",
    "name": "o1",
-   "min": 38,
-   "test": "1.1"
-  },
-  {
-   "date": "2025-02-24",
-   "name": "Claude 3.7 Sonnet",
-   "min": 60,
-   "test": "1.1"
-  },
-  {
-   "date": "2025-04-16",
-   "name": "o3",
-   "min": 121,
-   "test": "1.1"
+   "min": 35,
+   "test": "1.1 and 2 pooled"
   },
   {
    "date": "2025-08-07",
    "name": "GPT-5",
-   "min": 214,
-   "test": "1.1"
+   "min": 181,
+   "test": "1.1 and 2 pooled"
   },
   {
    "date": "2025-11-24",
    "name": "Claude Opus 4.5",
-   "min": 320,
-   "test": "1.1"
-  },
-  {
-   "date": "2025-12-11",
-   "name": "GPT-5.2",
-   "min": 394,
-   "test": "1.1"
+   "min": 275,
+   "test": "1.1 and 2 pooled"
   },
   {
    "date": "2026-02-05",
    "name": "Claude Opus 4.6",
-   "min": 719,
-   "test": "1.1"
+   "min": 384,
+   "test": "1.1 and 2 pooled"
+  },
+  {
+   "date": "2026-04-16",
+   "name": "Claude Opus 4.7",
+   "min": 503,
+   "test": "1.1 and 2 pooled"
+  },
+  {
+   "date": "2026-04-23",
+   "name": "GPT-5.5",
+   "min": 664,
+   "test": "1.1 and 2 pooled"
+  },
+  {
+   "date": "2026-05-28",
+   "name": "Claude Opus 4.8",
+   "min": 711,
+   "test": "1.1 and 2 pooled"
+  },
+  {
+   "date": "2026-06-09",
+   "name": "Claude Fable 5",
+   "min": 935,
+   "test": "1.1 and 2 pooled"
+  },
+  {
+   "date": "2026-07-24",
+   "name": "Claude Opus 5",
+   "min": 1195,
+   "test": "1.1 and 2 pooled"
+  },
+  {
+   "date": "2026-09-01",
+   "name": "Claude Fable 5.1",
+   "min": 1813,
+   "test": "1.1 and 2 pooled"
   },
   {
    "date": "2026-09-03",
    "name": "GPT-6 Astra",
-   "min": 2400,
+   "min": 2416,
    "test": "1.1 and 2 pooled"
   }
  ],
  "latest": {
   "name": "GPT-6 Astra",
-  "min": 2400,
-  "low": 780,
-  "high": 158700,
+  "min": 2416,
+  "low": 792,
+  "high": 158701,
   "asOf": "2026-11-20",
   "alts": [
    {
@@ -110,6 +116,6 @@
   "high": 4.94
  },
  "aside": "It also says today’s best public models reach up to 27 hours on just the tasks a computer can grade.",
- "catch": "METR changed its test twice and Claude joined the results. GPT-3.5 is from the first version, GPT-6 Astra is from a blend with the newest, and the rest are from the one between. Claude Mythos Preview is left out, because METR could only say “likely at least 16 hours.”",
+ "catch": "On the math page’s chart, everything since GPT-4o is from METR’s newest test, and GPT-3.5 and GPT-4 are from older ones. Claude Mythos Preview isn’t on it. METR got about 17 hours for it on an older test, but says anything over 16 isn’t reliable there.",
  "report": "METR’s November update"
 }

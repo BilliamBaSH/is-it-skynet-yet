@@ -7,5 +7,7 @@
   Cache-Control: public, max-age=300
 /mod
   X-Robots-Tag: noindex
+  Content-Security-Policy: frame-ancestors 'none'
 /mod.html
   X-Robots-Tag: noindex
+  Content-Security-Policy: frame-ancestors 'none'

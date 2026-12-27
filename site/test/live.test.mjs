@@ -48,8 +48,25 @@ test('two pages, a page per result, and every file they point at is there', () =
   assert.match(read('r/bee/index.html'), /og:title" content="I got The Bee Defender\./);
   assert.match(read('r/bee/index.html'), /og\/r-bee\.png/);
   assert.match(read('index.html'), new RegExp(`og/${real.level}\\.png`));
+  // An app that follows og:url has to land on the same result, not on the front page and its picture.
+  for (const k of Object.keys(KINDS))
+    assert.match(read(`r/${k}/index.html`), new RegExp(`og:url" content="[^"]*/r/${k}/"`));
+  assert.match(read('r/bee/index.html'), /rel="canonical" href="https:\/\/[^/"]+\/"/);
+  for (const [, f] of read('index.html').matchAll(/rel="(?:apple-touch-)?icon" href="https:\/\/[^/"]+\/([^"]+)"/g))
+    assert.ok(fs.existsSync(path.join(pub, f)), f);
   for (const k of [...Object.keys(LOOK), 'split']) assert.ok(fs.existsSync(path.join(pub, `og/${k}.png`)), k);
   assert.ok(read('index.html').length < 60000, 'the front page stays light, with the list of expert pieces in it');
+});
+test('nobody can put the moderator page inside their own page', () => {
+  const rule = (at) =>
+    read('_headers')
+      .split(/\n(?=\/)/)
+      .find((x) => x.startsWith(at + '\n')) || '';
+  for (const at of ['/mod', '/mod.html']) {
+    assert.match(rule(at), /frame-ancestors 'none'/, at);
+    assert.match(rule(at), /noindex/, at);
+  }
+  assert.match(fs.readFileSync(path.join(tmp, 'site/firebase.json'), 'utf8'), /"\/mod\.html".*frame-ancestors 'none'/);
 });
 test('without a panel the site still builds, and made-up answers never do', () => {
   build(null);

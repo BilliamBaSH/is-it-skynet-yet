@@ -62,9 +62,18 @@ export function progress(labels, papers = []) {
   // Neither "none" nor "off" is an answer about today's AI, so the page also counts how often they agree with those two as one.
   const side = (x) => (x === 'off' ? 'none' : x);
   const same = (l, f = (x) => x) => l.filter((x) => new Set(x.map(f)).size === 1).length;
+  // Most papers have no answer in them, so two AIs match a lot just by both finding nothing. "found" is how many had an answer according to at least one of them, and "foundSame" is how many of those they agreed on.
   const over = (who) => {
     const t = l.filter((x) => who.every((r) => x[r])).map((x) => who.map((r) => x[r]));
-    return { who, both: t.length, agreed: same(t), agreedOnSide: same(t, side) };
+    const hit = t.filter((x) => x.some((s) => side(s) !== 'none'));
+    return {
+      who,
+      both: t.length,
+      agreed: same(t),
+      agreedOnSide: same(t, side),
+      found: hit.length,
+      foundSame: same(hit),
+    };
   };
   const pairs = READERS.flatMap((a, i) => READERS.slice(i + 1).map((b) => over([a, b]))).filter((p) => p.both);
   const all = over(READERS);

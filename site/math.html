@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Check our math</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Every number behind “{{NAME}}”, where it came from, a picture of the proof, and what’s wrong with it.">
+<meta name="description" content="Every number behind “{{NAME}}”, where it came from, the proof, and what’s wrong with it.">
 <meta name="theme-color" content="#ffffff">
 {{SOCIAL}}{{CSS}}
 </head>
@@ -15,7 +15,7 @@
 <main>
 <section class="band" id="math">
 <h1 class="h">Check our math</h1>
-<p class="lead">Each group gets one number, and it’s the share that says AI is conscious. When I say “we” or “our,” I mean me and two AIs. <a href="#team">Here’s who did what</a>.</p>
+<p class="lead">Each group gets one number, and it’s the share that says yes. When I say “we” or “our,” I mean me and two AIs. <a href="#team">Here’s who did what</a>.</p>
 <nav class="jumps" aria-label="On this page"><a href="#index">The big word</a><a href="#dataset">The dataset</a><a href="#proofs">The proof</a>{{EXPLORELINK}}<a href="#wrong">Tell me I’m wrong</a></nav>
 <div class="key"><i class="chip yes">Yes</i><i class="chip unsure">Not sure</i><i class="chip no">No</i></div>
 <h2 class="unseen">One number per group</h2>
@@ -62,10 +62,11 @@
 <div class="gap">{{SKILLDOUBT}}</div>
 </details>
 <details class="fold" id="years">
-<summary><h3>The models got better and the press got louder, but belief barely moved.</h3><span>Skills, polls and press since {{SINCE}}, on one chart.</span></summary>
+<summary><h3>The models got better and the press got louder, but the share saying yes barely moved.</h3><span>Skills, polls and press since {{SINCE}}, on one chart.</span></summary>
 <div id="chart">{{YEARS}}</div>
-<p id="readout" aria-live="polite">Tap the chart to read any month.</p>
-<p class="fine">Skills are how long a task, timed on people, the best model finishes half the time (<a href="{{SKILLURL2}}">METR, collected on Wikipedia</a>, latest from <a href="{{SKILLURL}}">{{SKILLREPORT}}</a>), on a scale where each step up is a multiple. Belief is US adults who say some current AI is sentient (<a href="{{POLLURL}}">Sentience Institute</a>, give or take {{MARGIN}} points). The gray block is people who weren’t sure. Press is articles a year in {{OUTLETS}} big outlets, counted by <a href="{{PRESSURL}}">Is AI Conscious Yet?</a></p>
+<input type="range" id="month" min="0" value="0" aria-label="Pick a month on the chart">
+<p id="readout">Tap the chart or move the slider to read any month.</p>
+<p class="fine">Skills are how long a job the best AI METR has tested finishes about half the time, going by how long it takes a person. Each step up is a multiple. Everything since GPT-4o is from <a href="{{SKILLURL}}">{{SKILLREPORT}}</a>, and GPT-3.5 and GPT-4 are from <a href="{{SKILLURL2}}">its older tests</a>. Claude Mythos Preview isn’t on it, because METR says its older test can’t measure a job that long. Belief is US adults who say some current AI is sentient (<a href="{{POLLURL}}">Sentience Institute</a>, give or take {{MARGIN}} points). The gray block is people who weren’t sure. Press is articles a year in {{OUTLETS}} big outlets, counted by <a href="{{PRESSURL}}">Is AI Conscious Yet?</a></p>
 <details><summary>Every poll in here, with its wording</summary>{{TABLE}}<p>{{POLLASIDE}}</p></details>
 </details>
 {{SURVEYS}}
@@ -78,7 +79,7 @@
 <input type="search" id="q" aria-label="Search pieces and answers" placeholder="Search the pieces">
 <div class="pick" id="side" role="group" aria-label="What they say"><button data-v="all" aria-pressed="true">Everything</button><button data-v="yes" aria-pressed="false">Yes</button><button data-v="unsure" aria-pressed="false">Not sure</button><button data-v="no" aria-pressed="false">No</button></div>
 <div class="pick" id="sphere" role="group" aria-label="Where it’s from"><button data-v="all" aria-pressed="true">Everywhere</button><button data-v="experts" aria-pressed="false">Experts</button><button data-v="news" aria-pressed="false">Superintelligence</button><button data-v="models" aria-pressed="false">The models</button></div>
-<p class="fine" id="hits" aria-live="polite"></p>
+<p class="fine" id="hits" aria-live="polite" tabindex="-1"></p>
 <ul class="items" id="items">{{ITEMS}}</ul>
 <button class="btn line" id="more" hidden>Show more</button>
 </div>
@@ -103,7 +104,7 @@
 <li><b>What you write.</b> Any argument or note you send, and when. If you put your name or a way to reach you in a note, I have that too.</li>
 <li><b>What you tap on the floor.</b> Which arguments moved you, which ones you reported, and when.</li>
 </ul>
-<p class="fine" style="margin-top:14px;max-width:66ch">It’s kept in Google’s Firebase under a random ID your browser gets the first time you send something. That ID lets me tell when the same browser comes back and changes its answer. It isn’t tied to your name. Your browser keeps a copy of your answers too. Like any website, the companies that run the servers, Cloudflare and Google, can see things like your IP address.</p>
+<p class="fine" style="margin-top:14px;max-width:66ch">It’s kept in Google’s Firebase under a random ID your browser gets the first time you send something. That ID lets me tell when the same browser comes back and changes its answer. It isn’t tied to your name. If an argument of yours goes up, the ID is in the page’s code next to it, so somebody who looks could tell that two arguments came from the same browser. Your browser keeps a copy of your answers too. Like any website, the companies that run the servers, Cloudflare and Google, can see things like your IP address.</p>
 <p class="fine" style="max-width:66ch">Cloudflare also counts visits for me: which page, which country, what kind of device and browser, and which site sent you. It doesn’t use cookies or try to work out who you are.</p>
 </details>
 </div>

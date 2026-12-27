@@ -51,7 +51,7 @@ export async function crowd(projectId, era, get = fetch, at = new Date().toISOSt
       tallies.reduce((s, t) => s + (t[k] || 0), 0),
     ]),
   );
-  // Who wrote an argument stays out of the file.
+  // Only what the page shows. An argument's own ID starts with its writer's random ID, and "That moved me" needs that ID, so it can't be left out.
   return {
     at,
     era,

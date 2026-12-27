@@ -1,7 +1,12 @@
 {
- "version": "0.10",
+ "version": "0.10.1",
  "date": "2026-12-27",
  "changes": [
+  {
+   "version": "0.10.1",
+   "date": "2026-12-27",
+   "what": "Claude went back over the numbers and sentences here and fixed the ones that were off. The chart of what AI can do still had seven of METR’s numbers from before METR fixed a mistake in them in March, so now it uses the ones behind METR’s newest chart. A few sentences said more than their source does. No rule, cutoff or search changed, and the two numbers and the word stayed the same."
+  },
   {
    "version": "0.10",
    "date": "2026-12-27",
@@ -74,7 +79,7 @@
   },
   {
    "what": "The sorting",
-   "why": "An AI reads the summary of each paper, not all of it. It could have blind spots, and some pieces are about the company that made it. No person has checked a single one."
+   "why": "Two AIs read the summary of each paper, not all of it. They could have blind spots, and some pieces are about the companies that made them. No person has checked a single one."
   },
   {
    "what": "The superintelligence group",
