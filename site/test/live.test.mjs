@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { KINDS } from '../public/core.js';
+import { KINDS, LOOK } from '../public/core.js';
 
 const root = new URL('../../', import.meta.url).pathname;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
@@ -25,7 +25,7 @@ const read = (f) => fs.readFileSync(path.join(pub, f), 'utf8');
 
 test('two pages, a page per result, and every file they point at is there', () => {
   build({ ...example, madeUp: false, asked: '2026-12-24' });
-  const pages = ['index.html', 'math.html', ...Object.keys(KINDS).map((k) => `r/${k}/index.html`)];
+  const pages = ['index.html', 'math.html', 'explore.html', ...Object.keys(KINDS).map((k) => `r/${k}/index.html`)];
   for (const f of pages) {
     const h = read(f);
     assert.doesNotMatch(h, /\{\{|undefined|MADE-UP|made-up votes|this preview|^Preview/im, f);
@@ -48,6 +48,7 @@ test('two pages, a page per result, and every file they point at is there', () =
   assert.match(read('r/bee/index.html'), /og:title" content="I got The Bee Defender\./);
   assert.match(read('r/bee/index.html'), /og\/r-bee\.png/);
   assert.match(read('index.html'), new RegExp(`og/${real.level}\\.png`));
+  for (const k of [...Object.keys(LOOK), 'split']) assert.ok(fs.existsSync(path.join(pub, `og/${k}.png`)), k);
   assert.ok(read('index.html').length < 60000, 'the front page stays light, with the list of expert pieces in it');
 });
 test('without a panel the site still builds, and made-up answers never do', () => {

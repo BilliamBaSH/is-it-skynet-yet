@@ -1,11 +1,12 @@
 // Draws the page from the results. It never works anything out: if a number is wrong here, fix it in math/.
-import { LOOK, THINGS, esc, day, hours, search } from './core.js';
+import { look, SPLIT, THINGS, esc, day, hours, search } from './core.js';
 import { art } from './art.js';
 
 // A level with everything the page needs to show it.
 export const level = (d, key) => {
+  if (key === 'split') return { key, ...SPLIT, index: -1 };
   const i = d.levels.findIndex((l) => l.key === key);
-  return { ...d.levels[i], ...LOOK[key], index: i, to: d.levels[i + 1]?.from ?? 100 };
+  return { ...d.levels[i], ...look(key), index: i, to: d.levels[i + 1]?.from ?? 100 };
 };
 export function facts(d) {
   const last = d.releases.filter((r) => r.date <= d.today).at(-1);
@@ -13,7 +14,6 @@ export function facts(d) {
     ms: d.meters,
     used: d.meters.filter((m) => d.used.includes(m.key)),
     v: level(d, d.level),
-    near: level(d, d.near.to),
     skill: level(d, d.skills.latest.level),
     last,
   };
@@ -32,32 +32,56 @@ const when = (s) =>
     : day(s, false);
 
 export function scale(d) {
-  const { v, skill } = facts(d);
+  const { v, used, skill } = facts(d);
   const rows = d.levels
     .map((l) => level(d, l.key))
     .reverse()
     .map((l) => {
-      return `<li style="background:${l.bg};color:${l.fg}"><b>${l.name}</b><span class="flags">${l.key === v.key ? '<em>Do people think it’s conscious?</em>' : ''}${l.key === skill.key ? '<em class="b">Can it do your job?</em>' : ''}</span></li>`;
+      return `<li style="background:${l.bg};color:${l.fg}"><b>${l.name}</b><span class="flags">${
+        l.key === v.key
+          ? '<em>Do people think it’s conscious?</em>'
+          : v.key === 'split'
+            ? used
+                .filter((m) => m.level === l.key)
+                .map((m) => `<em>${GROUP[m.key]}</em>`)
+                .join('')
+            : ''
+      }${l.key === skill.key ? '<em class="b">Can it do your job?</em>' : ''}</span></li>`;
     });
   return `<ol class="scale" aria-label="AI terror scale, highest first">${rows.join('')}</ol>`;
 }
 export function scaleRead(d) {
   const { v, used, skill } = facts(d);
   const s = d.skills.latest;
-  return `<div><h3>Do people think it’s conscious? ${v.name}.</h3><p>The index is at ${d.score.toFixed(1)}, averaged over ${spheres(used)}. Each level is 20 points.</p></div>
+  return `<div><h3>Do people think it’s conscious? ${v.name}.</h3><p>${standings(used)} Each level is 20 points.</p></div>
 <div><h3>Can it do your job? ${skill.name}.</h3><p>${esc(s.name)} finishes a ${hours(s.min).replace(' h', '-hour')} job about half the time, <a href="${d.skills.url}">says METR</a>. That’s ${d.skills.steps[skill.index].says.replace(' or more', '')}${s.min < 1.1 * d.skills.steps[skill.index].from ? ', just barely' : ''}. METR’s own range runs from ${hours(s.low)} to ${Math.round(s.high / 60).toLocaleString('en-US')} h, so don’t lean on that number too hard.</p></div>`;
 }
 // One decimal, and no “.0”.
 export const one = (x) => String(+x.toFixed(1));
-const spheres = (used) =>
-  join(
-    used.map(
-      (m) =>
-        ({ people: 'polls', experts: 'the experts', news: 'the superintelligence pieces', models: 'the models' })[
-          m.key
-        ],
-    ),
-  );
+// What each group is called in a sentence, and what each one says today.
+export const GROUP = {
+  people: 'The poll',
+  experts: 'The experts',
+  news: 'The superintelligence pieces',
+  models: 'The models',
+};
+export const INSIDE = {
+  people: 'in the poll',
+  experts: 'with the experts',
+  news: 'in the superintelligence pieces',
+  models: 'with the models',
+};
+const be = (m) => (m.key === 'people' ? 'is' : 'are');
+const lower = (s) => s[0].toLowerCase() + s.slice(1);
+export const standings = (used) =>
+  `${GROUP[used[0].key]} ${be(used[0])} at ${one(used[0].score)}%${used
+    .slice(1)
+    .map((m, i, l) => `${i === l.length - 1 ? ' and' : ','} ${lower(GROUP[m.key])} ${be(m)} at ${one(m.score)}%`)
+    .join('')}.`;
+export const whoSays = (d) =>
+  facts(d)
+    .used.map((m) => `${GROUP[m.key]} ${m.key === 'people' ? 'says' : 'say'} “${look(m.level).word}”`)
+    .join(' ');
 
 export function bar(c, label) {
   const t = c.yes + c.unsure + c.no;
@@ -224,22 +248,30 @@ export function yearsTable(d) {
 }
 
 export function rule(d) {
-  const { v } = facts(d);
+  const { v, used } = facts(d);
+  const on = (l) => (v.key === 'split' ? used.some((m) => m.level === l.key) : l.key === v.key);
   return `<ol class="steps">${d.levels
     .map((x) => level(d, x.key))
     .map(
       (l) =>
-        `<li${l.key === v.key ? ' class="on"' : ''}><i style="background:${l.bg}"></i>${l.from} to ${l.to}<span><b>${l.word}</b></span></li>`,
+        `<li${on(l) ? ' class="on"' : ''}><i style="background:${l.bg}"></i>${l.from} to ${l.to}<span><b>${l.word}</b></span></li>`,
     )
     .join('')}</ol>
-<details><summary>Every answer so far</summary><ul class="log">${d.log.map((x) => `<li>${day(x.date)}<b>${LOOK[x.level].word}</b></li>`).join('')}</ul>
+<p class="fine">If the groups land on different steps, the page says “${SPLIT.word}” and who says what.</p>
+<details><summary>Every answer so far</summary><ul class="log">${d.log.map((x) => `<li>${day(x.date)}<b>${look(x.level).word}</b></li>`).join('')}</ul>
 <p class="fine">${d.log.length > 1 ? `It has changed its mind ${d.log.length - 1} ${d.log.length === 2 ? 'time' : 'times'}.` : 'It hasn’t changed its mind yet. Give it a model release or two.'}</p></details>`;
 }
 
 // ---------- for the data nerds
 const src = (u, t) => `<a href="${esc(u)}" rel="noopener nofollow">${t}</a>`;
+// p is one place on the scale, or one per group.
 const track = (p, level, num, label, on) =>
-  `<li${on ? ' class="on"' : ''}><div class="wr"><span>${label}</span><span class="wv">${num} <b>${level}</b></span></div><div class="track" aria-hidden="true"><i style="left:${Math.min(99.2, Math.max(0.8, p)).toFixed(1)}%"></i></div></li>`;
+  `<li${on ? ' class="on"' : ''}><div class="wr"><span>${label}</span><span class="wv">${num} <b>${level}</b></span></div><div class="track" aria-hidden="true">${[
+    p,
+  ]
+    .flat()
+    .map((x) => `<i style="left:${Math.min(99.2, Math.max(0.8, x)).toFixed(1)}%"></i>`)
+    .join('')}</div></li>`;
 const spell = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n;
 
 export function working(d) {
@@ -251,15 +283,10 @@ export function working(d) {
     const [a, b] = m.range;
     return `<tr><th scope="row">${m.name}</th><td>${m.key === 'people' ? `${m.yes} of every 100 adults` : `${m.yes} of ${m.n} ${what[m.key]}`}</td><td class="num">${m.score.toFixed(1)}</td><td class="num">${m.key === 'people' ? `${Math.round(a)} to ${Math.round(b)}` : 'Not a poll'}</td></tr>`;
   };
-  const sum = used.reduce((s, m) => s + m.score, 0);
-  return `<p class="eq">${used.length > 1 ? `${used.map((m) => m.score.toFixed(1)).join(' + ')} = ${sum.toFixed(1)}. Split ${spell(used.length)} ways, that’s` : 'Only one counts today, so it’s'} <b>${d.score.toFixed(1)}</b>. Anything from ${v.from} to ${v.to} gets <b>“${esc(v.word)}”</b></p>
+  return `<p class="eq">${standings(used)} ${used.length < 2 ? 'Only one counts today, so its step is the word' : v.key === 'split' ? `They land on different steps. ${whoSays(d)} So the big word is` : `${used.length === 2 ? 'Both' : `All ${spell(used.length)}`} land between ${v.from} and ${v.to}, so that’s the word`}: <b>“${esc(v.word)}”</b></p>
 <details><summary>Show the working</summary><div class="scroll mathbox"><table class="math"><thead><tr><th>Who</th><th>Said yes</th><th class="num">Share</th><th class="num">Give or take</th></tr></thead><tbody>${ms.map(row).join('')}</tbody></table></div>
-<p class="fine">“Give or take” is how far off the poll could be, since it only asked some people. The rest aren’t random samples, so a range would make them look surer than they are.</p>${
-    d.split
-      ? `
-<p class="fine">The same average for the other two answers is ${one(d.split.unsure)} not sure and ${one(d.split.no)} no. The word only follows yes, so the score by itself can’t tell “no” from “nobody knows.”</p>`
-      : ''
-  }</details>`;
+<p class="fine">“Give or take” is how far off the poll could be, since it only asked some people. The rest aren’t random samples, so a range would make them look surer than they are.</p>
+<p class="fine">The word only follows yes, so by itself it can’t tell “no” from “nobody knows.” Not sure is ${join(used.map((m) => `${one((100 * m.unsure) / (m.yes + m.unsure + m.no))}% ${INSIDE[m.key]}`))}.</p></details>`;
 }
 
 export function doubt(d) {
@@ -267,11 +294,21 @@ export function doubt(d) {
   const rest = all.slice(1);
   const ours = all[0].level;
   const off = rest.filter((x) => x.level !== ours).length;
-  const to = [...new Set(rest.filter((x) => x.level !== ours).map((x) => `“${LOOK[x.level].word}”`))];
+  const to = [...new Set(rest.filter((x) => x.level !== ours).map((x) => `“${look(x.level).word}”`))];
   const say = off === 0 ? 'Pretty sure.' : off * 2 < rest.length ? 'Fairly.' : 'Not very.';
   return `<h3>How sure is the big word? <span class="nb">${say}</span></h3>
 <p>A script did the same math ${spell(rest.length)} other fair ways. ${off ? `${spell(off)[0].toUpperCase() + spell(off).slice(1)} of them ${off === 1 ? 'says' : 'say'} ${to.join(' or ')} instead.` : 'Every one of them gives the same word.'}</p>
-<details><summary>See all ${spell(all.length)}</summary><ol class="tracks">${all.map((x) => track(x.score, esc(LOOK[x.level].word), x.score.toFixed(1), x.label, x.ours)).join('')}</ol>
+<details><summary>See all ${spell(all.length)}</summary><ol class="tracks">${all
+    .map((x) =>
+      track(
+        x.parts.map((p) => p.score),
+        esc(look(x.level).word),
+        join(x.parts.map((p) => one(p.score))),
+        x.label,
+        x.ours,
+      ),
+    )
+    .join('')}</ol>
 ${second(d)}</details>${talk(d)}`;
 }
 // What the two AIs told each other where they disagreed. The score never uses it.
@@ -283,7 +320,7 @@ export function talk(d) {
   const was = (s) => `Claude said ${CALL[s[0]]}, Astra said ${CALL[s[1]]}`;
   const agree = t.list.filter((x) => x.end[0] === x.end[1]).length;
   return `<details id="talk"><summary>What Claude and Astra said to each other</summary>
-<p>They read ${t.split} ${t.split === 1 ? 'piece' : 'pieces'} differently, so afterward they talked ${t.list.length === t.split ? (t.split === 1 ? 'it' : 'them') : `${t.list.length} of them`} over. They ended up agreeing on ${agree}.${t.small ? ` Another ${t.small} they only split between “no answer in it” and “not about this,” and neither of those counts.` : ''} None of this changes the score, which only uses what each one said alone.</p>
+<p>They read ${t.split} ${t.split === 1 ? 'piece' : 'pieces'} differently, so afterward they talked ${t.list.length === t.split ? (t.split === 1 ? 'it' : 'them') : `${t.list.length} of them`} over. They ended up agreeing on ${agree}.${t.small ? ` Another ${t.small} they only split between “no answer in it” and “not about this,” and neither of those counts.` : ''} None of this changes the big word, which only uses what each one said alone.</p>
 <p>Alone, ${pct(t.before)}% yes over ${t.before.n} pieces. After talking, it’d be ${pct(t.after)}% yes over ${t.after.n}.</p>
 <ul class="items">${t.list.map((x) => `<li class="item"><div>${src(x.url, esc(x.text))}<p>${esc(x.src)}, ${day(x.date)}. ${was(x.first)}.</p>${x.lines.map(([who, said]) => `<p class="why"><b>${who === 'claude' ? 'Claude' : 'Astra'}:</b> ${esc(said)}</p>`).join('')}<p>${x.end[0] === x.end[1] ? `After talking, both said ${CALL[x.end[0]]}.` : `They still don’t agree. ${was(x.end)}.`}</p></div></li>`).join('')}</ul></details>`;
 }
@@ -369,8 +406,13 @@ export function method(d) {
 <p>It gets a new number every time the math changes, so you can say which one you’re picking on.${d.site?.method ? ` ${src(d.site.method, 'Read the whole method')}.` : ''}${d.site?.repo ? ` ${src(d.site.repo, 'Read the code')}.` : ''}</p>
 <ul class="dots">${n.map((c) => `<li><b>${esc(c.version)}, ${day(c.date)}.</b> ${esc(c.what)}</li>`).join('')}</ul></details>`;
 }
+const linked = (l) => (l || []).filter((s) => /^https:\/\//.test(s.url)).map((s) => src(s.url, esc(s.name)));
+export function follow(site) {
+  const l = linked(site.follow);
+  return l.length ? `<p>${esc(site.credit)} is on ${join(l)}.</p>` : '';
+}
 export function support(site) {
-  const l = (site.support || []).filter((s) => /^https:\/\//.test(s.url)).map((s) => src(s.url, esc(s.name)));
+  const l = linked(site.support);
   return l.length
     ? `<p>If you like this kind of thing, you can support ${esc(site.credit)}’s projects on ${join(l, 'or')}.</p>`
     : '';

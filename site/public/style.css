@@ -1809,7 +1809,7 @@ footer {
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
-#dial {
+.dial {
   appearance: none;
   -webkit-appearance: none;
   display: block;
@@ -1821,7 +1821,7 @@ footer {
   cursor: grab;
   touch-action: pan-y;
 }
-#dial::-webkit-slider-thumb {
+.dial::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 14px;
   height: 36px;
@@ -1830,7 +1830,7 @@ footer {
   background: #fff;
   box-shadow: 0 0 0 3px #111;
 }
-#dial::-moz-range-thumb {
+.dial::-moz-range-thumb {
   width: 14px;
   height: 36px;
   border: 0;
@@ -1838,7 +1838,7 @@ footer {
   background: #fff;
   box-shadow: 0 0 0 3px #111;
 }
-#dial:focus-visible {
+.dial:focus-visible {
   outline-color: #ffd100;
 }
 .near {
@@ -2710,7 +2710,7 @@ footer :focus-visible,
 #data-spot :focus-visible {
   outline-color: currentcolor;
 }
-#dial:focus-visible {
+.dial:focus-visible {
   outline-color: #fff;
 }
 .unseen {
@@ -2740,4 +2740,32 @@ footer :focus-visible,
 }
 .lost .say p {
   margin-top: 18px;
+}
+#data-spot .more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+/* ---------- one number and one slider per group */
+.group + .group {
+  margin-top: 12px;
+}
+.group .score {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.group .score b {
+  font-size: 40px;
+}
+.group .score span {
+  flex: 1;
+}
+.group .flag {
+  margin-left: 0;
+  align-self: center;
+  vertical-align: 0;
+}
+.group .dial {
+  margin-top: 0;
 }

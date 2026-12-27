@@ -1,6 +1,6 @@
 {
  "approved": "2026-12-25",
- "looked": "2026-12-25T19:35Z",
+ "looked": "2026-12-26T19:35Z",
  "rule": [
   "News: it’s from an outlet I approved, and the headline or web address says “superintelligence” or “superintelligent.”",
   "Papers and essays: the title or address says the same thing, anyone can read it for free, and the author passes the same check as my experts. Each person counts once, with their latest one.",
@@ -74,6 +74,19 @@
    "title": "Superintelligence is here, and we’re not ready",
    "date": "2026-12-24",
    "url": "https://www.axios.com/2026/12/24/superintelligence-were-not-ready"
+  },
+  {
+   "id": "news-2026-12-18-the-psychology-of-superintelligence",
+   "outlet": "Psychology Today",
+   "title": "The Psychology of Superintelligence",
+   "date": "2026-12-18",
+   "url": "https://www.psychologytoday.com/us/blog/psychological-science-meets-the-streets/202612/the-psychology-of-superintelligence",
+   "calls": {
+    "person": {
+     "side": "no",
+     "why": "It says superintelligence is likely within two years, so it isn’t here yet."
+    }
+   }
   },
   {
    "id": "news-2026-12-16-china-ai-race-superintelligence-safety",

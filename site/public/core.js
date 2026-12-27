@@ -12,6 +12,9 @@ export const LOOK = {
   high: { word: 'Looks like it.', bg: '#ff8200', fg: '#111111' },
   severe: { word: 'Yes.', bg: '#c8102e', fg: '#ffffff' },
 };
+// What it says when the groups land on different levels. It isn't a level itself, so it stays out of LOOK.
+export const SPLIT = { name: 'Split', word: 'They don’t agree.', bg: '#3a3a3a', fg: '#ffffff' };
+export const look = (key) => (key === 'split' ? SPLIT : LOOK[key]);
 export const SIDES = ['yes', 'unsure', 'no'];
 // Roughly from the ones scientists are surest about to the one they aren't.
 export const THINGS = [

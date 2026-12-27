@@ -1,7 +1,12 @@
 {
- "version": "0.9.2",
- "date": "2026-12-25",
+ "version": "0.10",
+ "date": "2026-12-27",
  "changes": [
+  {
+   "version": "0.10",
+   "date": "2026-12-27",
+   "what": "The poll and the experts get their own numbers now, and I stopped averaging them. If every group that counts lands on the same level, that’s the word. If they don’t, the page says who says what. The average mixed two different things, and it could move when nobody had changed their mind: if no new expert pieces came in, the old ones would run out and 8.5 would have jumped to 17. The script also searches for “phenomenal consciousness” now, which is what philosophers call having an inner experience. The word stayed the same."
+  },
   {
    "version": "0.9.2",
    "date": "2026-12-25",
@@ -60,8 +65,8 @@
  ],
  "poke": [
   {
-   "what": "The average",
-   "why": "A poll of 1,344 adults and a small pile of papers and essays each get half the say. Nothing in statistics says that’s the right split."
+   "what": "The poll is close to the line",
+   "why": "It’s good to about 3 points either way, and it’s 3 points from the next step. So the next poll could split the word by luck, without anybody changing their mind."
   },
   {
    "what": "Who’s an expert",
@@ -81,7 +86,7 @@
   },
   {
    "what": "The question",
-   "why": "The poll asks about “sentient.” Experts mostly say “conscious.” The score treats them as the same thing, and philosophers don’t."
+   "why": "The poll asks about “sentient.” Experts mostly say “conscious.” I treat them as the same thing, and philosophers don’t."
   },
   {
    "what": "Who’s counted",

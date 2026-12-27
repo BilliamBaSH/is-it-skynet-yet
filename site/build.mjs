@@ -24,11 +24,13 @@ import {
   sourceTable,
   placeTable,
   method,
+  follow,
   support,
 } from './public/render.js';
 import {
   tabs,
   evidenceShort,
+  splitLine,
   gauge,
   jobDial,
   proofs,
@@ -47,7 +49,7 @@ import {
   windowBars,
   team,
 } from './parts.mjs';
-import { checkResults } from '../contract/check.mjs';
+import { checkResults, checkPapers } from '../contract/check.mjs';
 
 const root = new URL('.', import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), 'utf8');
@@ -95,7 +97,7 @@ const d = {
   house,
   site: { credit: site.credit, method: site.method, repo: site.repo, firebase: site.firebase || null },
 };
-const { v, skill, last } = facts(d);
+const { v, ms, skill, last } = facts(d);
 // In the preview both pages are one file, so a link to the other page is a jump. On the site they're two files.
 const math = (id = 'math') => (preview ? `#${id}` : id === 'math' ? 'math.html' : `math.html#${id}`);
 const front = preview ? '#top' : './';
@@ -116,7 +118,7 @@ const brief = (sphere) =>
     .map(({ side, second, text, url, src, date, paid, free }) => ({ side, second, text, url, src, date, paid, free }));
 const forFront = {
   ...base,
-  score: +d.score.toFixed(1),
+  dials: ms.filter((m) => d.used.includes(m.key)).map((m) => ({ key: m.key, score: +m.score.toFixed(1) })),
   levels: d.levels,
   era: { id: (trial ? 'test-' : '') + last.id, name: last.name },
   eras: Object.fromEntries(d.releases.map((r) => [(trial ? 'test-' : '') + r.id, r.name])),
@@ -161,6 +163,13 @@ const pictures = preview
 const title = NAME;
 const url = (site.url || '').replace(/\/$/, '');
 const files = preview && url ? `${url}/` : ''; // The preview is one page with no files beside it, so its downloads come from the live site.
+const papersFile = new URL('papers.json', from);
+const papers = results.dataset && fs.existsSync(papersFile) ? JSON.parse(fs.readFileSync(papersFile, 'utf8')) : null;
+if (papers) {
+  const off = checkPapers(papers);
+  if (off.length) stop('Can’t draw the explore page:\n- ' + off.join('\n- '));
+}
+const explore = papers ? (preview ? `${files}explore` : 'explore.html') : '';
 const desc = `${QUESTION} ${v.word} That’s what people believe, not what’s true.`;
 if (!preview && !trial && !url)
   console.warn(
@@ -212,6 +221,7 @@ const fill = {
   QUESTION,
   WORD: v.word,
   EVLINE: evidenceShort(d),
+  SPLITLINE: splitLine(d),
   EVSCORE: `${Math.max(d.evidence.no, d.evidence.yes)} to ${Math.min(d.evidence.no, d.evidence.yes)}`,
   BUILDING: building(),
   PANEL: panel(d, math),
@@ -233,7 +243,8 @@ const fill = {
   ARROWS: `Do people think it’s conscious? ${v.name}. Can it do your job? ${skill.name}.`,
   SINCE: d.polls.main.waves[0].date.slice(0, 4),
   FACTS: topFacts(d, math),
-  DATASET: dataset(d, math, files),
+  DATASET: dataset(d, math, files, explore),
+  EXPLORELINK: explore ? `<a href="${explore}">Explore it your way</a>` : '',
   DATASETMATH: datasetMath(d, files),
   SURVEYS: surveys(d),
   WINDOWS: windowBars(d),
@@ -263,6 +274,7 @@ const fill = {
   DATE: day(d.today),
   PLACES: placeTable(d),
   METHOD: method(d),
+  FOLLOW: follow(site),
   SUPPORT: support(site),
   CREDIT: esc(site.credit),
   SOURCES: sourceTable(d),
@@ -293,8 +305,13 @@ const draw = (html, extra) =>
     .replace(/data-proof="([\w-]+)">Says who\?</g, (x, k) =>
       base.proof[k] ? `data-proof="${k}" aria-label="Says who? ${esc(base.proof[k].claim)}">Says who?<` : x,
     );
+const NEEDS = {
+  'front.js': ['shared.js', 'core.js', 'store.js', 'art.js', 'card.js'],
+  'math.js': ['shared.js', 'core.js', 'store.js', 'render.js'],
+  'explore.js': ['core.js', 'explore-core.js'],
+};
 const module = (f) =>
-  `${['shared.js', 'core.js', 'store.js', ...(f === 'front.js' ? ['art.js', 'card.js'] : ['render.js'])].map((x) => `<link rel="modulepreload" href="${x}">`).join('')}\n<script type="module" src="${f}"></script>`;
+  `${NEEDS[f].map((x) => `<link rel="modulepreload" href="${x}">`).join('')}\n<script type="module" src="${f}"></script>`;
 
 let size;
 if (preview) {
@@ -321,7 +338,7 @@ if (preview) {
     draw(read('math.html'), {
       SOCIAL: social(
         `Check our math: ${NAME}`,
-        'Where every number comes from, how the score works, and what’s wrong with it.',
+        'Where every number comes from, how the big word gets picked, and what’s wrong with it.',
         v.key,
         pictured,
         'math',
@@ -346,6 +363,25 @@ if (preview) {
         .replace('<head>', '<head>\n<base href="/">')
         .replace(/href="#/g, `href="r/${k}/#`),
     );
+  // The explore page: every sorted paper, filtered in the browser. Its data is a file of its own, so the other pages stay light.
+  for (const f of ['explore.html', 'papers.json']) fs.rmSync(new URL('public/' + f, root), { force: true });
+  if (papers) {
+    const about =
+      'Pick how far back to look, who’s speaking and which AI read the papers, and see what they say about AI being conscious.';
+    const wave = ({ date, label, yes, no, unsure, n, url }) => ({ date, label, yes, no, unsure, n, url });
+    const poll = (x) => ({ question: x.question, waves: x.waves.map(wave) });
+    put(
+      'explore.html',
+      draw(read('explore.html'), {
+        EXPLOREDESC: about,
+        SOCIAL: social(`See it your way: ${NAME}`, about, v.key, pictured, 'explore'),
+        HELD: `${papers.held} papers that are also on the expert or superintelligence lists are left out for now.`,
+        DATA: json({ today: d.today, windows: d.windows, poll: poll(d.polls.main), second: poll(d.polls.second) }),
+        JS: module('explore.js'),
+      }),
+    );
+    fs.copyFileSync(papersFile, new URL('public/papers.json', root));
+  }
   // Without this, the host answers a mistyped address with the front page, and it can't find its own files from there.
   put('404.html', draw(read('404.html'), {}));
   put('everything.csv', table);
@@ -361,5 +397,5 @@ if (preview) {
   if (fs.existsSync(answers)) fs.cpSync(answers, new URL('public/answers/', root), { recursive: true });
 }
 console.log(
-  `${d.today}  "${v.word}"  ${d.score.toFixed(1)}  ${v.name}, jobs ${skill.name}  ${Math.round(size / 1024)} KB  ${preview ? out : 'public/'}`,
+  `${d.today}  "${v.word}"  ${v.name}, jobs ${skill.name}  ${Math.round(size / 1024)} KB  ${preview ? out : 'public/'}`,
 );

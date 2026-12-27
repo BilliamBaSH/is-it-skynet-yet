@@ -1,4 +1,4 @@
-// Turns math/data into math/out: results.json (everything the website needs), everything.csv, and live.js (these same rules, for a browser).
+// Turns math/data into math/out: results.json (everything the website needs), papers.json (every sorted paper, for the explore page), everything.csv, and live.js (these same rules, for a browser).
 //   node build.mjs
 //   TODAY=2027-01-15 node build.mjs --dry    works out another day and prints it, saves nothing
 import fs from 'node:fs';
@@ -19,7 +19,8 @@ import {
 } from './score.mjs';
 import { RULE, counted, person, talked } from './experts.mjs';
 import { progress, rows } from './dataset.mjs';
-import { checkResults } from '../contract/check.mjs';
+import { explorer } from './explorer.mjs';
+import { checkResults, checkPapers } from '../contract/check.mjs';
 
 const root = new URL('.', import.meta.url);
 const json = (p, or) => {
@@ -202,7 +203,6 @@ export function results(raw, today) {
   const history = raw.history.filter((x) => x.date !== today);
   history.push({
     date: today,
-    score: +v.score.toFixed(1),
     level: v.level,
     method: raw.method.version,
     parts: Object.fromEntries(ms.filter((m) => v.used.includes(m.key)).map((m) => [m.key, +m.score.toFixed(1)])),
@@ -210,7 +210,7 @@ export function results(raw, today) {
   history.sort((a, b) => a.date.localeCompare(b.date));
 
   const out = {
-    format: 4,
+    format: 5,
     today,
     ...v,
     levels: LEVELS,
@@ -221,7 +221,7 @@ export function results(raw, today) {
     items: items.map((i) => (isFresh(i, today) ? i : { ...i, old: true })),
     method: {
       ...raw.method,
-      poke: raw.method.poke.map((p) => ({ ...p, why: p.why.replace('{cutoff}', cutoffExample(v.score)).trim() })),
+      poke: raw.method.poke.map((p) => ({ ...p, why: p.why.replace('{cutoff}', cutoffExample(ms)).trim() })),
     },
     experts: {
       rule: raw.rule.rule,
@@ -291,8 +291,16 @@ export function results(raw, today) {
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const today = process.env.TODAY || todayInNewYork();
   const dry = process.argv.includes('--dry');
-  const r = results(load(), today);
-  const bad = checkResults(r.out);
+  const raw = load();
+  const r = results(raw, today);
+  const papers = raw.papers?.length
+    ? explorer(raw.papers, raw.paperLabels || {}, [
+        ...raw.pieces,
+        ...(raw.older || []),
+        ...(raw.superPieces?.pieces || []),
+      ])
+    : null;
+  const bad = [...checkResults(r.out), ...(papers ? checkPapers(papers) : [])];
   if (bad.length) {
     console.error('These results would break the website, so nothing was saved:\n- ' + bad.join('\n- '));
     process.exit(1);
@@ -307,11 +315,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process
     put('out/results.json', JSON.stringify(r.out, null, 1));
     put('out/everything.csv', r.csv);
     put('out/live.js', browserFile());
+    if (papers) put('out/papers.json', JSON.stringify(papers).replaceAll('],[', '],\n['));
     fs.rmSync(new URL('out/answers/', root), { recursive: true, force: true });
     for (const x of r.runs) put(`out/answers/${encodeURIComponent(x.id)}.json`, JSON.stringify(x, null, 1));
   }
   const m = (k) => r.out.meters.find((x) => x.key === k);
   console.log(
-    `${today}  score ${r.out.score.toFixed(1)}  ${r.out.level}  (${r.out.used.map((k) => `${k} ${m(k).score.toFixed(1)}`).join(', ')})  jobs ${r.out.skills.latest.level}${dry ? '  nothing saved' : ''}`,
+    `${today}  ${r.out.level}  (${r.out.used.map((k) => `${k} ${m(k).score.toFixed(1)}`).join(', ')})  jobs ${r.out.skills.latest.level}${dry ? '  nothing saved' : ''}`,
   );
 }

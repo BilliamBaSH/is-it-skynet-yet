@@ -1,0 +1,408 @@
+/* The explore page. It has its own small stylesheet, so it stays light and can’t change the other two. */
+@font-face {
+  font-family: Overpass;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/overpass-latin-400-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: Overpass;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/overpass-latin-700-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: Overpass;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/overpass-latin-900-normal.woff2) format('woff2');
+}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #141414);
+  --ink: light-dark(#111, #f5f5f5);
+  --soft: light-dark(#595959, #b3b3b3);
+  --line: light-dark(#d6d6d6, #3d3d3d);
+  --link: light-dark(#0057b8, #7db8ff);
+  --lit: #ffd100;
+  --fog: light-dark(#d0d0d0, #5a5a5a);
+  --no: light-dark(#111, #f5f5f5);
+  --onno: light-dark(#fff, #111);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.5 Overpass,
+    'Arial Narrow',
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+.back {
+  background: var(--lit);
+  color: #111;
+  --link: #111;
+  font-weight: 700;
+}
+.top {
+  background: var(--lit);
+  color: #111;
+  --ink: #111;
+  --link: #111;
+}
+.back,
+.top,
+main,
+footer {
+  padding: 0 max(5vw, 18px);
+}
+.back {
+  padding-block: 14px 0;
+}
+.back a {
+  display: inline-block;
+  padding: 8px 0;
+  margin-right: 24px;
+}
+.top {
+  padding-block: 14px 26px;
+}
+main {
+  padding-block: 30px 10px;
+}
+footer {
+  padding-block: 20px 40px;
+}
+.top > *,
+main > *,
+footer > *,
+.back > * {
+  max-width: 1160px;
+  margin-inline: auto;
+}
+h1 {
+  font-weight: 900;
+  font-size: clamp(38px, 7vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+h2 {
+  font-weight: 900;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: 10px;
+  max-width: none;
+}
+.lead span {
+  display: block;
+  max-width: 62ch;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  margin-top: 20px;
+}
+legend {
+  padding: 0;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.opts input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.opts label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 3px 13px 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.opts input:checked + label {
+  background: var(--ink);
+  color: var(--bg);
+}
+.top .opts input:checked + label {
+  color: #fff;
+}
+.opts input:focus-visible + label {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+.opts input:disabled + label {
+  border-style: dashed;
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hint {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.fine {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: 70ch;
+}
+#people {
+  margin-bottom: 14px;
+}
+.cols + .fine,
+#timefine {
+  margin-top: 8px;
+}
+.n {
+  font-weight: 900;
+  font-size: clamp(72px, 16vw, 120px);
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  margin-bottom: 8px;
+}
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 52px;
+  margin-top: 16px;
+}
+.bar i {
+  font-style: normal;
+  font-weight: 900;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  padding: 3px 0 0 9px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bar i.thin {
+  padding-left: 0;
+  justify-content: center;
+  font-size: 15px;
+}
+.yes {
+  background: var(--lit);
+  color: #111;
+}
+.unsure {
+  background: var(--fog);
+  color: var(--ink);
+}
+.no {
+  background: var(--no);
+  color: var(--onno);
+}
+.rest {
+  background: repeating-linear-gradient(135deg, var(--fog) 0 5px, var(--bg) 5px 10px);
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0 8px;
+  font-size: 16px;
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.key i {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+section {
+  margin-top: 44px !important;
+  padding-top: 24px;
+  border-top: 4px solid var(--ink);
+}
+section > p:not(.fine) {
+  margin-top: 8px;
+  max-width: 66ch;
+}
+.who {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: center;
+  margin-top: 14px;
+}
+.who .bar {
+  margin: 0;
+  height: 38px;
+}
+.who .fine {
+  grid-column: 2;
+}
+.cols {
+  display: flex;
+  gap: clamp(2px, 0.8vw, 10px);
+  height: 220px;
+  margin-top: 20px;
+  align-items: flex-end;
+}
+.cols li {
+  flex: 1 1 0;
+  height: 100%;
+}
+.cols div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: center;
+}
+.cols b {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.cols u {
+  display: block;
+  text-decoration: none;
+}
+.cols u + u {
+  margin-top: 1px;
+}
+.cols span {
+  border-top: 2px solid var(--ink);
+  font-size: 14px;
+  line-height: 1.2;
+  padding-top: 5px;
+  height: 42px;
+  white-space: nowrap;
+  overflow: visible;
+}
+.find {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+#q {
+  width: 100%;
+  max-width: 460px;
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 4px 14px 0;
+  font-size: 17px;
+}
+#list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  max-width: 860px;
+}
+#list a,
+#list strong {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.said {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.said span {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 7px 9px 4px;
+  border-radius: 4px;
+}
+.said .blank {
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--soft);
+  font-weight: 400;
+}
+.more {
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 4px 20px 0;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: none;
+  font-weight: 900;
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .opts label {
+    padding-inline: 11px;
+  }
+  .who {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .who .fine {
+    grid-column: 1;
+  }
+  .who b {
+    margin-top: 8px;
+  }
+  .cols {
+    height: 190px;
+  }
+  .cols b {
+    font-size: 14px;
+  }
+}

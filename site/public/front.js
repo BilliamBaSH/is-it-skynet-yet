@@ -1,5 +1,5 @@
 import {
-  LOOK,
+  look,
   THINGS,
   HOME_KEYS,
   PAIRS,
@@ -61,45 +61,57 @@ $('vote').onclick = (e) => {
   if (finished) save();
 };
 
-// ---------- the scale: drag it to see what another score would say. It never saves anything.
-function tryScore(n) {
-  const i = d.levels.findLastIndex((l) => n >= l.from);
-  const l = LOOK[d.levels[i].key];
-  const today = Math.abs(n - d.score) < 0.05;
+// ---------- the scale: drag a group's number to see what the page would say. It never saves anything.
+const dials = [...document.querySelectorAll('.dial')];
+const start = d.dials.map((x) => x.score);
+const percent = (n) => `${+n.toFixed(1)}%`;
+
+function tryScores() {
+  const now = dials.map((x) => +x.value);
+  const at = now.map((n) => d.levels.findLastIndex((l) => n >= l.from));
+  const today = now.every((n, i) => Math.abs(n - start[i]) < 0.05);
   const top = $('top');
   const say = top.querySelector('.say');
+  const l = look(new Set(at).size > 1 ? 'split' : d.levels[at[0]].key);
   // Hold the height, so the scale doesn't slide out from under a thumb.
   say.style.minHeight = today ? '' : say.style.minHeight || `${say.offsetHeight}px`;
   $('scoreh').textContent = today ? 'Do people think it’s conscious?' : 'Just trying it';
-  $('flag').textContent = d.levels[i].name;
-  $('flag').style.background = l.bg;
-  $('flag').style.color = l.fg;
-  $('score').textContent = n.toFixed(1);
-  $('dial').setAttribute('aria-valuetext', `${n.toFixed(1)}, ${d.levels[i].name}. ${l.word}`);
+  dials.forEach((x, i) => {
+    const s = d.levels[at[i]];
+    const c = look(s.key);
+    const flag = x.parentNode.querySelector('.flag');
+    flag.textContent = s.name;
+    flag.style.background = c.bg;
+    flag.style.color = c.fg;
+    x.parentNode.querySelector('.score b').textContent = percent(now[i]);
+    x.setAttribute('aria-valuetext', `${percent(now[i])}, ${s.name}. The page says: ${l.word}`);
+  });
   $('word').textContent = l.word;
   top.style.background = l.bg;
   top.style.color = l.fg;
   [...document.querySelectorAll('.tabs li')].forEach((t, j) => {
-    t.classList.toggle('on', j === i);
-    if (j === i) t.setAttribute('aria-current', 'true');
+    const on = at.includes(j);
+    t.classList.toggle('on', on);
+    if (on) t.setAttribute('aria-current', 'true');
     else t.removeAttribute('aria-current');
   });
   $('sub').hidden = !today;
-  if ($('split')) $('split').hidden = !today;
   $('drill').hidden = today;
   top.querySelector('.quiet').hidden = !today;
   if (!today && !$('today')) {
     $('drill').innerHTML =
-      `This is only a test. Today it’s ${d.score.toFixed(1)}. <button class="txt" id="today">Back to today</button>`;
+      `This is only a test. Today it’s ${start.map(percent).join(' and ')}. <button class="txt" id="today">Back to today</button>`;
     $('today').onclick = () => {
-      $('dial').value = d.score;
-      tryScore(d.score);
-      $('dial').focus();
+      dials.forEach((x, i) => {
+        x.value = start[i];
+      });
+      tryScores();
+      dials[0].focus();
     };
   }
 }
 
-$('dial').oninput = () => tryScore(+$('dial').value);
+for (const x of dials) x.oninput = tryScores;
 
 // ---------- windows
 function drawWins() {
@@ -175,7 +187,7 @@ const base = d.live ? location.origin + '/' : 'https://your-site/';
 const link = () => `${base}${d.live ? `r/${kind(me)}` : ''}#${encode(me)}`;
 const row = () =>
   THINGS.map((t) => (t.key === 'ai' && me.ai === 'unsure' ? '🟧' : isLit(me, t.key) ? '🟨' : '⬛')).join('');
-const shareText = () => `Who’s home? I got ${KINDS[kind(me)].name}.\n${row()}\nWhat do you get?`;
+const shareText = () => `Who’s home? I got ${KINDS[kind(me)].name}.\n${row()}\nWhat do you get? #isitskynetyet`;
 
 function drawResult(err) {
   if (!finished) return;

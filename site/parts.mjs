@@ -1,18 +1,18 @@
 // The pieces of the pages that only get drawn once, when the site is built.
-import { LOOK, esc, day } from './public/core.js';
-import { level, bar, askedAIs, one } from './public/render.js';
+import { look, esc, day } from './public/core.js';
+import { level, facts, bar, askedAIs, one, whoSays, INSIDE } from './public/render.js';
 import { art } from './public/art.js';
 
 const src = (u, t) => `<a href="${esc(u)}" rel="noopener nofollow">${t}</a>`;
 const join = (l, w = 'and') => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} ${w} ${l.at(-1)}`);
 const people = (d) => d.polls.main.waves.at(-1);
 
-// The terror scale, small: five tabs, and today's runs straight into the page.
+// The terror scale, small: five tabs, and today's runs straight into the page. When the groups split, each one's tab lights up.
 export const tabs = (d) =>
   `<ol class="tabs" aria-label="AI terror scale">${d.levels
     .map((l) => {
       const x = level(d, l.key);
-      const on = l.key === d.level;
+      const on = d.level === 'split' ? facts(d).used.some((m) => m.level === l.key) : l.key === d.level;
       return `<li style="background:${x.bg};color:${x.fg}"${on ? ' class="on" aria-current="true"' : ''}>${x.name}</li>`;
     })
     .join('')}</ol>`;
@@ -30,28 +30,49 @@ export function evidenceShort(d) {
 
 const flag = (l, id) =>
   `<em class="flag"${id ? ` id="${id}"` : ''} style="background:${l.bg};color:${l.fg}">${l.name}</em>`;
-// Today's score on the scale, and the numbers that go into it. front.js lets people drag it.
+// Under the big word when the groups land on different levels: who says what.
+export const splitLine = (d) => (d.level === 'split' ? `<b>${whoSays(d)}</b> ` : '');
+// One slider for each group that counts, and what else there is. front.js lets people drag them.
 export function gauge(d) {
   const n = d.near;
-  const to = LOOK[n.to].word;
-  const by = n.by.toFixed(1);
+  const by = one(n.by);
+  const used = facts(d).used;
   const name = { people: 'The poll', experts: 'The experts', news: 'Super AI', models: 'The AIs' };
+  const who = {
+    people: () => 'of US adults say yes',
+    experts: (m) => `of ${m.n} expert pieces say yes`,
+    news: (m) => `of ${m.n} super AI pieces say it’s here`,
+    models: (m) => `of ${m.n} AI answers say yes`,
+  };
+  const then =
+    n.word === d.level
+      ? 'they still don’t agree'
+      : n.word === 'split'
+        ? 'they stop agreeing'
+        : `it says “${look(n.word).word}”`;
+  const move = `${by === '0' ? 'Any lower' : `${by} ${n.way === 'up' ? 'more ' : ''}${by === '1' ? 'point' : 'points'}${n.way === 'up' ? '' : ' lower'}`} ${INSIDE[n.key]} and ${then}${then.endsWith('”') ? '' : '.'}`;
   const news = d.meters.find((m) => m.key === 'news');
   const exp = d.meters.find((m) => m.key === 'experts');
   const pct = (x) => Math.min(100, Math.max(0, x)).toFixed(1);
   const row = (m) => {
     if (!m.counts || m.score == null)
       return `<li class="off"><span>${name[m.key]}</span><i></i><b>${m.key === 'models' ? (m.n || askedAIs(d) ? 'Not counted' : 'Not asked yet') : m.n ? 'Too few' : m.key === 'news' && d.news?.waiting.length ? 'Not read yet' : 'Nothing new'}</b></li>`;
-    return `<li><span>${name[m.key]}</span><i>${m.key === 'people' ? `<u style="left:${pct(m.range[0])}%;width:${pct(m.range[1] - m.range[0])}%"></u>` : ''}<em style="left:${pct(m.score)}%"></em></i><b>${m.score.toFixed(1)}</b></li>`;
+    return `<li><span>${name[m.key]}</span><i>${m.key === 'people' ? `<u style="left:${pct(m.range[0])}%;width:${pct(m.range[1] - m.range[0])}%"></u>` : ''}<em style="left:${pct(m.score)}%"></em></i><b>${one(m.score)}%</b></li>`;
   };
   return `<div class="gauge" id="gauge">
 <h2 class="gh" id="scoreh">Do people think it’s conscious?</h2>
-<p class="score"><b id="score">${d.score.toFixed(1)}</b> out of 100 ${flag(level(d, d.level), 'flag')}</p>
-${d.split ? `<p class="near" id="split">That’s the yes part. Not sure is ${one(d.split.unsure)} and no is ${one(d.split.no)}.</p>\n` : ''}<input type="range" id="dial" min="0" max="100" step="0.1" value="${d.score.toFixed(1)}" autocomplete="off" aria-label="Try another score">
+${used
+  .map(
+    (
+      m,
+    ) => `<div class="group" data-k="${m.key}"><p class="score"><b>${one(m.score)}%</b> <span>${who[m.key](m)}</span> ${flag(level(d, m.level))}</p>
+<input type="range" class="dial" min="0" max="100" step="0.1" value="${m.score.toFixed(1)}" autocomplete="off" aria-label="Try another number for ${name[m.key].replace(/^The/, 'the')}"></div>`,
+  )
+  .join('\n')}
 <ol class="ticks" aria-hidden="true">${[...d.levels.map((l) => l.from), 100].map((x) => `<li data-n="${x}" style="left:${x}%"></li>`).join('')}</ol>
-<p class="near">${n.way === 'up' ? `${by} more points and it says “${esc(to)}”` : `${by} points lower and it says “${esc(to)}”`} Drag it and see.</p>
-<details class="inside"><summary>What’s in the score</summary><ul class="feeds">${d.meters.map(row).join('')}</ul>
-<p class="fine">The score is the average of the ones that count. The gray part is how far off the poll could be${exp?.counts ? ', and the experts don’t get one because they aren’t a poll' : ''}.${news?.counts ? ' Super AI goes by whether an article or paper says superintelligence is here now. Treating that as consciousness is my view.' : ''}</p></details>
+<p class="near">${move} Drag one and see.</p>
+<details class="inside"><summary>What counts</summary><ul class="feeds">${d.meters.map(row).join('')}</ul>
+<p class="fine">Each group that counts gets its own step on the scale. If they match, that’s the big word. If they don’t, it says who says what. The gray part is how far off the poll could be${exp?.counts ? ', and the experts don’t get one because they aren’t a poll' : ''}.${news?.counts ? ' Super AI goes by whether an article or paper says superintelligence is here now. Treating that as consciousness is my view.' : ''}</p></details>
 </div>`;
 }
 
@@ -82,10 +103,10 @@ export function proofs(d, shots, to) {
   return {
     ...asked,
     word: {
-      claim: `“${LOOK[d.level].word}”`,
-      note: `${p.yes}% of US adults${m.experts.counts ? ` and ${Math.round(m.experts.score)}% of ${m.experts.n} expert pieces say yes` : ' say yes'}${m.news?.counts ? `, and ${Math.round(m.news.score)}% of ${m.news.n} pieces about superintelligence say it’s here, which I count as a yes` : ''}. The score ${d.used.length > 1 ? 'averages those' : 'takes that number'} and read the word off a list.`,
+      claim: `“${look(d.level).word}”`,
+      note: `${p.yes}% of US adults${m.experts.counts ? ` and ${Math.round(m.experts.score)}% of ${m.experts.n} expert pieces say yes` : ' say yes'}${m.news?.counts ? `, and ${Math.round(m.news.score)}% of ${m.news.n} pieces about superintelligence say it’s here, which I count as a yes` : ''}. ${d.used.length < 2 ? 'That’s the only number that counts today, so it picks the word.' : d.level === 'split' ? `They land on different steps of the scale. ${whoSays(d)}` : 'They land on the same step of the scale, so that’s the word.'}`,
       shots: get('aims2026', 'digitalminds'),
-      but: 'The average is an index we made up, me and Claude. The expert pieces have links, not pictures.',
+      but: 'The steps are 20 points each, and we made them up, me and Claude. The expert pieces have links, not pictures.',
       also: 'evidence',
       more: to('math'),
     },
@@ -112,7 +133,7 @@ export function proofs(d, shots, to) {
       list: 'experts',
       but: m.experts.n
         ? 'It’s who wrote about it lately, not a poll of experts. There aren’t pictures of these, so tap a link to read the real thing.' +
-          (d.windows?.length ? ' The longer stretches on the chart don’t feed the score.' : '')
+          (d.windows?.length ? ' The longer stretches on the chart don’t count toward the big word.' : '')
         : 'Nothing to show yet.',
       more: to('spheres'),
     },
@@ -171,7 +192,7 @@ export function jobDial(d, to) {
 <p class="near">That’s the size of job the best AI finishes about half the time.${s.pace ? ` It’s been doubling about every ${one(s.pace.months)} months.` : ''} <a class="says" href="${to('scale')}" data-proof="job">Says who?</a></p>
 <div class="track" role="img" aria-label="${hrs(x.min)} hours, and it could be anywhere from ${hrs(x.low)} to ${hrs(x.high)}"><u style="left:${x.lowPlace.toFixed(1)}%;width:${(x.highPlace - x.lowPlace).toFixed(1)}%"></u><i style="left:${x.place.toFixed(1)}%"></i></div>
 <ol class="ticks" aria-hidden="true">${s.steps.map((t, i) => `<li data-n="${i ? `${hrs(t.from)} h` : '0'}" style="left:${20 * i}%"></li>`).join('')}</ol>
-<p class="fine">The gray line is how far off it could be, ${hrs(x.low)} to ${hrs(x.high)} hours.${alts.length ? ` METR also counted it other ways and got ${join(alts)}.` : ''} These are computer jobs, mostly coding. Being good at them doesn’t mean it’s awake, so it’s not in the score.</p>
+<p class="fine">The gray line is how far off it could be, ${hrs(x.low)} to ${hrs(x.high)} hours.${alts.length ? ` METR also counted it other ways and got ${join(alts)}.` : ''} These are computer jobs, mostly coding. Being good at them doesn’t mean it’s awake, so it doesn’t count toward the big word.</p>
 </div>`;
 }
 
@@ -210,7 +231,7 @@ ${l
       ],
       100,
       '%',
-    )}<p class="fine">${w.estimate ? 'An estimate' : `${w.yes + w.unsure + w.no} people`}${oneAI(w)}. ${w.counts ? 'This one feeds the score.' : 'This one doesn’t feed the score.'}</p></div>`;
+    )}<p class="fine">${w.estimate ? 'An estimate' : `${w.yes + w.unsure + w.no} people`}${oneAI(w)}. ${w.counts ? 'This one counts toward the big word.' : 'This one doesn’t count toward the big word.'}</p></div>`;
   })
   .join('')}</fieldset>`;
 const FACT_AT = { people: 'proofs', experts: 'spheres', plants: 'proofs' };
@@ -310,7 +331,7 @@ export function topFacts(d, to) {
 // ---------- the dataset: what it is, how far the sorting has got, and the files
 const num = (n) => n.toLocaleString('en-US');
 const SHORT = { claude: 'Claude', astra: 'Astra', gemini: 'Gemini' };
-export function dataset(d, to, files = '') {
+export function dataset(d, to, files = '', explore = '') {
   const s = d.dataset;
   if (!s) return '';
   const top = Math.max(...s.byYear.map((y) => y[1]));
@@ -319,7 +340,7 @@ export function dataset(d, to, files = '') {
 <p class="who">${sortedBy(s)}</p>
 <ul class="grab"><li><a class="btn go dark" href="${files}dataset/papers.csv" download>Download the papers</a><span>All of them, with links, as a spreadsheet file</span></li>
 <li><a class="btn go line" href="${files}dataset/sorted.csv" download>Download the sorted ones</a><span>${s.sorted.done < s.close ? `${num(s.sorted.done)} of the ${num(s.close)} close matches so far` : `All ${num(s.close)} close matches`}, with what the AI called each one</span></li></ul>
-<p class="more"><a href="${to('dataset')}">What’s in it, and what’s wrong with it</a></p></div>
+<p class="more">${explore ? `<a href="${explore}">Explore it your way</a> ` : ''}<a href="${to('dataset')}">What’s in it, and what’s wrong with it</a></p></div>
 <figure class="cols"><figcaption><b>Papers a year</b><span><i class="k1"></i>Close match <i class="k2"></i>Loose match</span></figcaption>
 <ol>${s.byYear.map(([y, all, close]) => `<li><b>${num(all)}</b><i style="--h:${(all / top).toFixed(3)}"><u style="height:${((100 * close) / all).toFixed(1)}%"></u></i><span>${y}</span></li>`).join('')}</ol>
 <p>2026 might look bigger than it really is, since some of that is just more people uploading their own work.</p></figure></div>`;
@@ -336,7 +357,7 @@ export function datasetMath(d, files = '') {
     ['none', 'On topic, but no answer in the part it read'],
     ['off', 'Not about AI being conscious'],
   ];
-  return `<p class="lead">This is every paper a script could find that uses the words. Being on the list doesn’t mean a paper says AI is conscious, and many aren’t about that at all. None of this feeds the score.</p>
+  return `<p class="lead">This is every paper a script could find that uses the words. Being on the list doesn’t mean a paper says AI is conscious, and many aren’t about that at all. None of this counts toward the big word.</p>
 <div class="scroll mathbox" style="margin:18px 0 12px"><table class="math"><thead><tr><th>${s.sorted.done < s.close ? 'Sorted so far' : 'What they say'}</th>${s.sorted.readers.map((r) => `<th class="num">${SHORT[r.reader]}</th>`).join('')}</tr></thead>
 <tbody>${kinds.map(([k, t]) => `<tr><th scope="row">${t}</th>${s.sorted.readers.map((r) => cell(r, k)).join('')}</tr>`).join('')}<tr><th scope="row">Read, out of ${num(s.close)}</th>${s.sorted.readers.map((r) => cell(r, 'n')).join('')}</tr></tbody></table></div>
 <p class="fine">AIs did the sorting, and no person has checked it. Anybody can upload a paper, so don’t read this as what scientists think.</p>
@@ -370,7 +391,7 @@ function byPlace(s) {
 <p class="fine">A script split them by the name of the place, so a few are in the wrong row. “Everywhere else” is other archives, and papers that don’t list a place. Some journals check a lot harder than others. The AIs disagree on a lot of these papers, so go by the pattern and not the exact number.</p></details>\n`;
 }
 
-// Surveys other people ran and published. They sit next to the polls and never feed the score.
+// Surveys other people ran and published. They sit next to the polls and never count toward the big word.
 const ASKED = {
   chance: ['What are the chances?', 'These asked for a percent, so 1% means “almost surely not.”'],
   scale: [
@@ -388,7 +409,7 @@ export function surveys(d) {
     ...(d.polls.others || []),
   ].map((x) => Math.round(x.yes));
   return `<details class="fold" id="surveys">
-<summary><h3>Surveys other people ran</h3><span>${s.list.length} published studies. None of them feed the score.</span></summary>
+<summary><h3>Surveys other people ran</h3><span>${s.list.length} published studies. None of them count toward the big word.</span></summary>
 <p class="lead">How you ask changes the answer a lot, so these aren’t mixed in with the polls. A plain yes or no question gets ${Math.min(...plain)} to ${Math.max(...plain)} in 100 people saying yes in the newest polls. Ask if AI is conscious even a little, and it’s half or more.</p>
 ${Object.entries(ASKED)
   .map(
@@ -447,7 +468,7 @@ export function team(d, credit) {
 ${row('Scripts', '', `They search ${join(d.experts.sources.map((x) => esc(x.who)))} for expert pieces, ${s ? `search ${join(s.sources.map((x) => esc(x.who)))} for the dataset, ` : ''}look up what each expert has published before, and do the math.`)}
 ${row('Claude', 'An AI made by Anthropic', `It wrote the code and most of the words here. It reads the expert pieces and calls each one a yes, a no or a not sure${c ? `, and it’s sorted ${c < s.close ? `${num(c)} of the papers so far` : `all ${num(c)} of the closest papers`}` : ''}.`)}
 ${row('Astra', 'An AI made by OpenAI', `It reviewed the site, the math and the dataset on Dec 24, 2026. ${read.length ? `It’s also read ${join(read)}, without seeing Claude’s answers.` : 'It hasn’t sorted any pieces or papers yet. That’s its next job, to see where it disagrees with Claude.'}`)}
-${g ? row('Gemini', 'An AI made by Google', `All it does here is sort papers. It’s read ${num(g)} of them, without seeing anybody else’s answers. It doesn’t read the expert pieces, so it’s not part of the score.`) + '\n' : ''}${row('Experts', '', 'None yet. No researcher has checked this, and no person has checked how the AIs sorted things.')}</ul>`;
+${g ? row('Gemini', 'An AI made by Google', `All it does here is sort papers. It’s read ${num(g)} of them, without seeing anybody else’s answers. It doesn’t read the expert pieces, so it has no say in the big word.`) + '\n' : ''}${row('Experts', '', 'None yet. No researcher has checked this, and no person has checked how the AIs sorted things.')}</ul>`;
 }
 
 // What the experts say over longer stretches, one bar each, and the pieces behind them.
@@ -457,8 +478,8 @@ export function windowBars(d) {
   const n = (x) => x.yes + x.unsure + x.no;
   const SAY = { yes: 'Yes', no: 'No', unsure: 'Not sure' };
   return `<div class="folds"><details class="fold" id="windows"><summary><h3>What if we looked further back?</h3><span>${esc(join(d.windows.map(back)))}, side by side.</span></summary>
-<p>Only the last ${d.rule.windowDays} days of expert pieces feed the score, because the question is about right now. Only one AI, Claude, has read the older ones. At least three of the ${w.yes} yes answers are people writing about an AI they built or prompted themselves.</p>
-${d.windows.map((x) => `<div class="stretch"><b>${back(x)}</b>${bar(x, `Expert pieces, ${back(x)}`)}<small>${n(x)} people: ${x.yes} yes, ${x.unsure} not sure, ${x.no} no. ${x.counts ? 'Feeds the score' : 'Doesn’t feed the score'}</small></div>`).join('')}
+<p>Only the last ${d.rule.windowDays} days of expert pieces count toward the big word, because the question is about right now. Only one AI, Claude, has read the older ones. At least three of the ${w.yes} yes answers are people writing about an AI they built or prompted themselves.</p>
+${d.windows.map((x) => `<div class="stretch"><b>${back(x)}</b>${bar(x, `Expert pieces, ${back(x)}`)}<small>${n(x)} people: ${x.yes} yes, ${x.unsure} not sure, ${x.no} no. ${x.counts ? 'Counts toward the big word' : 'Doesn’t count toward the big word'}</small></div>`).join('')}
 <div class="key"><i class="chip yes">Yes</i><i class="chip unsure">Not sure</i><i class="chip no">No</i></div>
 <details id="older"><summary>The older pieces, all ${d.older.length} with links</summary>
 <div class="scroll"><table><tbody>${d.older.map((o) => `<tr><td>${SAY[o.side]}</td><td>${src(o.url, esc(o.text))}<br><small>${esc(o.src)}, ${day(o.date)}. ${esc(o.why)}</small></td></tr>`).join('')}</tbody></table></div><p class="fine">Each person counts once, with their latest piece, so there are more pieces here than people.</p></details></details></div>`;

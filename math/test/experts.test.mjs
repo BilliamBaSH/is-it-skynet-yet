@@ -258,13 +258,13 @@ test('nothing counts until every reader has read it, and the share is the averag
   const one = go(Object.fromEntries(l.map((p) => [p.id, call('yes')])));
   assert.equal(m(one).n, 0);
   assert.equal(one.waiting.n, 12);
-  assert.equal(one.score, 17);
+  assert.deepEqual(one.used, ['people']);
   const both = go(Object.fromEntries(l.map((p, i) => [p.id, call(i < 6 ? 'yes' : 'no', i < 3 ? 'yes' : 'no')])));
   assert.deepEqual([m(both).yes, m(both).no, m(both).n, m(both).score], [4.5, 7.5, 12, 37.5]);
-  assert.equal(both.score, (17 + 37.5) / 2);
+  assert.equal(both.level, 'split');
   assert.deepEqual([both.experts.both, both.experts.agreed], [12, 9]);
-  const as = (k) => both.whatIf.find((w) => w.label.includes(k)).score;
-  assert.deepEqual([as('first reader'), as('second reader')], [(17 + 50) / 2, (17 + 25) / 2]);
+  const as = (k) => both.whatIf.find((w) => w.label.includes(k)).parts.at(-1).score;
+  assert.deepEqual([as('first reader'), as('second reader')], [50, 25]);
   assert.equal(
     m(go(Object.fromEntries(l.map((p) => [p.id, call('yes', 'off')])))).n,
     0,
@@ -286,7 +286,7 @@ test('what the two readers say to each other is shown, and never moves the score
   const loud = results({ ...raw, talk: { p0: say, p5: say } }, today).out;
   const t = loud.experts.talk;
   assert.equal(quiet.experts.talk, undefined);
-  assert.equal(loud.score, quiet.score);
+  assert.equal(loud.level, quiet.level);
   assert.deepEqual(loud.meters, quiet.meters);
   assert.deepEqual(checkResults(loud), []);
   assert.deepEqual(

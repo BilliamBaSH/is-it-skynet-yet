@@ -11,7 +11,7 @@
  "readers": ["claude", "astra"],
  "readerNames": { "claude": "Claude Opus 5.6, made by Anthropic", "astra": "GPT-6.3 Astra, made by OpenAI" },
  "search": {
-  "phrases": ["AI consciousness", "conscious AI", "AI is conscious", "AI is not conscious", "AI sentience", "machine consciousness", "artificial consciousness", "LLM consciousness"],
+  "phrases": ["AI consciousness", "conscious AI", "AI is conscious", "AI is not conscious", "AI sentience", "machine consciousness", "artificial consciousness", "LLM consciousness", "phenomenal consciousness"],
   "titles": ["(consciousness OR conscious) AND (AI OR LLM OR \"language models\")", "(consciousness OR conscious) AND (artificial OR machine OR machines OR chatbots)", "(sentience OR sentient) AND (AI OR artificial OR machine OR LLM)"],
   "feeds": ["consciousness-1923", "ai-chatbots-134023", "large-language-models-130671", "artificial-intelligence-ai-90"]
  },

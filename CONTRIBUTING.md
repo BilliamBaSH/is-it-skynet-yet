@@ -4,16 +4,16 @@ The most useful thing you can do is prove something wrong. You don't need to wri
 
 ## Good places to start
 
-- **Read some of the pieces yourself.** Only AIs have. Pick 20 from [`math/data/experts.json`](math/data/experts.json), sort them with [`math/GUIDE.md`](math/GUIDE.md) before you look at [`labels.json`](math/data/labels.json), and open an issue with where you disagree.
+- **Read some of the pieces yourself.** So far only AIs have sorted them. Pick 20 from [`math/data/experts.json`](math/data/experts.json), sort them with [`math/GUIDE.md`](math/GUIDE.md) before you look at [`labels.json`](math/data/labels.json), and open an issue with where you disagree.
 - **Look at who gets left out.** [`math/data/left-out.json`](math/data/left-out.json) has every piece the rule skipped and why. Some of them lean toward yes. If the rule is unfair to somebody, say so.
 - **Try it on your phone.** It's been tested mostly by scripts. An iPhone in dark mode with large text would help a lot.
 
 ## Things that don't change
 
 - Every number and claim on the page has a real link and a date.
-- Nobody changes a rule, a cutoff or a search to get the word they'd like. Any change to them is a new version in `math/data/method.json`, with what it did to the score.
+- Nobody changes a rule, a cutoff or a search to get the word they'd like. Any change to them is a new version in `math/data/method.json`, with what it did to the answer.
 - Expert pieces are picked by the rule in `math/data/expert-rule.json`, never one by one.
-- Visitor votes and the AIs' own answers never count toward the score.
+- Visitor votes and the AIs' own answers never count toward the big word.
 - Nothing is collected from X, Reddit or other social media.
 - The front page has to make sense to somebody who knows nothing about AI. Anything that needs explaining goes on the math page.
 
