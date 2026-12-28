@@ -15,6 +15,7 @@ import {
   splits,
   question,
   argProblem,
+  oneSend,
   esc,
 } from './core.js';
 import { art } from './art.js';
@@ -458,22 +459,22 @@ $('args').onclick = async (e) => {
     b.focus({ preventScroll: true });
   }
 };
-$('argue').onsubmit = async (e) => {
-  e.preventDefault();
-  const text = $('argtext').value.trim();
+$('argue').onsubmit = oneSend($('argtext'), async (text) => {
   const bad = argProblem(text);
   $('argmsg').textContent = bad || 'Sending…';
-  if (bad) return;
+  if (bad) return false;
   try {
     await store.argue({ text, side: me.ai, pair: question(me).pair });
     $('argtext').value = '';
     $('argmsg').textContent = 'Got it. It goes up if it’s approved.';
     await loadFloor();
+    return true;
   } catch (err) {
     console.error(err);
     $('argmsg').textContent = 'That didn’t send. The floor may be closed right now.';
+    return false;
   }
-};
+});
 
 // ---------- start
 // Somebody who opens a friend's link came for the windows, so that's where they land.

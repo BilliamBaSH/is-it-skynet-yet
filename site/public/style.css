@@ -434,6 +434,21 @@ input[type='search'] {
   align-items: center;
   justify-content: space-between;
 }
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.tick input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--link);
+}
 .args {
   margin-top: 30px;
   display: grid;

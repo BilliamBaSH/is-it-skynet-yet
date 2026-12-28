@@ -284,6 +284,9 @@ const fill = {
   STORE: preview
     ? 'This preview has no account, no tracking and no server.'
     : `No account and no ads. Cloudflare counts visits without cookies. If you answer, I store it under a random ID, with how many times you’ve changed your mind and when you last saved. <a href="${math('learn')}">Everything I keep</a>`,
+  ISSUES: site.repo
+    ? `<p class="fine">On GitHub? <a href="${esc(site.repo)}/issues/new/choose">Open an issue</a>, and everybody can see it.</p>\n`
+    : '',
   CONTACT: site.contact
     ? `Write to <a href="mailto:${esc(site.contact)}">${esc(site.contact)}</a>.`
     : 'Tell me in <a href="#wrong">the box above</a> and paste its link.',
