@@ -1174,5 +1174,187 @@
    "at": "2026-12-26",
    "version": "0.9.2"
   }
+ },
+ "W7254798216": {
+  "claude": {
+   "side": "none",
+   "why": "Asks if AI can help people think, and says that doesn’t assume it’s conscious.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "none",
+   "why": "Explores how AI supports human judgment while deliberately setting aside whether machines are conscious.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7254807401": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says the evidence doesn’t settle it, and asks for care while nobody’s certain.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "Says the evidence is inconclusive and recommends precautions in case AI has experiences.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7252679849": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says nobody agrees on what consciousness does, so it’s hard to say if a language model has it.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "Says researchers lack agreed criteria for determining whether language models have conscious experiences.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7223203712": {
+  "claude": {
+   "side": "off",
+   "why": "About how digital tools change people’s thinking and sense of self.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "off",
+   "why": "Examines how technology affects human thinking, identity and control, rather than whether AI itself experiences anything.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7241641102": {
+  "claude": {
+   "side": "unsure",
+   "why": "Proposes tests for a working self, and says passing them wouldn’t show it’s conscious.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "none",
+   "why": "Proposes tests for functional selfhood while explicitly leaving conscious experience outside what those tests establish.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7240070112": {
+  "claude": {
+   "side": "none",
+   "why": "Describes a new AI design and makes no claim that it feels anything.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "off",
+   "why": "Describes a proposed future AI architecture and makes no claim about its consciousness.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7225881958": {
+  "claude": {
+   "side": "off",
+   "why": "About translators fixing AI translations.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "off",
+   "why": "Discusses human translators’ conscious judgment without directly addressing whether translation AI has experiences.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7234100633": {
+  "claude": {
+   "side": "off",
+   "why": "About what makes things last and change, not today’s AI.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "none",
+   "why": "Explores consciousness and artificial systems without deciding whether existing AI has experiences.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7225631690": {
+  "claude": {
+   "side": "no",
+   "why": "Says language models know a lot but aren’t conscious.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "no",
+   "why": "Explicitly says language models lack conscious experience despite their extensive knowledge.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7225561216": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says the evidence so far isn’t enough to call today’s AI conscious.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "Says current evidence is insufficient to attribute conscious experience to generative AI.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7225234594": {
+  "claude": {
+   "side": "none",
+   "why": "Proposes tests of how language guides action. They wouldn’t settle consciousness.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "none",
+   "why": "Explains why the proposed experiments cannot establish consciousness without answering whether AI is conscious.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7223066901": {
+  "claude": {
+   "side": "none",
+   "why": "Proposes a test of whether AI can keep itself running, not of consciousness.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The proposed test examines AI self-maintenance and control, explicitly excluding consciousness as a test outcome.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
+ },
+ "W7221676293": {
+  "claude": {
+   "side": "off",
+   "why": "About what makes a human life go well.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "off",
+   "why": "Examines human well-being and simulated experiences, not whether AI itself is conscious.",
+   "at": "2026-12-27",
+   "version": "0.10.1"
+  }
  }
 }

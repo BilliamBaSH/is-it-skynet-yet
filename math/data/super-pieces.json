@@ -1,5 +1,5 @@
 {
- "looked": "2026-12-26",
+ "looked": "2026-12-27",
  "pieces": [
   {
    "id": "W7254667080",
@@ -29,6 +29,37 @@
      "why": "It describes a theory without saying whether superintelligence exists yet.",
      "at": "2026-12-27",
      "version": "0.9.2"
+    }
+   }
+  },
+  {
+   "id": "W7252545560",
+   "author": "Elan Moritz",
+   "authorId": "A5005319416",
+   "more": 0,
+   "job": null,
+   "title": "The Last Human Invention? Superintelligence, Self-Improving Machines, and the Making of Minds: An Introduction to the Book",
+   "where": "PhilPapers (PhilPapers Foundation)",
+   "date": "2026-12-16",
+   "url": "https://philarchive.org/rec/MORTLH-2",
+   "basis": "abstract",
+   "standing": {
+    "papers": 2,
+    "most": "Cognitive Computing and Networks",
+    "url": "https://openalex.org/A5005319416"
+   },
+   "calls": {
+    "claude": {
+     "side": "none",
+     "why": "Introduces a book on self-improving machines. Doesn’t say if superintelligence is here.",
+     "at": "2026-12-27",
+     "version": "0.10.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "It documents limited self-improvement but never says whether superintelligence has arrived.",
+     "at": "2026-12-27",
+     "version": "0.10.1"
     }
    }
   },
@@ -685,6 +716,22 @@
  ],
  "out": [
   {
+   "id": "W7254790073",
+   "author": "Azamat Abdoullaev",
+   "title": "NSI & Omnitronics: How Human-Cyber Superintelligence (HCSI) with Causal Analog Language (CAL) Disrupts Digital GPU Architectures and Software Intelligences (ANN, ML, DL, AI, SI, LLMs, World Models, Agents, AGI, and ASI)",
+   "date": "2026-12-26",
+   "url": "https://doi.org/10.5281/zenodo.25658193",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254798799",
+   "author": "anonymous",
+   "title": "The Case for Responsible Acceleration of Artificial Superintelligence",
+   "date": "2026-12-25",
+   "url": "https://doi.org/10.5281/zenodo.25640993",
+   "why": "Nobody’s checked this author yet."
+  },
+  {
    "id": "W7254168374",
    "author": "Jorge Perez de Tagle",
    "title": "Homo Ethicus: Ethical-Species Evolution and Spiritual Consciousness in the Postmodern Era of Artificial Superintelligence",
@@ -845,6 +892,14 @@
    "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
   },
   {
+   "id": "W7254798711",
+   "author": "T. Ricky Husny",
+   "title": "Artificial Superintelligence (ASI): A Systems Architecture Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25645928",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
    "id": "W7252829345",
    "author": "Terra Ranee Galindo",
    "title": "QOPSYS: Collective Informational Non-Separability, Dynamic Target Prediction, and Human–Superintelligence Decision Systems",
@@ -954,6 +1009,14 @@
    "title": "THE UNIVERSE AS ETERNAL RECURSION OF THE OMNICAUSAL FORCE FIELD (OFF): From Fundamental Interactions and Forces to the Dark Sector, from Inflation to Superintelligence",
    "date": "2026-12-09",
    "url": "https://doi.org/10.5281/zenodo.25000566",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7249571308",
+   "author": "Rogério Figurelli",
+   "title": "The Evolution of Thought: A Living Archive of Intellectual Evolution Towards Artificial Superintelligence",
+   "date": "2026-12-09",
+   "url": "https://doi.org/10.5281/zenodo.25025327",
    "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
   },
   {
