@@ -49,7 +49,7 @@ Free ways in: Gemini Helium has a free tier (`node math/ask-models.mjs --only ge
 | `experts.mjs` | Finds expert pieces, checks their authors, and saves what each reader says |
 | `super.mjs` | Does the same for papers and essays about superintelligence |
 | `surveys.mjs` | Looks for new surveys that ask people about AI being conscious. It only prints them |
-| `GUIDE.md` | How to read a piece, and the daily check |
+| `GUIDE.md` | How to read a piece, and the Monday and Thursday check |
 | `data/expert-rule.json` | The rule, the search words, the fields, the AI companies and who reads |
 | `data/experts.json` | Every piece whose author passed |
 | `data/left-out.json` | Every piece we found and left out, and why |

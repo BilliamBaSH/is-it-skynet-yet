@@ -34,7 +34,7 @@ Each reader gets the same words and these same rules, and never sees what the ot
 
 When they disagree, they can talk it over afterward. What they said goes in `math/data/expert-talk.json`, in their own words, with where each one ended up. The page shows it next to the score. It never changes the score or either first answer.
 
-## The daily check
+## The Monday and Thursday check
 
 From the main folder:
 
@@ -52,7 +52,7 @@ The first one looks for new pieces. `--words` prints the ones that reader hasn't
 - **Nothing new:** stop there. Nothing gets published.
 - **The big word would change (“They don’t agree.” counts as a change), or a test fails:** stop there. A person looks at it before it goes up.
 - **One reader can't be reached:** save the other's calls. The new pieces wait and don't count.
-- **A day was missed:** nothing to fix. The search always covers the whole 90 days.
+- **A run was missed:** nothing to fix. The search always covers the whole 90 days.
 - **Merge to `main` at most once a day.** Every merge publishes the site.
 
 ## News about superintelligence
