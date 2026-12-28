@@ -64,7 +64,7 @@ cd ../..
 
 Treat the hook like a password. Without the Worker, totals only change when something is saved to `main`. If the votes can't be read, the build stops and the last good version stays up.
 
-**New expert pieces.** Nothing on GitHub or Cloudflare looks for them. The daily check in `../math/GUIDE.md` does, and the page rebuilds itself when that's merged to `main`.
+**New expert pieces.** Nothing on GitHub or Cloudflare looks for them. The Monday and Thursday check in `../math/GUIDE.md` does, and the page rebuilds itself when that's merged to `main`.
 
 ## Keep the floor clean
 
