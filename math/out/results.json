@@ -28,15 +28,15 @@
    "key": "experts",
    "name": "Expert voices",
    "yes": 0,
-   "unsure": 14,
-   "no": 16,
-   "n": 30,
+   "unsure": 17,
+   "no": 17,
+   "n": 34,
    "unit": "pieces",
    "score": 0,
    "counts": true,
    "range": [
     0,
-    11.3517091390478
+    10.151790621961016
    ],
    "level": "low"
   },
@@ -109,7 +109,7 @@
     },
     {
      "key": "experts",
-     "score": 3.3333333333333335,
+     "score": 2.9411764705882355,
      "level": "low"
     }
    ]
@@ -200,7 +200,7 @@
     },
     {
      "key": "experts",
-     "score": 23.333333333333332,
+     "score": 25,
      "level": "guarded"
     }
    ]
@@ -273,10 +273,10 @@
    "key": "experts",
    "name": "Expert voices",
    "sphere": "experts",
-   "fresh": 30,
+   "fresh": 34,
    "waiting": 0,
-   "looked": "2026-12-26T19:34Z",
-   "read": "2026-12-26"
+   "looked": "2026-12-27T19:35Z",
+   "read": "2026-12-27"
   },
   {
    "key": "news",
@@ -284,7 +284,7 @@
    "sphere": "news",
    "fresh": 6,
    "waiting": 3,
-   "looked": "2026-12-26T19:35Z"
+   "looked": "2026-12-27T19:35Z"
   },
   {
    "key": "models",
@@ -321,6 +321,27 @@
   }
  ],
  "items": [
+  {
+   "id": "W7254807401",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Adam Kohn, Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-12-26",
+   "side": "unsure",
+   "text": "Before We Know What We Are Erasing",
+   "url": "https://doi.org/10.5281/zenodo.25663844",
+   "why": "Says the evidence doesn’t settle it, and asks for care while nobody’s certain.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 90,
+    "most": "Visual perception and processing mechanisms",
+    "url": "https://openalex.org/A5008748454"
+   },
+   "second": "unsure",
+   "why2": "Says the evidence is inconclusive and recommends precautions in case AI has experiences."
+  },
   {
    "id": "W7254150756",
    "sphere": "experts",
@@ -416,6 +437,27 @@
    "why": "It says superintelligence is likely within two years, so it isn’t here yet.",
    "by": "person",
    "from": "news"
+  },
+  {
+   "id": "W7252679849",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Stefano Palminteri, PhilPapers (PhilPapers Foundation)",
+   "date": "2026-12-17",
+   "side": "unsure",
+   "text": "What do we mean by \"function\" when we attribute cognitive functions to artificial systems?",
+   "url": "https://philarchive.org/rec/PALWDW-2",
+   "why": "Says nobody agrees on what consciousness does, so it’s hard to say if a language model has it.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 54,
+    "most": "Neural and Behavioral Psychology Studies",
+    "url": "https://openalex.org/A5028199267"
+   },
+   "second": "unsure",
+   "why2": "Says researchers lack agreed criteria for determining whether language models have conscious experiences."
   },
   {
    "id": "tc-299162",
@@ -697,6 +739,48 @@
    },
    "second": "no",
    "why2": "The author explicitly denies that current AI agents have conscious mental states because they lack independent goals."
+  },
+  {
+   "id": "W7225631690",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Mohannad Zeyad Naser, Global Philosophy",
+   "date": "2026-11-09",
+   "side": "no",
+   "text": "Does Total Knowledge Mute Emotion? A Thought Experiment using Large Language Models",
+   "url": "https://doi.org/10.1007/s10516-026-09822-4",
+   "why": "Says language models know a lot but aren’t conscious.",
+   "by": "ai",
+   "job": "Clemson University",
+   "basis": "abstract",
+   "standing": {
+    "papers": 44,
+    "most": "Ethics and Social Impacts of AI",
+    "url": "https://openalex.org/A5047632598"
+   },
+   "second": "no",
+   "why2": "Explicitly says language models lack conscious experience despite their extensive knowledge."
+  },
+  {
+   "id": "W7225561216",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Harris Wang, Preprints.org",
+   "date": "2026-11-06",
+   "side": "unsure",
+   "text": "Cultivating Invisible Human Capacities Through Education in the Age of Generative AI",
+   "url": "https://doi.org/10.20944/preprints202611.0715.v1",
+   "why": "Says the evidence so far isn’t enough to call today’s AI conscious.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 6,
+    "most": "Cognitive Architectures and Artificial General Intelligence",
+    "url": "https://openalex.org/A5102775383"
+   },
+   "second": "unsure",
+   "why2": "Says current evidence is insufficient to attribute conscious experience to generative AI."
   },
   {
    "id": "W7225177766",
@@ -1179,24 +1263,24 @@
    "LLM consciousness",
    "phenomenal consciousness"
   ],
-  "found": 584,
-  "passed": 84,
-  "both": 84,
-  "agreed": 68,
+  "found": 718,
+  "passed": 97,
+  "both": 97,
+  "agreed": 77,
   "talk": {
-   "split": 10,
-   "small": 6,
+   "split": 11,
+   "small": 9,
    "before": {
-    "n": 30,
+    "n": 34,
     "yes": 0,
-    "no": 16,
-    "unsure": 14
+    "no": 17,
+    "unsure": 17
    },
    "after": {
-    "n": 33,
+    "n": 37,
     "yes": 0,
-    "no": 18,
-    "unsure": 15
+    "no": 19,
+    "unsure": 18
    },
    "list": [
     {
@@ -1543,7 +1627,7 @@
     "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
    }
   ],
-  "silent": 17
+  "silent": 18
  },
  "waiting": {
   "n": 0,
@@ -1613,6 +1697,13 @@
      "yes": 10,
      "n": 3516,
      "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1"
+    },
+    {
+     "date": "2026-04-01",
+     "label": "Mar 31 to Apr 2, 2026",
+     "yes": 7,
+     "n": 1099,
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results_20260402.pdf"
     },
     {
      "date": "2026-07-08",
@@ -2766,6 +2857,13 @@
     "note": ""
    },
    {
+    "what": "“They already have,” Mar 31 to Apr 2, 2026",
+    "who": "YouGov, full results",
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results_20260402.pdf",
+    "link": "opened",
+    "note": "Question 24, on page 7. Claude opened this one on Dec 27, 2026."
+   },
+   {
     "what": "“They already have,” early Jul 2026",
     "who": "YouGov, full results",
     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results.pdf",
@@ -3286,8 +3384,8 @@
   {
    "days": 90,
    "yes": 0,
-   "unsure": 14,
-   "no": 16,
+   "unsure": 17,
+   "no": 17,
    "readers": 2,
    "estimate": false,
    "counts": true
@@ -3295,8 +3393,8 @@
   {
    "days": 365,
    "yes": 4,
-   "unsure": 33,
-   "no": 40,
+   "unsure": 36,
+   "no": 41,
    "readers": 1,
    "estimate": false,
    "counts": false
@@ -3304,8 +3402,8 @@
   {
    "days": 1095,
    "yes": 6,
-   "unsure": 41,
-   "no": 56,
+   "unsure": 44,
+   "no": 57,
    "readers": 1,
    "estimate": false,
    "counts": false

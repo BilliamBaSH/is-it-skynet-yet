@@ -7,10 +7,12 @@ service cloud.firestore {
 
     // One vote per visitor. It only saves together with its own tally, so nobody can add to one without the other.
     // A visitor can save 20 times, so one person can't use up everybody's free day.
+    // A new release starts a new count. Moving to it takes a day, or going back and forth would count one visitor 10 times.
     match /votes/{uid} {
       allow get: if request.auth != null && me() == uid;
       allow create: if ok(request.resource.data) && request.resource.data.flips == 0 && request.resource.data.saves == 1;
       allow update: if ok(request.resource.data)
+        && (request.resource.data.era == resource.data.era || request.time > resource.data.at + duration.value(1, 'd'))
         && request.resource.data.flips == resource.data.flips + (request.resource.data.ai != resource.data.ai ? 1 : 0)
         && request.resource.data.saves == resource.data.saves + 1 && request.resource.data.saves <= 20;
       function ok(v) {
@@ -48,11 +50,12 @@ service cloud.firestore {
     }
 
     // Arguments. Nothing is public until a moderator approves it. Three reports pull it back down.
+    // Only a moderator can delete one. If its writer could, they'd send and delete until the free day ran out, or change the words while a moderator is reading them.
     match /args/{id} {
       allow read: if resource.data.status == 'live' || isMod() || (request.auth != null && resource.data.by == me());
       allow create: if isMod() || (request.auth != null && !exists(/databases/$(db)/documents/args/$(id)) && fresh(request.resource.data));
       allow update: if isMod() || moved() || reported();
-      allow delete: if isMod() || (request.auth != null && resource.data.by == me());
+      allow delete: if isMod();
       function fresh(a) {
         return id == me() + '_' + a.pair && a.by == me()
           && a.keys().hasOnly(['text', 'side', 'pair', 'by', 'status', 'moved', 'reports', 'at'])

@@ -1,5 +1,39 @@
 [
  {
+  "id": "W7254798216",
+  "author": "Rubens Turci",
+  "authorId": "A5029208339",
+  "more": 0,
+  "job": null,
+  "title": "A tecnologia e a arte de permanecer humano — Da bifurcação de Michio Kushi à síntese sintrópica",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-26",
+  "url": "https://doi.org/10.5281/zenodo.25659260",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "EEG and Brain-Computer Interfaces",
+   "url": "https://openalex.org/A5029208339"
+  }
+ },
+ {
+  "id": "W7254807401",
+  "author": "Adam Kohn",
+  "authorId": "A5008748454",
+  "more": 0,
+  "job": null,
+  "title": "Before We Know What We Are Erasing",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-26",
+  "url": "https://doi.org/10.5281/zenodo.25663844",
+  "basis": "abstract",
+  "standing": {
+   "papers": 90,
+   "most": "Visual perception and processing mechanisms",
+   "url": "https://openalex.org/A5008748454"
+  }
+ },
+ {
   "id": "W7254150756",
   "author": "Achim Schilling",
   "authorId": "A5026690582",
@@ -204,6 +238,23 @@
   }
  },
  {
+  "id": "W7252679849",
+  "author": "Stefano Palminteri",
+  "authorId": "A5028199267",
+  "more": 0,
+  "job": null,
+  "title": "What do we mean by \"function\" when we attribute cognitive functions to artificial systems?",
+  "where": "PhilPapers (PhilPapers Foundation)",
+  "date": "2026-12-17",
+  "url": "https://philarchive.org/rec/PALWDW-2",
+  "basis": "abstract",
+  "standing": {
+   "papers": 54,
+   "most": "Neural and Behavioral Psychology Studies",
+   "url": "https://openalex.org/A5028199267"
+  }
+ },
+ {
   "id": "W7252683799",
   "author": "Freda McEwen",
   "authorId": "A5030318319",
@@ -234,6 +285,22 @@
   "standing": {
    "note": "Psychology professor at the University of Memphis. OpenAlex files three of his earlier papers under AI.",
    "url": "https://openalex.org/A5069317697"
+  }
+ },
+ {
+  "id": "W7223203712",
+  "author": "Saida Agzamkhodjayeva",
+  "authorId": "A5159286186",
+  "more": 0,
+  "job": "National University of Uzbekistan",
+  "title": "Digital Mediation, Selfhood, and Hybrid Agency: A Minimal Three-Dimensional Framework",
+  "where": "Global Philosophy",
+  "date": "2026-12-16",
+  "url": "https://doi.org/10.21203/rs.3.rs-10636563/v1",
+  "basis": "abstract",
+  "standing": {
+   "note": "Works at: Department of Philosophy and Logic, National University of Uzbekistan named after Mirzo Ulugbek, Tashkent, Uzbekistan",
+   "url": "https://openalex.org/A5159286186"
   }
  },
  {
@@ -441,6 +508,23 @@
   }
  },
  {
+  "id": "W7241641102",
+  "author": "Fabio Di Bello",
+  "authorId": "A5002094936",
+  "more": 4,
+  "job": "University of Udine",
+  "title": "Candidate minimal conditions for selfhood in agentic artificial intelligence",
+  "where": "AboutOpen",
+  "date": "2026-11-30",
+  "url": "https://doi.org/10.33393/ao.2026.4855",
+  "basis": "abstract",
+  "standing": {
+   "papers": 21,
+   "most": "Neural and Behavioral Psychology Studies",
+   "url": "https://openalex.org/A5002094936"
+  }
+ },
+ {
   "id": "W7241647891",
   "author": "Zeynep Zelal Keles",
   "authorId": "A5164219645",
@@ -505,6 +589,23 @@
    "papers": 1,
    "most": "Fuzzy Logic and Control Systems",
    "url": "https://openalex.org/A5025808850"
+  }
+ },
+ {
+  "id": "W7240070112",
+  "author": "Mehrdad Ghamari",
+  "authorId": "A5059005718",
+  "more": 0,
+  "job": null,
+  "title": "Metastable Chaos Architecture for Cognitive Perception in AGI Systems",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-11-26",
+  "url": "https://doi.org/10.5281/zenodo.24551330",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Functional Brain Connectivity Studies",
+   "url": "https://openalex.org/A5059005718"
   }
  },
  {
@@ -677,6 +778,23 @@
   }
  },
  {
+  "id": "W7225881958",
+  "author": "Aleksandar Trklja",
+  "authorId": "A5043500853",
+  "more": 0,
+  "job": "Universität Innsbruck",
+  "title": "Generative AI as epistemic technology and post-editing as a form of repair",
+  "where": "Perspectives",
+  "date": "2026-11-11",
+  "url": "https://doi.org/10.1080/0907676x.2026.2758344",
+  "basis": "abstract",
+  "standing": {
+   "papers": 1,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5043500853"
+  }
+ },
+ {
   "id": "W7225703097",
   "author": "Rachele Hendricks‐Sturrup",
   "authorId": "A5005759906",
@@ -694,6 +812,23 @@
   }
  },
  {
+  "id": "W7234100633",
+  "author": "Gennaro Esposito",
+  "authorId": "A5085532591",
+  "more": 0,
+  "job": null,
+  "title": "Configurations of Existence: Persistence, Synthesis, and Transformation",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-11-10",
+  "url": "https://doi.org/10.5281/zenodo.24115902",
+  "basis": "abstract",
+  "standing": {
+   "papers": 3,
+   "most": "EEG and Brain-Computer Interfaces",
+   "url": "https://openalex.org/A5085532591"
+  }
+ },
+ {
   "id": "tc-296143",
   "author": "Tom Cochrane",
   "authorId": null,
@@ -707,6 +842,23 @@
   "standing": {
    "note": "Teaches philosophy at Flinders University and wrote The Emotional Mind, a book on the philosophy of mind.",
    "url": "https://researchnow.flinders.edu.au/en/persons/tom-cochrane-2/"
+  }
+ },
+ {
+  "id": "W7225631690",
+  "author": "Mohannad Zeyad Naser",
+  "authorId": "A5047632598",
+  "more": 0,
+  "job": "Clemson University",
+  "title": "Does Total Knowledge Mute Emotion? A Thought Experiment using Large Language Models",
+  "where": "Global Philosophy",
+  "date": "2026-11-09",
+  "url": "https://doi.org/10.1007/s10516-026-09822-4",
+  "basis": "abstract",
+  "standing": {
+   "papers": 44,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5047632598"
   }
  },
  {
@@ -741,6 +893,40 @@
    "papers": 21,
    "most": "AI in cancer detection",
    "url": "https://openalex.org/A5053747302"
+  }
+ },
+ {
+  "id": "W7225561216",
+  "author": "Harris Wang",
+  "authorId": "A5102775383",
+  "more": 0,
+  "job": null,
+  "title": "Cultivating Invisible Human Capacities Through Education in the Age of Generative AI",
+  "where": "Preprints.org",
+  "date": "2026-11-06",
+  "url": "https://doi.org/10.20944/preprints202611.0715.v1",
+  "basis": "abstract",
+  "standing": {
+   "papers": 6,
+   "most": "Cognitive Architectures and Artificial General Intelligence",
+   "url": "https://openalex.org/A5102775383"
+  }
+ },
+ {
+  "id": "W7225234594",
+  "author": "Antonio Chella",
+  "authorId": "A5045147364",
+  "more": 0,
+  "job": "University of Palermo",
+  "title": "Language as a revisable control representation in human and artificial systems",
+  "where": "Frontiers in Psychology",
+  "date": "2026-11-04",
+  "url": "https://doi.org/10.3389/fpsyg.2026.1929606",
+  "basis": "abstract",
+  "standing": {
+   "papers": 85,
+   "most": "Cognitive Architectures and Artificial General Intelligence",
+   "url": "https://openalex.org/A5045147364"
   }
  },
  {
@@ -963,6 +1149,23 @@
   }
  },
  {
+  "id": "W7223066901",
+  "author": "Feng Liu",
+  "authorId": "A5100415257",
+  "more": 0,
+  "job": null,
+  "title": "From the Turing Test to the Robinson Test: AI Self-Maintenance and Control Attribution After the Withdrawal of Human Support",
+  "where": "Preprints.org",
+  "date": "2026-10-21",
+  "url": "https://doi.org/10.20944/preprints202610.2104.v1",
+  "basis": "abstract",
+  "standing": {
+   "papers": 5,
+   "most": "Cognitive Architectures and Artificial General Intelligence",
+   "url": "https://openalex.org/A5100415257"
+  }
+ },
+ {
   "id": "W7222932361",
   "author": "Anil K. Seth",
   "authorId": "A5084274787",
@@ -1164,6 +1367,23 @@
    "papers": 5,
    "most": "Cybernetics and Technology in Society",
    "url": "https://openalex.org/A5054989998"
+  }
+ },
+ {
+  "id": "W7221676293",
+  "author": "Konstantin E. Morozov",
+  "authorId": "A5012827706",
+  "more": 0,
+  "job": "Russian Academy of Sciences",
+  "title": "Relational Experientialism",
+  "where": "Voprosy filosofii",
+  "date": "2026-10-07",
+  "url": "https://philpapers.org/rec/MORREV",
+  "basis": "abstract",
+  "standing": {
+   "papers": 4,
+   "most": "Philosophy and Theoretical Science",
+   "url": "https://openalex.org/A5012827706"
   }
  },
  {

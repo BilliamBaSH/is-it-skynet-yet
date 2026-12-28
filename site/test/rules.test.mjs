@@ -32,6 +32,14 @@ const cy = as('cy');
 const di = as('di');
 const mod = as('mod');
 const denied = (p) => assert.rejects(p, (e) => /permission|PERMISSION/i.test(e.code + e.message));
+// Makes somebody's last save older, as if they came back after that many hours.
+const hoursLater = (uid, n) =>
+  env.withSecurityRulesDisabled((c) =>
+    c
+      .firestore()
+      .doc(`votes/${uid}`)
+      .update({ at: new Date(Date.now() - n * 36e5) }),
+  );
 const { doc, setDoc, updateDoc, getDoc, increment, serverTimestamp, writeBatch, deleteDoc } = lite;
 
 // The site reads its counters from crowd.json. Here we add the counters up straight from the database instead.
@@ -56,11 +64,31 @@ test('votes count, change and carry over to a new release', async () => {
   await bob.store.vote({ ai: 'yes', home: H('you'), trust: 'no' }, 'claude-5-6');
   t = await tally('claude-5-6');
   assert.deepEqual([t.n, t.tyes, t.tno, t.tunsure], [2, 0, 2, 0]);
+  await hoursLater('ann', 25);
   await ann.store.vote({ ai: 'unsure', home: H('you') }, 'gpt-7');
   t = await tally('gpt-7');
   assert.deepEqual([t.n, t.unsure, t.you, t.flips], [1, 1, 1, 1]);
   t = await tally('claude-5-6');
   assert.equal(t.n, 2);
+});
+
+test('going back and forth between releases doesn’t count one visitor again and again', async () => {
+  const hal = as('hal');
+  const yes = { ai: 'yes', home: H('you') };
+  const no = { ai: 'no', home: H('you') };
+  await hal.store.vote(yes, 'day-one');
+  // Changing an answer works right away. Moving to another release takes a day since the last save.
+  await hal.store.vote(no, 'day-one');
+  await denied(hal.store.vote(no, 'made-up'));
+  await hoursLater('hal', 23);
+  await denied(hal.store.vote(no, 'day-two'));
+  await hoursLater('hal', 25);
+  await hal.store.vote(no, 'day-two');
+  await denied(hal.store.vote(no, 'day-one'));
+  assert.deepEqual(
+    [(await tally('day-one')).n, (await tally('day-two')).n, (await tally('made-up')).n],
+    [1, 1, undefined],
+  );
 });
 
 test('nobody can stuff the counters', async () => {
@@ -217,7 +245,17 @@ test('the floor can be closed, and only moderators can close it', async () => {
   await denied(di.store.argue({ text: 'Is anybody still reading these?', side: 'no', pair: 'ai' }));
   await setDoc(doc(mod.db, 'config', 'site'), { open: true });
   await di.store.argue({ text: 'Is anybody still reading these?', side: 'no', pair: 'ai' });
-  await deleteDoc(doc(di.db, 'args', 'di_ai'));
+});
+
+test('an argument stays the way it was sent, and only a moderator can delete it', async () => {
+  const text = async () => (await getDoc(doc(mod.db, 'args', 'di_ai'))).data()?.text;
+  const other = 'Words the moderator never got to read.';
+  await denied(deleteDoc(doc(di.db, 'args', 'di_ai')));
+  await denied(updateDoc(doc(di.db, 'args', 'di_ai'), { text: other }));
+  await denied(di.store.argue({ text: other, side: 'no', pair: 'ai' }));
+  assert.equal(await text(), 'Is anybody still reading these?');
+  await deleteDoc(doc(mod.db, 'args', 'di_ai'));
+  assert.equal(await text(), undefined);
 });
 test.after(() => env.cleanup());
 

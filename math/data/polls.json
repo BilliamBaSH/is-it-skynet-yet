@@ -64,6 +64,13 @@
     "url": "https://yougov.com/en-us/daily-results/20250430-dcf71-1"
    },
    {
+    "date": "2026-04-01",
+    "label": "Mar 31 to Apr 2, 2026",
+    "yes": 7,
+    "n": 1099,
+    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results_20260402.pdf"
+   },
+   {
     "date": "2026-07-08",
     "label": "Jul 6 to 9, 2026",
     "yes": 8,
