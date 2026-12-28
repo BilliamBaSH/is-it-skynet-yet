@@ -17,4 +17,4 @@ body:
     id: device
     attributes:
       label: Device and browser, or your Node version
-      placeholder: "Pixel 11, Chrome 154"
+      placeholder: "iPhone 16, iOS 26, Safari"

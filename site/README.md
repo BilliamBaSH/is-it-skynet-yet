@@ -27,6 +27,10 @@ Remove-Item Env:RESULTS
 
 Every claim on the front page has a "Says who?" that opens the source, the date, a link and a picture of the passage, right where you tap. Where the source doesn't let us show its page, there's our own table of the same numbers, or a short quote, instead (`table` or `quote` in `proof.json`). The pictures and what each one backs are in `proof.json` and `public/proof/`. No picture, table or quote, no claim. The expert pieces are the exception: they get a link to the real thing.
 
+## When somebody says something broke
+
+The front page and Explore both link to the box on the math page. What people send lands in `feedback` in Firestore, where only a moderator can read it, and `/mod.html` lists it. If they ticked "Something broke," the end of the note has their browser's own name for itself and the size of their window. On an iPhone, go by the `Version/` number. Since Safari 26, the iOS version next to it is stuck at 18.
+
 ## Put your own copy online
 
 The page lives on Cloudflare Pages, which has no daily limit on visits to plain files. Firebase only counts the votes.

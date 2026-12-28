@@ -6,7 +6,7 @@ The most useful thing you can do is prove something wrong. You don't need to wri
 
 - **Read some of the pieces yourself.** So far only AIs have sorted them. Pick 20 from [`math/data/experts.json`](math/data/experts.json), sort them with [`math/GUIDE.md`](math/GUIDE.md) before you look at [`labels.json`](math/data/labels.json), and open an issue with where you disagree.
 - **Look at who gets left out.** [`math/data/left-out.json`](math/data/left-out.json) has every piece the rule skipped and why. Some of them lean toward yes. If the rule is unfair to somebody, say so.
-- **Try it on your phone.** It's been tested mostly by scripts. An iPhone in dark mode with large text would help a lot.
+- **Try it on an iPhone.** I couldn't, so these still need somebody to check them: sharing your result into Messages, saving the picture, scrolling with your thumb on a colored scale, the largest text size, and VoiceOver. Say what broke in [an issue](https://github.com/BilliamBaSH/is-it-skynet-yet/issues/new/choose) or in [the box on the site](https://is-it-skynet-yet.pages.dev/math#wrong). Finishing Who's home? counts as a real vote, so please only do that once.
 
 ## Things that don't change
 

@@ -1,4 +1,4 @@
-import { hours } from './core.js';
+import { hours, oneSend } from './core.js';
 import { list, years, span, itemTable } from './render.js';
 import { $, d, store } from './shared.js';
 
@@ -20,28 +20,33 @@ document.addEventListener('click', (e) => {
   if (a && !e.defaultPrevented) reveal(a.getAttribute('href').slice(1));
 });
 
-// ---------- what did we get wrong
-$('fb').onsubmit = async (e) => {
-  e.preventDefault();
-  const text = $('fbtext').value.trim();
+// ---------- what’s wrong or broken
+$('fb').onsubmit = oneSend($('fbtext'), async (text) => {
   if (text.length < 10) {
     $('fbmsg').textContent = 'Give it a few more words.';
-    return;
+    return false;
   }
   $('fbmsg').textContent = 'Sending…';
+  // Only when they tick the box. It goes after their words and gets cut first, so a long note never loses any of them.
+  const note = $('fbbroke').checked
+    ? `${text}\n\n[Something broke. ${navigator.userAgent}, ${innerWidth} by ${innerHeight}]`.slice(0, 1000)
+    : text;
   try {
-    await store.feedback(text, d.method.version);
+    await store.feedback(note, d.method.version);
     $('fbtext').value = '';
+    $('fbbroke').checked = false;
     $('fbmsg').textContent = d.live
       ? 'Got it. Thank you, really.'
       : `Kept on this device, because this is a preview. On the live site it goes to ${d.site.credit}.`;
+    return true;
   } catch (err) {
     console.error(err);
     $('fbmsg').textContent = err.many
       ? 'That’s five from you already. Thank you, I’ve got plenty to fix.'
       : 'That didn’t send. Copy your text and try again tomorrow.';
+    return false;
   }
-};
+});
 
 // ---------- chart
 let W = 0;

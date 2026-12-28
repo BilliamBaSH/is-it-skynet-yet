@@ -101,7 +101,7 @@
 <ul class="dots">
 <li><b>Your answers.</b> Yes, no or no idea on AI, which windows you lit, and whether you’d believe the AIs.</li>
 <li><b>What goes with them.</b> Which AI release was the newest, how many times you’ve changed your answer on AI, how many times you’ve saved, and when you last did.</li>
-<li><b>What you write.</b> Any argument or note you send, and when. If you put your name or a way to reach you in a note, I have that too.</li>
+<li><b>What you write.</b> Any argument or note you send, and when. If you tick “Something broke,” the note also says what kind of device and browser you’re on, and how big your window is. If you put your name or a way to reach you in a note, I have that too. Claude, which is made by Anthropic, helps me read what comes in.</li>
 <li><b>What you tap on the floor.</b> Which arguments moved you, which ones you reported, and when.</li>
 </ul>
 <p class="fine" style="margin-top:14px;max-width:66ch">It’s kept in Google’s Firebase under a random ID your browser gets the first time you send something. That ID lets me tell when the same browser comes back and changes its answer. It isn’t tied to your name. If an argument of yours goes up, the ID is in the page’s code next to it, so somebody who looks could tell that two arguments came from the same browser. Your browser keeps a copy of your answers too. Like any website, the companies that run the servers, Cloudflare and Google, can see things like your IP address.</p>
@@ -117,12 +117,13 @@
 
 <section class="band" id="wrong">
 <h2>Tell me I’m wrong</h2>
-<p class="lead">This is my student project, built with AI. No researcher has checked any of it yet, so if you know polling, statistics or consciousness, please poke holes in it.</p>
+<p class="lead">This is my student project, built with AI. No researcher has checked any of it yet, so if you know polling, statistics or consciousness, please poke holes in it. I couldn’t try it on an iPhone either, so if something’s off on yours, say so here.</p>
 <div class="halves"><form class="argue" id="fb">
-<label for="fbtext"><h3>What did we get wrong?</h3></label>
+<label for="fbtext"><h3>What’s wrong or broken?</h3></label>
 <textarea id="fbtext" maxlength="1000" placeholder="“Your cutoffs are made up” is a fine start"></textarea>
-<div class="foot"><span class="fine" id="fbmsg" aria-live="polite">These go straight to {{CREDIT}}. Leave a way to reach you if you’d like an answer.</span><button class="btn ink" type="submit">Send it</button></div>
-</form>
+<label class="tick"><input type="checkbox" id="fbbroke"> Something broke. Add my device and browser to the note.</label>
+<div class="foot"><span class="fine" id="fbmsg" aria-live="polite">These go to {{CREDIT}}, and Claude helps read them. Leave a way to reach you if you’d like an answer.</span><button class="btn ink" type="submit">Send it</button></div>
+{{ISSUES}}</form>
 <div class="folds">
 {{METHOD}}</div></div>
 </section>

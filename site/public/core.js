@@ -147,6 +147,24 @@ export function argProblem(text) {
   return '';
 }
 
+// Two quick taps on a send button are one send. The second one used to get turned away, and then the page said nothing was sent when it was.
+// "work" says whether it went through. The box empties when it does, so a late second tap finds nothing in there and leaves the thank-you alone.
+export const oneSend = (box, work) => {
+  let busy = false;
+  let sent = false;
+  return async (e) => {
+    e.preventDefault();
+    const text = box.value.trim();
+    if (busy || (sent && !text)) return;
+    busy = true;
+    try {
+      sent = await work(text);
+    } finally {
+      busy = false;
+    }
+  };
+};
+
 export function search(items, { q = '', side = 'all', sphere = 'all' }) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   return items

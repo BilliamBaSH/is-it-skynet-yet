@@ -218,3 +218,30 @@ test('the voting rules use the same two numbers as the page', () => {
   assert.match(rules, new RegExp(`v\\.shard < ${C.SHARDS}\\b`));
   assert.match(rules, new RegExp(`data\\.saves <= ${C.MOST_SAVES}\\b`));
 });
+test('a second tap while the first one is still sending does nothing, and a failed one can be sent again', async () => {
+  const box = { value: ' words ' };
+  const sent = [];
+  const e = { preventDefault() {} };
+  let done;
+  const go = C.oneSend(box, (t) => {
+    sent.push(t);
+    return new Promise((r) => {
+      done = r;
+    });
+  });
+  let first = go(e);
+  await go(e);
+  assert.deepEqual(sent, ['words']);
+  done(false);
+  await first;
+  first = go(e);
+  assert.equal(sent.length, 2, 'it failed, so they can try again');
+  box.value = '';
+  done(true);
+  await first;
+  await go(e);
+  assert.equal(sent.length, 2, 'the box is empty because it went through');
+  box.value = 'more';
+  go(e);
+  assert.equal(sent.at(-1), 'more');
+});

@@ -957,6 +957,12 @@ test('people can say what we got wrong', async () => {
     p.$('#fb').dispatchEvent(new p.w.Event('submit', { cancelable: true }));
     await tick();
   };
+  assert.match(p.txt('#front footer'), /I couldn’t try it on an iPhone, so tell me what’s wrong or broken/);
+  assert.match(p.txt('#fb'), /What’s wrong or broken\?.*Claude helps read them.*On GitHub\? Open an issue/);
+  assert.match(
+    p.txt('#learn'),
+    /what kind of device and browser you’re on, and how big your window is.*Claude, which is made by Anthropic, helps me read/,
+  );
   await send('no');
   assert.match(p.txt('#fbmsg'), /few more words/);
   await send('Your poll asks about sentience, not consciousness.');
@@ -964,6 +970,60 @@ test('people can say what we got wrong', async () => {
   assert.equal(JSON.parse(p.w.localStorage.getItem('aicrn-v1')).notes.length, 1);
   assert.match(p.txt('#wrong'), /my student project.*No researcher has checked any of it yet.*Method 0\.\d/);
   assert.doesNotMatch(p.$('body').textContent, /data scien(?:ce|tist)|peer.reviewed/i);
+});
+test('a note about something broken says which device and browser, only when they tick the box', async () => {
+  const p = await open('#wrong');
+  const notes = () => JSON.parse(p.w.localStorage.getItem('aicrn-v1')).notes;
+  const send = async (t, tick) => {
+    p.$('#fbtext').value = t;
+    p.$('#fbbroke').checked = tick;
+    p.$('#fb').dispatchEvent(new p.w.Event('submit', { cancelable: true }));
+    await new Promise((r) => setTimeout(r, 30));
+  };
+  await send('Save the picture does nothing.', false);
+  assert.equal(notes().at(-1), 'Save the picture does nothing.');
+  await send('Save the picture does nothing.', true);
+  assert.equal(
+    notes().at(-1),
+    `Save the picture does nothing.\n\n[Something broke. ${p.w.navigator.userAgent}, ${p.w.innerWidth} by ${p.w.innerHeight}]`,
+  );
+  assert.equal(p.$('#fbbroke').checked, false);
+  // The voting rules turn away anything over 1,000 characters, so the browser's part gives way and their words don't.
+  const long = 'x'.repeat(980);
+  await send(long, true);
+  assert.equal(notes().at(-1).length, 1000);
+  assert.ok(notes().at(-1).startsWith(long));
+  assert.deepEqual(p.errors, []);
+});
+test('two quick taps on a send button are one send, and nobody hears that it failed', async () => {
+  const p = await open('#wrong', {
+    vote: { ai: 'no', home: { you: true }, trust: null, era: now.releases.at(-1).id, flips: 0 },
+  });
+  const kept = () => JSON.parse(p.w.localStorage.getItem('aicrn-v1'));
+  const tap = (f) => p.$(f).dispatchEvent(new p.w.Event('submit', { cancelable: true }));
+  p.$('#fbtext').value = 'The share button does nothing.';
+  tap('#fb');
+  tap('#fb');
+  await tick();
+  assert.equal(kept().notes.length, 1);
+  assert.match(p.txt('#fbmsg'), /Kept on this device/);
+  tap('#fb');
+  await tick();
+  assert.match(p.txt('#fbmsg'), /Kept on this device/, 'a late second tap leaves the thank-you alone');
+  p.$('#fbtext').value = 'Hm';
+  tap('#fb');
+  await tick();
+  assert.match(p.txt('#fbmsg'), /few more words/);
+  p.$('#argtext').value = 'It says what we taught it to say.';
+  tap('#argue');
+  tap('#argue');
+  await tick();
+  assert.equal(kept().args.length, 1);
+  assert.match(p.txt('#argmsg'), /goes up if it’s approved/);
+  tap('#argue');
+  await tick();
+  assert.match(p.txt('#argmsg'), /goes up if it’s approved/);
+  assert.deepEqual(p.errors, []);
 });
 test('my own pages are linked at the bottom, and only the ones that have an address', async () => {
   const p = await open();
