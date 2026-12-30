@@ -206,6 +206,20 @@ export function checkResults(r) {
         ),
       'the paper counts by place don’t add up',
     );
+  if (r.cases)
+    need(
+      isDate(r.cases.checked) &&
+        r.cases.rule?.length &&
+        r.cases.from?.who &&
+        isUrl(r.cases.from.url) &&
+        isDate(r.cases.from.date) &&
+        r.cases.list?.length &&
+        r.cases.list.every(
+          (c, i, l) =>
+            c.id && c.who && c.text && c.catch && isDate(c.date) && isUrl(c.url) && (!i || c.date <= l[i - 1].date),
+        ),
+      'a case is missing who told it, what happened, its catch, its date or its link, or they aren’t newest first',
+    );
   if (r.surveys)
     need(
       isDate(r.surveys.checked) &&

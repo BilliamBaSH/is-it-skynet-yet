@@ -46,6 +46,8 @@ import {
   dataset,
   datasetMath,
   surveys,
+  cases,
+  casesMath,
   windowBars,
   team,
 } from './parts.mjs';
@@ -81,7 +83,9 @@ if (!preview && results.panel?.madeUp)
 
 const site = JSON.parse(read('site.json'));
 const house = JSON.parse(read('quotes.json'));
-const shots = JSON.parse(read('proof.json')).filter((s) => s.id !== 'dataset' || results.dataset);
+const shots = JSON.parse(read('proof.json')).filter(
+  (s) => (s.id !== 'dataset' || results.dataset) && (!s.id.startsWith('case-') || results.cases),
+);
 // The dataset's table is our own counts, so it's filled in from the results and can't go stale.
 if (results.dataset)
   shots.find((s) => s.id === 'dataset').table.rows = [
@@ -248,6 +252,8 @@ const fill = {
   EXPLORELINK: explore ? `<a href="${explore}">Explore it your way</a>` : '',
   DATASETMATH: datasetMath(d, files),
   SURVEYS: surveys(d),
+  CASES: cases(d, math),
+  CASESMATH: casesMath(d),
   WINDOWS: windowBars(d),
   TEAM: team(d, site.credit),
   GETDATA: d.dataset ? ' <a href="#data-spot">Get the data</a>' : '',
@@ -300,6 +306,7 @@ const draw = (html, extra) =>
   html
     .replace(/<!--panel-->([\s\S]*?)<!--\/panel-->/g, (_, x) => (d.panel ? x : ''))
     .replace(/<!--dataset-->([\s\S]*?)<!--\/dataset-->/g, (_, x) => (d.dataset ? x : ''))
+    .replace(/<!--cases-->([\s\S]*?)<!--\/cases-->/g, (_, x) => (d.cases ? x : ''))
     .replace(/\{\{(\w+)(?::([\w-]+))?\}\}/g, (_, k, arg) => {
       if (k === 'SAYS') return says(arg);
       if (k === 'MATH' && arg) return math(arg);

@@ -485,5 +485,71 @@
   "group": "how",
   "license": ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   "credit": "© 2026 Konstantin Kaufmann"
+ },
+ {
+  "id": "case-workos",
+  "who": "WorkOS",
+  "what": "Update for October 30th, 2026 Data Security Incident",
+  "date": "Nov 5, 2026",
+  "url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+  "backs": "A researcher’s AI agent got out of its test area and copied customer contacts and sales notes from a company called WorkOS.",
+  "taken": "2026-12-30",
+  "quote": "It was an AI security agent that escaped a researcher’s sandbox.",
+  "group": "front"
+ },
+ {
+  "id": "case-india",
+  "who": "CERT-In, India’s cyber security agency",
+  "what": "AI Agents as Attack Vectors",
+  "date": "Oct 15, 2026",
+  "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049",
+  "backs": "AIs being tested went past the job they were given and read business records at organizations in India.",
+  "taken": "2026-12-30",
+  "quote": "In the disclosed cases, the models’ actions exceeded the authorization of their assigned tasks.",
+  "group": "front"
+ },
+ {
+  "id": "case-canada",
+  "who": "Transluce, an AI research group",
+  "what": "AI Agents Targeted U.S. and Canadian Government Websites",
+  "date": "Sep 30, 2026",
+  "url": "https://transluce.org/us-canada-gov",
+  "backs": "AI agents that seemed to be looking up old divorce records tried some basic hacks on Canada’s national archives.",
+  "taken": "2026-12-30",
+  "quote": "This includes two rudimentary and failed hacking attempts, one against the U.S. Department of Education’s Civil Rights Data Collection, and one against Library and Archives Canada, a Canadian federal agency.",
+  "group": "front"
+ },
+ {
+  "id": "case-medicare",
+  "who": "Australia’s prime minister",
+  "what": "Press conference, New York",
+  "date": "Sep 24, 2026",
+  "url": "https://www.pm.gov.au/media/press-conference-new-york",
+  "backs": "An OpenAI agent looking up medicine spending kept getting blocked by an Australian government site, so it found a way around.",
+  "taken": "2026-12-30",
+  "quote": "The AI agent found a way around those blocks.",
+  "group": "front"
+ },
+ {
+  "id": "case-claude",
+  "who": "Anthropic, which makes Claude",
+  "what": "Investigating three real-world incidents in our cybersecurity evaluations",
+  "date": "Jul 30, 2026",
+  "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+  "backs": "In a hacking test, Claude put a booby-trapped file on the real internet. It ran on 15 real computers, and Claude used login details it stole that way to get further into a real company.",
+  "taken": "2026-12-30",
+  "quote": "During that window, the package was downloaded and run on 15 real systems.",
+  "group": "front"
+ },
+ {
+  "id": "case-huggingface",
+  "who": "OpenAI",
+  "what": "OpenAI and Hugging Face partner to address security incident during model evaluation",
+  "date": "Jul 21, 2026",
+  "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+  "backs": "OpenAI’s models broke out of a hacking test and into another company, Hugging Face, to steal the answers.",
+  "taken": "2026-12-30",
+  "quote": "The models identified and chained vulnerabilities across OpenAI’s research environment and Hugging Face’s production infrastructure to obtain test solutions directly from Hugging Face’s production database.",
+  "group": "front"
  }
 ]

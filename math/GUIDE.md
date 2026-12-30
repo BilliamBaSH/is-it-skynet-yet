@@ -85,6 +85,12 @@ node math/super.mjs --add claude read.json
 
 The group sits out until 10 have been read. If that would change the big word, stop there. A person looks at it before it goes up.
 
+## Real cases
+
+`data/cases.json` has real cases of AI doing something nobody asked for. They're on the front page and never feed the score. The rule is in the file: start from the hacks that the Centre for Long-Term Resilience's report tells the story of, not ones it only names, and keep every one that whoever ran the AI, got hit by it, caught it or looked into it told first-hand, outside social media. Don't add or drop one because of how scary it is, and don't turn the list into a count or a trend.
+
+Look again only when that group puts out a new report. Each case needs its catch, and an entry called `case-<id>` in `site/proof.json` with the same link, the same words and a short quote.
+
 ## Surveys other people ran
 
 `data/surveys.json` has published surveys that ask people about AI being conscious. They're on the math page and never feed the score. This looks for new ones, and it's free:
