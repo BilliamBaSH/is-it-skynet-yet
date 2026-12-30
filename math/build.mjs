@@ -55,6 +55,7 @@ export function load() {
     papers: rows(fs.readFileSync(new URL('../dataset/papers.csv', root), 'utf8')),
     surveys: json('data/surveys.json', null),
     older: json('data/older-experts.json', []),
+    cases: json('data/cases.json', null),
     news: json('data/super-news.json', null),
     superPieces: json('data/super-pieces.json', null),
     runs: fs.existsSync(dir)
@@ -267,8 +268,11 @@ export function results(raw, today) {
     roster: raw.roster,
     modelRuns,
     sources: raw.sources,
-    // The big paper search, published surveys, and what the experts say over longer stretches. None of them feed the score.
+    // The big paper search, real cases of AI going too far, published surveys, and what the experts say over longer stretches. None of them feed the score.
     dataset: raw.dataset ? { ...raw.dataset, sorted: progress(raw.paperLabels || {}, raw.papers) } : null,
+    cases: raw.cases
+      ? { checked: raw.cases.checked, rule: raw.cases.rule, from: raw.cases.from, list: raw.cases.list }
+      : null,
     surveys: raw.surveys ? { checked: raw.surveys.checked, list: raw.surveys.list } : null,
     windows: windows(
       raw,

@@ -1649,6 +1649,32 @@ footer .fine {
 main:has(#yours) + footer {
   margin-top: 0;
 }
+.cases {
+  margin-top: 24px;
+  max-width: 1000px;
+}
+.cases li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.cases p {
+  font-size: 18px;
+  line-height: 1.4;
+  max-width: 34em;
+}
+.cases a {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 15px;
+}
+@media (min-width: 760px) {
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 56px;
+  }
+}
+
 /* ---------- one line each, and the rest opens with a tap */
 .fold {
   margin-top: 0;

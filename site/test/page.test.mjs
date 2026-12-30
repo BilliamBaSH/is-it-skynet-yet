@@ -239,7 +239,7 @@ test('the second dial says what AI can do, how unsure that is, and stays out of 
 test('facts come first, and everything social sits in one section', async () => {
   const p = await open();
   const order = p.all('#front main > section').map((x) => x.id);
-  assert.deepEqual(order, ['facts', 'panel', 'data-spot', 'yours']);
+  assert.deepEqual(order, ['facts', 'cases', 'panel', 'data-spot', 'yours']);
   assert.deepEqual(
     p.all('.facts .n').map((x) => x.textContent),
     ['17%', expertsCount ? `${pct}%` : `${fresh.length} of ${now.rule.minItems}`, '26%'],
@@ -553,6 +553,7 @@ test('every claim on the front page opens to its proof', async () => {
   const keys = [...new Set(p.all('#front [data-proof]').map((a) => a.dataset.proof))];
   assert.deepEqual(keys.sort(), [
     'animals',
+    'cases',
     'caviola',
     'data',
     'experts',
@@ -613,13 +614,13 @@ test('the proof is a short list, and each picture opens where you tap', async ()
   save(p, 'prooflist');
   assert.deepEqual(
     p.all('.claims a').map((a) => a.dataset.proof),
-    ['people', 'experts', 'evidence', 'plants', 'job'],
+    ['people', 'experts', 'evidence', 'plants', 'job', 'cases'],
   );
   assert.equal(p.$('#allproof').open, false);
   assert.deepEqual(
     p.all('.plist summary').map((x) => x.textContent.replace(/\s+/g, ' ').trim()),
     [
-      'What the front page says 19',
+      'What the front page says 25',
       'Older polls, and other questions 6',
       'How they counted 5',
       'What I can’t prove with a picture 3',
@@ -685,7 +686,7 @@ test('the math page starts closed, and a link into a closed part opens it', asyn
   );
   assert.deepEqual(
     p.all('#longer .folds > details').map((x) => x.id),
-    ['evidence', 'panelmath', 'scale', 'years', 'surveys', 'spheres', 'learn'],
+    ['evidence', 'panelmath', 'scale', 'years', 'casesmath', 'surveys', 'spheres', 'learn'],
   );
   for (const x of p.all('#mathpage .fold'))
     assert.ok(x.querySelector('summary h3') && x.querySelector('summary span').textContent, x.id);
@@ -910,6 +911,30 @@ test('the math page splits paper answers by where they were posted, and what it 
     assert.ok(share('journal', reader) < share('zenodo', reader) * 0.75, `${reader}: the page says a lot fewer`);
   assert.match(p.txt('#posted'), exact(`${Math.round(100 * share('journal', 'claude'))}%`));
   assert.deepEqual(p.errors, []);
+});
+test('real cases are a list outside the score, each told first-hand, with its catch and the source’s own words', async () => {
+  const p = await open();
+  const l = now.cases.list;
+  const shots = JSON.parse(fs.readFileSync(here('../proof.json')));
+  assert.equal(p.all('#cases li').length, l.length);
+  assert.match(p.txt('#cases'), /Nobody knows how often.*doesn’t mean AI is conscious/);
+  assert.equal(p.all('#cases .flag, #cases .dial, #cases .track').length, 0);
+  for (const c of l) {
+    const s = shots.find((x) => x.id === `case-${c.id}`);
+    assert.ok(s?.quote && s.url === c.url && s.backs === c.text, c.id);
+    assert.ok(p.$(`#cases a[href="${c.url}"]`), c.id);
+    assert.doesNotMatch(c.url, /^https:\/\/(?:www\.)?(?:x|twitter|reddit|bsky|facebook|tiktok|linkedin)\./);
+  }
+  await p.click('#cases [data-proof=cases]');
+  for (const c of l) assert.ok(p.txt('#proofbox').includes(shots.find((x) => x.id === `case-${c.id}`).quote), c.id);
+  const m = await open('#casesmath');
+  assert.equal(m.$('#casesmath').open, true);
+  for (const c of l) assert.match(m.txt('#casesmath'), exact(c.catch));
+  assert.match(m.txt('#casesmath'), /None of this counts toward the big word/);
+  assert.ok(!now.used.includes('cases') && !now.meters.some((x) => x.key === 'cases'));
+  const q = await open('', undefined, other);
+  assert.equal(q.$('#cases'), null);
+  assert.deepEqual([...p.errors, ...m.errors, ...q.errors], []);
 });
 test('published surveys sit outside the score, each with its catch and a link', async () => {
   const p = await open('#surveys');

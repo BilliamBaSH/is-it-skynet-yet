@@ -155,6 +155,17 @@ export function proofs(d, shots, to) {
           },
         }
       : {}),
+    ...(d.cases
+      ? {
+          cases: {
+            claim: `${d.cases.list.length} cases of AI doing something nobody asked for`,
+            note: 'Each one is told by whoever ran the AI, got hit by it, caught it or looked into it. The words below are theirs.',
+            shots: d.cases.list.map((c) => shots.find((s) => s.id === `case-${c.id}`)),
+            but: 'This is a list, not a count. There are more cases than these, and nobody knows how many times AI did what it was told.',
+            more: to('casesmath'),
+          },
+        }
+      : {}),
     plants: {
       claim: `${Math.round(d.polls.home.vals.plant)}% say plants, ${Math.round(d.polls.home.vals.ai)}% say AI`,
       note: '1,000 Americans picked from a list of things that “have consciousness.”',
@@ -408,6 +419,24 @@ const ASKED = {
   ],
   country: ['Does it depend where you live?', 'These compared countries.'],
 };
+// Real cases of AI doing something nobody asked for. A list on purpose, with no number: nobody knows how many times it went fine.
+export const cases = (d, to) =>
+  d.cases
+    ? `<ul class="cases">${d.cases.list.map((c) => `<li><p>${esc(c.text)}</p>${src(c.url, `Told by ${esc(c.who)}, ${day(c.date)}`)}</li>`).join('')}</ul>
+<p class="more"><a class="says" href="${to('casesmath')}" data-proof="cases">Says who?</a></p>`
+    : '';
+export function casesMath(d) {
+  const c = d.cases;
+  if (!c) return '';
+  return `<details class="fold" id="casesmath">
+<summary><h3>When AI did things nobody asked for</h3><span>How the ${c.list.length} cases got picked, and the catch in each one.</span></summary>
+<p class="lead">I wanted a dial for this, but the data isn’t good enough. The number of reports is going up, but more people are using AI and more people are looking, so I can’t tell if AI is really behaving worse. The people behind the report think the rise is real, not just more reporting. None of this counts toward the big word.</p>
+<h3>How a case gets in</h3><ul class="dots">${c.rule.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+<p>The report is ${src(c.from.url, esc(c.from.what))}, from the ${esc(c.from.who)}, ${day(c.from.date)}. It found a lot of its cases through posts on X, so I only use the ones somebody told first-hand somewhere else.</p>
+<h3>The catch in each one</h3><ul class="dots">${c.list.map((x) => `<li><b>${esc(x.text)}</b> ${esc(x.catch)} ${src(x.url, `${esc(x.who)}, ${day(x.date)}`)}.</li>`).join('')}</ul>
+<p class="fine">The dates are when the story was told, not when it happened. Claude read all ${c.list.length} on ${day(c.checked)}. No person has checked them.</p>
+</details>`;
+}
 export function surveys(d) {
   const s = d.surveys;
   if (!s) return '';
@@ -515,9 +544,11 @@ const CLAIMS = {
   evidence: 'What one study found',
   plants: 'AI against houseplants',
   job: 'How good it is at work',
+  cases: 'When it went too far',
 };
 export const claimList = (proof) =>
   `<ul class="claims">${Object.entries(CLAIMS)
+    .filter(([k]) => proof[k])
     .map(
       ([k, about]) => `<li><span>${about}</span><a href="#allproof" data-proof="${k}">${esc(proof[k].claim)}</a></li>`,
     )

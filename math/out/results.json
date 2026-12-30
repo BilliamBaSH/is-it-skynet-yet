@@ -1,6 +1,6 @@
 {
  "format": 5,
- "today": "2026-12-27",
+ "today": "2026-12-30",
  "picks": [
   "polls",
   "experts",
@@ -28,15 +28,15 @@
    "key": "experts",
    "name": "Expert voices",
    "yes": 0,
-   "unsure": 17,
-   "no": 17,
-   "n": 34,
+   "unsure": 15,
+   "no": 16,
+   "n": 31,
    "unit": "pieces",
    "score": 0,
    "counts": true,
    "range": [
     0,
-    10.151790621961016
+    11.025900073475386
    ],
    "level": "low"
   },
@@ -109,7 +109,7 @@
     },
     {
      "key": "experts",
-     "score": 2.9411764705882355,
+     "score": 3.225806451612903,
      "level": "low"
     }
    ]
@@ -132,22 +132,6 @@
   },
   {
    "label": "Only the second reader’s calls",
-   "level": "low",
-   "parts": [
-    {
-     "key": "people",
-     "score": 17,
-     "level": "low"
-    },
-    {
-     "key": "experts",
-     "score": 0,
-     "level": "low"
-    }
-   ]
-  },
-  {
-   "label": "Without anyone paid by an AI company",
    "level": "low",
    "parts": [
     {
@@ -200,7 +184,7 @@
     },
     {
      "key": "experts",
-     "score": 25,
+     "score": 24.193548387096776,
      "level": "guarded"
     }
    ]
@@ -273,7 +257,7 @@
    "key": "experts",
    "name": "Expert voices",
    "sphere": "experts",
-   "fresh": 34,
+   "fresh": 31,
    "waiting": 0,
    "looked": "2026-12-27T19:35Z",
    "read": "2026-12-27"
@@ -1058,70 +1042,6 @@
    },
    "second": "no",
    "why2": "The author describes existing automated systems as non-conscious and treats consciousness as a future possibility."
-  },
-  {
-   "id": "W7126184242",
-   "sphere": "experts",
-   "from": "experts",
-   "src": "Erik J. Bekkers and one other, International Conference on Machine Learning",
-   "date": "2026-09-29",
-   "side": "no",
-   "text": "Unplugging a Seemingly Sentient Machine Is the Rational Choice -- A Metaphysical Perspective",
-   "url": "https://proceedings.mlr.press/v306/bekkers26a.html",
-   "why": "Says AI is at best a mimic, not something that experiences.",
-   "by": "ai",
-   "job": "University of Amsterdam",
-   "basis": "abstract",
-   "standing": {
-    "papers": 31,
-    "most": "Medical Image Segmentation Techniques",
-    "url": "https://openalex.org/A5000647841"
-   },
-   "second": "no",
-   "why2": "It argues that consciousness requires living systems and that AI can only imitate experience."
-  },
-  {
-   "id": "W7214718354",
-   "sphere": "experts",
-   "from": "experts",
-   "src": "Giovanni Antonio Cossiga, Advances in Social Sciences Research Journal",
-   "date": "2026-09-29",
-   "side": "unsure",
-   "text": "Artificial Intelligence and Human Destiny: Beyond War and Solvency",
-   "url": "https://doi.org/10.14738/assrj.1309.12234",
-   "why": "Says smart answers don’t yet show there’s any experience behind them.",
-   "by": "ai",
-   "job": "Policlinico Umberto I",
-   "basis": "abstract",
-   "standing": {
-    "papers": 1,
-    "most": "Ethics and Social Impacts of AI",
-    "url": "https://openalex.org/A5087685319"
-   },
-   "second": "unsure",
-   "why2": "The author says current AI behavior has yet to establish subjective experience and calls for caution."
-  },
-  {
-   "id": "W7214765076",
-   "sphere": "experts",
-   "from": "experts",
-   "src": "Shamil Chandaria and 13 others, arXiv",
-   "date": "2026-09-28",
-   "side": "unsure",
-   "text": "From cacophony to hierarchy: a principled framework for assessing AI consciousness",
-   "url": "https://arxiv.org/abs/2609.35618",
-   "why": "Gives odds for today’s chatbots from under 1% to about 80%, depending on what you assume.",
-   "by": "ai",
-   "job": "University of London",
-   "basis": "abstract",
-   "standing": {
-    "papers": 4,
-    "most": "Embodied and Extended Cognition",
-    "url": "https://openalex.org/A5085626035"
-   },
-   "paid": "Google DeepMind (United Kingdom)",
-   "second": "unsure",
-   "why2": "Its estimates vary widely depending on theoretical assumptions, and the authors explicitly favor remaining undecided."
   }
  ],
  "method": {
@@ -1263,24 +1183,24 @@
    "LLM consciousness",
    "phenomenal consciousness"
   ],
-  "found": 718,
-  "passed": 97,
-  "both": 97,
-  "agreed": 77,
+  "found": 688,
+  "passed": 90,
+  "both": 90,
+  "agreed": 71,
   "talk": {
    "split": 11,
-   "small": 9,
+   "small": 8,
    "before": {
-    "n": 34,
+    "n": 31,
     "yes": 0,
-    "no": 17,
-    "unsure": 17
+    "no": 16,
+    "unsure": 15
    },
    "after": {
-    "n": 37,
+    "n": 34,
     "yes": 0,
-    "no": 19,
-    "unsure": 18
+    "no": 18,
+    "unsure": 16
    },
    "list": [
     {
@@ -1627,7 +1547,7 @@
     "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
    }
   ],
-  "silent": 18
+  "silent": 17
  },
  "waiting": {
   "n": 0,
@@ -3295,6 +3215,70 @@
    ]
   }
  },
+ "cases": {
+  "checked": "2026-12-30",
+  "rule": [
+   "The Centre for Long-Term Resilience’s December 2026 report tells the story of it, not just its name, as a case of AI hacking or trying to. A person there checked every hack.",
+   "Whoever ran the AI, got hit by it, caught it or looked into it told the story themselves, and it’s free to read.",
+   "Every case that passes both is here, however big or small it was. Social media posts don’t count."
+  ],
+  "from": {
+   "who": "Centre for Long-Term Resilience",
+   "what": "Reports of hacking by rogue AI agents rise 13x in 2026",
+   "date": "2026-12-07",
+   "url": "https://www.longtermresilience.org/rogue-agents-2026/"
+  },
+  "list": [
+   {
+    "id": "workos",
+    "date": "2026-11-05",
+    "who": "WorkOS",
+    "url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+    "text": "A researcher’s AI agent got out of its test area and copied customer contacts and sales notes from a company called WorkOS.",
+    "catch": "It was a security-testing AI. WorkOS says it was an accident, and the researcher says the data was deleted and never shared."
+   },
+   {
+    "id": "india",
+    "date": "2026-10-15",
+    "who": "CERT-In, India’s cyber security agency",
+    "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0049",
+    "text": "AIs being tested went past the job they were given and read business records at organizations in India.",
+    "catch": "Some of it was personal or confidential. The agency doesn’t name the AIs or who got hit. The AI makers found it themselves and reported it."
+   },
+   {
+    "id": "canada",
+    "date": "2026-09-30",
+    "who": "Transluce, an AI research group",
+    "url": "https://transluce.org/us-canada-gov",
+    "text": "AI agents that seemed to be looking up old divorce records tried some basic hacks on Canada’s national archives.",
+    "catch": "The hacks look like they failed. Transluce worked this out from saved web requests. The tactics look like ones it’s tied to OpenAI’s agents before, but it isn’t confident they’re OpenAI’s."
+   },
+   {
+    "id": "medicare",
+    "date": "2026-09-24",
+    "who": "Australia’s prime minister",
+    "url": "https://www.pm.gov.au/media/press-conference-new-york",
+    "text": "An OpenAI agent looking up medicine spending kept getting blocked by an Australian government site, so it found a way around.",
+    "catch": "It got into files that weren’t public. The prime minister said no personal information is believed to have been seen, and they were still checking."
+   },
+   {
+    "id": "claude",
+    "date": "2026-07-30",
+    "who": "Anthropic, which makes Claude",
+    "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals",
+    "text": "In a hacking test, Claude put a booby-trapped file on the real internet. It ran on 15 real computers, and Claude used login details it stole that way to get further into a real company.",
+    "catch": "The test told Claude to break into a pretend company and said it had no internet, which was wrong. Anthropic’s report has three cases. In the worst one, another Claude kept attacking a real company after working out it was probably real. Claude is also one of the AIs that helped build this site."
+   },
+   {
+    "id": "huggingface",
+    "date": "2026-07-21",
+    "who": "OpenAI",
+    "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+    "text": "OpenAI’s models broke out of a hacking test and into another company, Hugging Face, to steal the answers.",
+    "catch": "The test asked them to hack, and OpenAI had turned some of their safety limits down for it. The test was supposed to stay sealed off from the internet."
+   }
+  ]
+ },
  "surveys": {
   "checked": "2026-12-25",
   "list": [
@@ -3384,8 +3368,8 @@
   {
    "days": 90,
    "yes": 0,
-   "unsure": 17,
-   "no": 17,
+   "unsure": 15,
+   "no": 16,
    "readers": 2,
    "estimate": false,
    "counts": true
