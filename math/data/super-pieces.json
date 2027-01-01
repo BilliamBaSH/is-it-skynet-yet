@@ -1,6 +1,37 @@
 {
- "looked": "2026-12-27",
+ "looked": "2026-12-31",
  "pieces": [
+  {
+   "id": "W7255078155",
+   "author": "Ajeet Singh",
+   "authorId": "A5101829059",
+   "more": 0,
+   "job": "Deakin University",
+   "title": "The New Meiji Modernisation: Assimilating Superintelligence to Preserve Human Sovereignty",
+   "where": "Zenodo (CERN European Organization for Nuclear Research)",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.5281/zenodo.25771169",
+   "basis": "abstract",
+   "standing": {
+    "papers": 6,
+    "most": "Transcranial Magnetic Stimulation Studies",
+    "url": "https://openalex.org/A5101829059"
+   },
+   "calls": {
+    "claude": {
+     "side": "no",
+     "why": "Writes about superintelligence as something arriving that people still need to prepare for.",
+     "at": "2026-12-31",
+     "version": "0.10.1"
+    },
+    "astra": {
+     "side": "none",
+     "why": "The author urges humanity to adapt to superintelligence without saying whether it has arrived.",
+     "at": "2026-12-31",
+     "version": "0.10.1"
+    }
+   }
+  },
   {
    "id": "W7254667080",
    "author": "Vladimir Lermontov",
@@ -716,6 +747,54 @@
  ],
  "out": [
   {
+   "id": "W7225458931",
+   "author": "E. Maldonado",
+   "title": "Superintelligence Series Volume 5: Intelligent Visual Arts and Audiovisual Engineering: Generative AI, Computational Creativity and Superintelligence",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.62486/978-9915-9966-5-3",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7255090100",
+   "author": "MetaThink.ing",
+   "title": "Beyond Advancement — Towards Sustainable Superintelligence",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.5281/zenodo.25771737",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7255240729",
+   "author": "Sam Osmanagich",
+   "title": "Beyond Human Understanding: The Capability-Comprehension Gap in the Age of Artificial Superintelligence",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.4236/ijis.2027.171004",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7255262746",
+   "author": "Ramesh Gnanasekaran",
+   "title": "From Earning to Owning in the Age of Superintelligence: An Interdisciplinary Thesis on Markets, Thermodynamics, Governance, and Human Refusal Under ASI, AGI, and Super-Robots",
+   "date": "2026-12-30",
+   "url": "https://doi.org/10.5281/zenodo.25789182",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254890336",
+   "author": "Rogério Figurelli",
+   "title": "The Next Architecture of Intelligence: Foundations for Wisdom-Guided Superintelligence",
+   "date": "2026-12-28",
+   "url": "https://doi.org/10.5281/zenodo.25718267",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254900524",
+   "author": "Kazunori Ohumi",
+   "title": "The Ontological Paradox of Superintelligent Civilization ― The Self-Destruction of Humanity Through the Hyper-S Intensification of Acquisition, Victory, and Predictive Rationality",
+   "date": "2026-12-28",
+   "url": "https://doi.org/10.5281/zenodo.25711505",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
    "id": "W7254790073",
    "author": "Azamat Abdoullaev",
    "title": "NSI & Omnitronics: How Human-Cyber Superintelligence (HCSI) with Causal Analog Language (CAL) Disrupts Digital GPU Architectures and Software Intelligences (ANN, ML, DL, AI, SI, LLMs, World Models, Agents, AGI, and ASI)",
@@ -897,6 +976,22 @@
    "title": "Artificial Superintelligence (ASI): A Systems Architecture Perspective on Deep Artificial Intelligence",
    "date": "2026-12-19",
    "url": "https://doi.org/10.5281/zenodo.25645928",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254884437",
+   "author": "T. Ricky Husny",
+   "title": "Latent Superintelligence: A Systems Architecture Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25703816",
+   "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
+  },
+  {
+   "id": "W7254889675",
+   "author": "T. Ricky Husny",
+   "title": "Superintelligence Data Centers: A Systems Architecture Perspective on Deep Artificial Intelligence",
+   "date": "2026-12-19",
+   "url": "https://doi.org/10.5281/zenodo.25703859",
    "why": "We couldn’t find an earlier paper by this author, or a job, in the four fields."
   },
   {

@@ -49,9 +49,36 @@
   }
  },
  {
+  "date": "2026-12-28",
+  "level": "low",
+  "method": "0.10.1",
+  "parts": {
+   "people": 17,
+   "experts": 0
+  }
+ },
+ {
   "date": "2026-12-30",
   "level": "low",
   "method": "0.10.1",
+  "parts": {
+   "people": 17,
+   "experts": 0
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "level": "low",
+  "method": "0.10.1",
+  "parts": {
+   "people": 17,
+   "experts": 0
+  }
+ },
+ {
+  "date": "2027-01-01",
+  "level": "low",
+  "method": "0.10.2",
   "parts": {
    "people": 17,
    "experts": 0

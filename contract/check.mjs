@@ -109,8 +109,8 @@ export function checkResults(r) {
   for (const x of r.releases)
     need(x.id && x.name && isDate(x.date) && (!x.big || isUrl(x.url)), `release "${x.name}" is incomplete`);
   need(
-    r.releases.some((x) => x.date <= r.today),
-    'no release has come out yet',
+    r.releases.some((x) => x.big && x.date <= r.today),
+    'no big release has come out yet',
   );
   const s = r.skills;
   need(

@@ -1,6 +1,6 @@
 {
  "approved": "2026-12-25",
- "looked": "2026-12-27T19:35Z",
+ "looked": "2026-12-31T19:38Z",
  "rule": [
   "News: it’s from an outlet I approved, and the headline or web address says “superintelligence” or “superintelligent.”",
   "Papers and essays: the title or address says the same thing, anyone can read it for free, and the author passes the same check as my experts. Each person counts once, with their latest one.",
@@ -101,6 +101,13 @@
    "title": "The AI race’s ultimate endgame: One company",
    "date": "2026-12-13",
    "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
+  },
+  {
+   "id": "news-2026-12-11-ai-superintelligence-is-way-ahead-of-humans",
+   "outlet": "Bloomberg",
+   "title": "AI Is Way Ahead of Humans But Not When It Comes to Making Money",
+   "date": "2026-12-11",
+   "url": "https://www.bloomberg.com/opinion/articles/2026-12-11/ai-superintelligence-is-way-ahead-of-humans-but-not-on-making-money"
   }
  ]
 }

@@ -103,6 +103,7 @@ export function meters({ items, polls, today, picks }) {
       counts: on('polls'),
       range: [last.yes - m, last.yes + m],
       asOf: last.label,
+      ...(split === last ? {} : { splitAsOf: split.label }),
       ...(on('polls') ? {} : { off: true }),
     },
     mk('experts', 'Expert voices', of('experts'), 'pieces'),
@@ -196,20 +197,31 @@ export function whatIf(d) {
     out.push(
       run(
         down ? 'One expert’s yes was really a no' : 'One expert’s no was really a yes',
-        edit((m) => (m.key === one.key ? { score: (100 * (m.yes + (down ? -1 : 1))) / m.n } : {})),
+        edit((m) =>
+          m.key === one.key ? { score: (100 * (down ? Math.max(0, m.yes - 1) : m.yes + Math.min(1, m.no))) / m.n } : {},
+        ),
       ),
     );
   if (d.items.some((i) => i.second && isFresh(i, d.today)))
     for (const [k, who] of [
       ['side', 'first'],
       ['second', 'second'],
-    ])
+    ]) {
+      // The items only hold pieces where both readers found an answer. "alone" has everything that reader found an answer in, counted before the other one had a say.
+      const c = d.alone?.[k === 'side' ? 0 : 1];
+      const list = meters({
+        ...d,
+        items: d.items.map((i) => (i.second ? { ...i, side: i[k], second: undefined } : i)),
+      });
       out.push(
         run(
           `Only the ${who} reader’s calls`,
-          meters({ ...d, items: d.items.map((i) => (i.second ? { ...i, side: i[k], second: undefined } : i)) }),
+          list.map((m) =>
+            c && m.key === 'experts' && !m.off ? { ...m, ...c, score: share(c), counts: c.n >= MIN_ITEMS } : m,
+          ),
         ),
       );
+    }
   if (d.items.some((i) => i.paid && isFresh(i, d.today)))
     out.push(run('Without anyone paid by an AI company', meters({ ...d, items: d.items.filter((i) => !i.paid) })));
   if (used('news') && v.used.length > 1)

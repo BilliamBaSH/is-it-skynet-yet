@@ -293,11 +293,27 @@ test('other ways to do the math', () => {
   assert.deepEqual(at('One expert’s no was really a yes'), [17, 23.1]);
   assert.equal(w['One expert’s no was really a yes'].level, 'split');
   assert.deepEqual(at('Only the second reader’s calls'), at('How we do it'));
+  const waves = [
+    { label: 'old', yes: 15, no: 45, unsure: 40, n: 1000 },
+    { label: 'new', yes: 17, n: 1000 },
+  ];
+  assert.equal(C.meters({ ...d, polls: { main: { waves } } })[0].splitAsOf, 'old');
+  assert.equal('splitAsOf' in C.meters(d)[0], false);
   assert.deepEqual(at('Only the poll'), [17]);
   assert.deepEqual(at('The old way, with the groups averaged'), [16.2]);
   assert.deepEqual(at('“Not sure” is half a yes'), [36, 26.9]);
   assert.deepEqual(at('“Not sure” doesn’t count at all'), [27.4, 20]);
   assert.deepEqual(d.items.filter((i) => i.side === 'yes').length, 2);
+  // Half a vote can't turn into less than nothing, or more than all of them.
+  const half = (side, second, n) =>
+    whatIf({
+      ...d,
+      items: [
+        ...mk('experts', side === 'no' ? n : 0, 0, side === 'no' ? 0 : n),
+        { ...mk('experts', 1, 0, 0)[0], id: 'half', side, second },
+      ],
+    }).flatMap((x) => x.parts.map((p) => p.score));
+  for (const s of [...half('yes', 'no', 11), ...half('no', 'yes', 11)]) assert.ok(s >= 0 && s <= 100, String(s));
   // with too few pieces the expert rows drop out instead of dividing by nothing
   assert.ok(
     whatIf({ ...d, items: mk('experts', 1, 0, 2) }).every(

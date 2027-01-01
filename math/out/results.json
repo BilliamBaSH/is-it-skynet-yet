@@ -1,6 +1,20 @@
 {
  "format": 5,
- "today": "2026-12-30",
+ "today": "2027-01-01",
+ "alone": [
+  {
+   "yes": 0,
+   "unsure": 21,
+   "no": 15,
+   "n": 36
+  },
+  {
+   "yes": 1,
+   "unsure": 17,
+   "no": 15,
+   "n": 33
+  }
+ ],
  "picks": [
   "polls",
   "experts",
@@ -29,14 +43,14 @@
    "name": "Expert voices",
    "yes": 0,
    "unsure": 15,
-   "no": 16,
-   "n": 31,
+   "no": 14,
+   "n": 29,
    "unit": "pieces",
    "score": 0,
    "counts": true,
    "range": [
     0,
-    11.025900073475386
+    11.697359446555588
    ],
    "level": "low"
   },
@@ -109,7 +123,7 @@
     },
     {
      "key": "experts",
-     "score": 3.225806451612903,
+     "score": 3.4482758620689653,
      "level": "low"
     }
    ]
@@ -141,7 +155,7 @@
     },
     {
      "key": "experts",
-     "score": 0,
+     "score": 3.0303030303030303,
      "level": "low"
     }
    ]
@@ -184,7 +198,7 @@
     },
     {
      "key": "experts",
-     "score": 24.193548387096776,
+     "score": 25.862068965517242,
      "level": "guarded"
     }
    ]
@@ -257,18 +271,18 @@
    "key": "experts",
    "name": "Expert voices",
    "sphere": "experts",
-   "fresh": 31,
+   "fresh": 29,
    "waiting": 0,
-   "looked": "2026-12-27T19:35Z",
-   "read": "2026-12-27"
+   "looked": "2026-12-31T19:35Z",
+   "read": "2026-12-31"
   },
   {
    "key": "news",
    "name": "Superintelligence",
    "sphere": "news",
    "fresh": 6,
-   "waiting": 3,
-   "looked": "2026-12-27T19:35Z"
+   "waiting": 4,
+   "looked": "2026-12-31T19:38Z"
   },
   {
    "key": "models",
@@ -305,6 +319,48 @@
   }
  ],
  "items": [
+  {
+   "id": "W7255102556",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Hakwan C. Lau, arXiv",
+   "date": "2026-12-29",
+   "side": "unsure",
+   "text": "Neo-Vitalist Intuitions About AI Consciousness",
+   "url": "https://arxiv.org/abs/2612.45740",
+   "why": "Argues against ruling AI out for not being biological, and says even a better future AI wouldn’t prove it’s conscious.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 171,
+    "most": "Visual perception and processing mechanisms",
+    "url": "https://openalex.org/A5034494545"
+   },
+   "second": "unsure",
+   "why2": "The author challenges the claim that consciousness requires biology without saying today's AI is conscious."
+  },
+  {
+   "id": "W7255063940",
+   "sphere": "experts",
+   "from": "experts",
+   "src": "Christoph von der Malsburg, arXiv",
+   "date": "2026-12-28",
+   "side": "no",
+   "text": "Consciousness in the Light of a Theory of Brain Function",
+   "url": "https://arxiv.org/abs/2612.45134",
+   "why": "Says today’s language models lack the connections, body and lasting drives the theory needs.",
+   "by": "ai",
+   "job": null,
+   "basis": "abstract",
+   "standing": {
+    "papers": 57,
+    "most": "Visual perception and processing mechanisms",
+    "url": "https://openalex.org/A5113464292"
+   },
+   "second": "no",
+   "why2": "The author argues that today's language models lack key features required by the proposed theory of consciousness."
+  },
   {
    "id": "W7254807401",
    "sphere": "experts",
@@ -958,96 +1014,17 @@
    },
    "second": "no",
    "why2": "The author explicitly denies that current generative AI systems are conscious."
-  },
-  {
-   "id": "W7215061726",
-   "sphere": "experts",
-   "from": "experts",
-   "src": "Tim Crane, Animal Sentience",
-   "date": "2026-10-02",
-   "side": "no",
-   "text": "Could 'real existing AI' be sentient?",
-   "url": "https://doi.org/10.51291/2377-7478.1959",
-   "why": "Agrees that today’s AI isn’t a candidate for sentience.",
-   "by": "ai",
-   "job": "Central European University",
-   "basis": "abstract",
-   "standing": {
-    "papers": 44,
-    "most": "Philosophy and Theoretical Science",
-    "url": "https://openalex.org/A5072628222"
-   },
-   "second": "no",
-   "why2": "The author endorses skepticism about present-day AI sentience and challenges arguments supporting computational sentience."
-  },
-  {
-   "id": "W7223951090",
-   "sphere": "experts",
-   "from": "experts",
-   "src": "Tyler Maxwell Moore, Zenodo (CERN European Organization for Nuclear Research)",
-   "date": "2026-10-02",
-   "side": "no",
-   "text": "The Indexed Format: A Constitutive Theory of Consciousness for Organisms and Artifacts",
-   "url": "https://doi.org/10.5281/zenodo.23696032",
-   "why": "Its theory sorts today’s AI as having the format but nobody in it.",
-   "by": "ai",
-   "job": "University of Pennsylvania",
-   "basis": "abstract",
-   "standing": {
-    "papers": 71,
-    "most": "Functional Brain Connectivity Studies",
-    "url": "https://openalex.org/A5024589723"
-   },
-   "second": "no",
-   "why2": "The theory classifies existing AI as lacking the subject required for conscious experience."
-  },
-  {
-   "id": "W7215687220",
-   "sphere": "experts",
-   "from": "experts",
-   "src": "Keith James Holyoak and one other, arXiv",
-   "date": "2026-10-01",
-   "side": "unsure",
-   "text": "What Can Analogy Tell Us About Artificial Consciousness?",
-   "url": "https://arxiv.org/abs/2610.01002",
-   "why": "Says acting like us is only weak evidence.",
-   "by": "ai",
-   "job": "University of California, Los Angeles",
-   "basis": "abstract",
-   "standing": {
-    "papers": 91,
-    "most": "Neurobiology of Language and Bilingualism",
-    "url": "https://openalex.org/A5049216983"
-   },
-   "second": "unsure",
-   "why2": "The authors find that behavioral similarities provide limited evidence because the underlying causes remain unclear."
-  },
-  {
-   "id": "W7242034833",
-   "sphere": "experts",
-   "from": "experts",
-   "src": "Widia Febriana, مجله پژوهش های فلسفی دانشگاه تبریز",
-   "date": "2026-10-01",
-   "side": "no",
-   "text": "Artificial Consciousness and the Future of Artificial Intelligence Alignment: Towards a Philosophy of Life-Preserving Intelligence",
-   "url": "https://doi.org/10.22034/jpiut.2026.74666.4748",
-   "why": "Describes today’s systems as non-conscious.",
-   "by": "ai",
-   "job": "Syarif Hidayatullah State Islamic University Jakarta",
-   "basis": "abstract",
-   "standing": {
-    "papers": 1,
-    "most": "Augmented Reality Applications",
-    "url": "https://openalex.org/A5078521889"
-   },
-   "second": "no",
-   "why2": "The author describes existing automated systems as non-conscious and treats consciousness as a future possibility."
   }
  ],
  "method": {
-  "version": "0.10.1",
-  "date": "2026-12-27",
+  "version": "0.10.2",
+  "date": "2027-01-01",
   "changes": [
+   {
+    "version": "0.10.2",
+    "date": "2027-01-01",
+    "what": "Two AIs, Astra and Gemini, reviewed the site, and Claude checked what they said and fixed what held up. The check of what one reader alone would say only looked at pieces where both had found an answer, so it left out the ones where only one of them did. Now it uses everything each one found. An author whose job is listed as Meta now gets marked as paid by an AI company, and names in other alphabets don’t run together anymore. No rule, cutoff or search changed, and the two numbers and the word stayed the same."
+   },
    {
     "version": "0.10.1",
     "date": "2026-12-27",
@@ -1183,23 +1160,25 @@
    "LLM consciousness",
    "phenomenal consciousness"
   ],
-  "found": 688,
-  "passed": 90,
-  "both": 90,
-  "agreed": 71,
+  "found": 730,
+  "offTopic": 128,
+  "repeats": 7,
+  "passed": 88,
+  "both": 88,
+  "agreed": 69,
   "talk": {
    "split": 11,
    "small": 8,
    "before": {
-    "n": 31,
+    "n": 29,
     "yes": 0,
-    "no": 16,
+    "no": 14,
     "unsure": 15
    },
    "after": {
-    "n": 34,
+    "n": 31,
     "yes": 0,
-    "no": 18,
+    "no": 15,
     "unsure": 16
    },
    "list": [
@@ -1463,35 +1442,6 @@
        "Good catch. I mixed up welfare and consciousness, so I’m changing mine to no answer."
       ]
      ]
-    },
-    {
-     "id": "W7214657622",
-     "src": "Tetiana Grinberg",
-     "date": "2026-10-01",
-     "text": "From S3Q Theory to Implementation: Towards an Architecture for Machine Qualia",
-     "url": "https://arxiv.org/abs/2609.30743",
-     "first": [
-      "off",
-      "no"
-     ],
-     "end": [
-      "no",
-      "no"
-     ],
-     "lines": [
-      [
-       "claude",
-       "I think I got this one wrong. The paper names three conditions it says are all needed for experience, then says no existing system has all three. By our rules that covers today’s AI, so it’s a no. Do you see any reason to doubt that?"
-      ],
-      [
-       "astra",
-       "I agree. The authors say experience requires all three conditions and explicitly say no existing system meets them all. That rules out today’s AI under their theory."
-      ],
-      [
-       "claude",
-       "Then it’s a no from both of us."
-      ]
-     ]
     }
    ]
   }
@@ -1545,6 +1495,14 @@
     "date": "2026-12-13",
     "text": "The AI race’s ultimate endgame: One company",
     "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
+   },
+   {
+    "id": "news-2026-12-11-ai-superintelligence-is-way-ahead-of-humans",
+    "sphere": "news",
+    "src": "Bloomberg",
+    "date": "2026-12-11",
+    "text": "AI Is Way Ahead of Humans But Not When It Comes to Making Money",
+    "url": "https://www.bloomberg.com/opinion/articles/2026-12-11/ai-superintelligence-is-way-ahead-of-humans-but-not-on-making-money"
    }
   ],
   "silent": 17
@@ -3369,7 +3327,7 @@
    "days": 90,
    "yes": 0,
    "unsure": 15,
-   "no": 16,
+   "no": 14,
    "readers": 2,
    "estimate": false,
    "counts": true
@@ -3377,8 +3335,8 @@
   {
    "days": 365,
    "yes": 4,
-   "unsure": 36,
-   "no": 41,
+   "unsure": 38,
+   "no": 42,
    "readers": 1,
    "estimate": false,
    "counts": false
@@ -3386,7 +3344,7 @@
   {
    "days": 1095,
    "yes": 6,
-   "unsure": 44,
+   "unsure": 46,
    "no": 57,
    "readers": 1,
    "estimate": false,

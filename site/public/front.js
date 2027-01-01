@@ -107,6 +107,8 @@ function tryScores() {
     if (on) t.setAttribute('aria-current', 'true');
     else t.removeAttribute('aria-current');
   });
+  // This line is about today's numbers, so it goes while somebody's trying others. Its room stays, so nothing moves under a thumb.
+  $('gauge').querySelector('.near').style.visibility = today ? '' : 'hidden';
   $('sub').hidden = !today;
   $('drill').hidden = today;
   top.querySelector('.quiet').hidden = !today;
