@@ -1356,5 +1356,75 @@
    "at": "2026-12-27",
    "version": "0.10.1"
   }
+ },
+ "W7255189067": {
+  "claude": {
+   "side": "none",
+   "why": "Offers a questionnaire for testing AI, but says it can’t settle whether AI has experiences and doesn’t give an answer.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The author proposes a test for signs of self-awareness without saying whether today's AI has experiences.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  }
+ },
+ "W7255070202": {
+  "claude": {
+   "side": "off",
+   "why": "Compares old Indian texts with AI. It doesn’t say anything about AI today being conscious.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "off",
+   "why": "The author compares ancient Indian ideas about the mind with modern AI theory without examining whether today's AI is conscious.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  }
+ },
+ "W7255102556": {
+  "claude": {
+   "side": "unsure",
+   "why": "Argues against ruling AI out for not being biological, and says even a better future AI wouldn’t prove it’s conscious.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "unsure",
+   "why": "The author challenges the claim that consciousness requires biology without saying today's AI is conscious.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  }
+ },
+ "W7254910216": {
+  "claude": {
+   "side": "unsure",
+   "why": "Says what models report about themselves can’t be taken at face value, and that passing the new test wouldn’t show there’s experience.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "none",
+   "why": "The author explains how to test whether AI reports are reliable without taking a position on whether AI has experiences.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  }
+ },
+ "W7255063940": {
+  "claude": {
+   "side": "no",
+   "why": "Says today’s language models lack the connections, body and lasting drives the theory needs.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  },
+  "astra": {
+   "side": "no",
+   "why": "The author argues that today's language models lack key features required by the proposed theory of consciousness.",
+   "at": "2026-12-31",
+   "version": "0.10.1"
+  }
  }
 }

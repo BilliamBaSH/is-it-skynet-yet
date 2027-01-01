@@ -686,7 +686,7 @@ export function superNews(d) {
   if (m.counts)
     return `<div><p class="n">${Math.round(m.score)}%</p><h3>of superintelligence pieces</h3>${bar(m, 'superintelligence pieces')}<p>${how} ${MYVIEW}</p>
 <p class="fine">${m.n} articles and papers from the last ${d.rule.windowDays} days.${w ? ` ${w} more ${w === 1 ? 'is' : 'are'} waiting to be read.` : ''}${see}</p></div>`;
-  return `<div><p class="n">${m.n} of ${d.rule.minItems}</p><h3>superintelligence pieces so far</h3><p>${how} ${MYVIEW}</p>
+  return `<div><p class="n">Not yet</p><h3>${m.n} superintelligence ${m.n === 1 ? 'piece' : 'pieces'} so far, and it takes ${d.rule.minItems}</h3><p>${how} ${MYVIEW}</p>
 <p class="fine">They don’t count until ${d.rule.minItems} give an answer.${d.news.silent ? ` ${d.news.silent} more got read but didn’t give a clear one.` : ''}${w ? ` ${w} ${w === 1 ? 'is' : 'are'} waiting to be read, because a title can’t decide it.` : ''}${see}</p></div>`;
 }
 
@@ -701,7 +701,7 @@ export function three(d) {
     one(
       m.people,
       'of US adults',
-      `${p.n.toLocaleString('en-US')} people, ${esc(p.label)}, asked if any AI today is “sentient.”`,
+      `${p.n.toLocaleString('en-US')} people, ${esc(p.label)}, asked if any AI today is “sentient.”${m.people.splitAsOf ? ` The not sure part is from ${esc(m.people.splitAsOf)}, because the new one isn’t out yet.` : ''}`,
       `${r(m.people)}.`,
       '<a href="#proofs" data-proof="people">See the proof</a>',
     ) +
@@ -713,7 +713,7 @@ export function three(d) {
           `${m.experts.yes} of ${m.experts.n} say yes. It isn’t a random sample, so there’s no margin on it. ${lean(m.experts)}`,
           `<a href="#spheres" data-list="experts">See all ${m.experts.n}</a>`,
         )
-      : `<div><p class="n">${m.experts.n} of ${d.rule.minItems}</p><h3>expert pieces so far</h3><p>It takes ${d.rule.minItems} from the last ${d.rule.windowDays} days before they count, so today they’re left out.</p>${m.experts.n ? `<p class="fine"><a href="#spheres" data-list="experts">See what’s there</a></p>` : ''}</div>`) +
+      : `<div><p class="n">Not yet</p><h3>${m.experts.n} expert ${m.experts.n === 1 ? 'piece' : 'pieces'} so far, and it takes ${d.rule.minItems}</h3><p>It takes ${d.rule.minItems} from the last ${d.rule.windowDays} days before they count, so today they’re left out.</p>${m.experts.n ? `<p class="fine"><a href="#spheres" data-list="experts">See what’s there</a></p>` : ''}</div>`) +
     superNews(d)
   );
 }

@@ -8,6 +8,7 @@ import {
   MIN_ITEMS,
   WINDOW_DAYS,
   answer,
+  count,
   cutoffExample,
   places,
   skills,
@@ -17,7 +18,7 @@ import {
   csv,
   SIDES,
 } from './score.mjs';
-import { RULE, counted, person, talked } from './experts.mjs';
+import { RULE, OFF_TOPIC, REPEAT, counted, person, talked } from './experts.mjs';
 import { progress, rows } from './dataset.mjs';
 import { explorer } from './explorer.mjs';
 import { checkResults, checkPapers } from '../contract/check.mjs';
@@ -181,7 +182,13 @@ export function results(raw, today) {
   // Both readers' calls side by side, over everything they both read, so the page can say how often they agree.
   const [one, two] = raw.rule.readers;
   const talk = talked(raw.pieces, labels, raw.talk || {}, today, raw.rule, hidden);
-  const both = two ? raw.pieces.filter((p) => isFresh(p, today) && labels[p.id]?.[one] && labels[p.id]?.[two]) : [];
+  const both = two
+    ? raw.pieces.filter(
+        (p) => !hidden.includes(p.id) && isFresh(p, today) && labels[p.id]?.[one] && labels[p.id]?.[two],
+      )
+    : [];
+  // What the experts' number would be with just one of the readers, over the pieces they've both read.
+  const alone = raw.rule.readers.map((r) => count(counted(both, labels, today, { ...raw.rule, readers: [r] }, hidden)));
   // The math counts everything from the last 90 days. Only the older ones, which don't count anyway, are cut to keep the page light.
   const news = superNews(raw.news, today, hidden, raw.superPieces?.pieces);
   const all = [...read, ...news.read, ...answers]
@@ -192,7 +199,7 @@ export function results(raw, today) {
   const items = [...fresh, ...all.filter((i) => !isFresh(i, today)).slice(0, 300)].sort((a, b) =>
     b.date.localeCompare(a.date),
   );
-  const d = { today, items, polls: raw.polls };
+  const d = { today, items, polls: raw.polls, ...(two ? { alone } : {}) };
   const v = answer(d);
   const ms = v.meters;
   const spots = places(d, { ...raw.reads, ...(raw.news ? { news: { looked: raw.news.looked } } : {}) }, [
@@ -213,6 +220,7 @@ export function results(raw, today) {
   const out = {
     format: 5,
     today,
+    ...(two ? { alone } : {}),
     ...v,
     levels: LEVELS,
     picks: spots.filter((p) => p.fresh).map((p) => p.key),
@@ -232,6 +240,8 @@ export function results(raw, today) {
       sources: raw.rule.sources,
       phrases: raw.rule.search.phrases,
       found: raw.pieces.filter((p) => isFresh(p, today)).length + raw.leftOut.filter((p) => isFresh(p, today)).length,
+      offTopic: raw.leftOut.filter((p) => isFresh(p, today) && p.why === OFF_TOPIC).length,
+      repeats: raw.leftOut.filter((p) => isFresh(p, today) && p.why === REPEAT).length,
       passed: raw.pieces.filter((p) => isFresh(p, today)).length,
       ...(both.length
         ? { both: both.length, agreed: both.filter((p) => labels[p.id][one].side === labels[p.id][two].side).length }
@@ -244,13 +254,18 @@ export function results(raw, today) {
           approved: raw.news.approved,
           outlets: raw.news.outlets.map((o) => o.name),
           waiting: news.waiting,
-          silent: (raw.superPieces?.pieces || []).filter(
-            (p) =>
-              isFresh(p, today) &&
-              !hidden.includes(p.id) &&
-              raw.news.readers.every((r) => p.calls?.[r]) &&
-              raw.news.readers.some((r) => !SIDES.includes(p.calls[r].side)),
-          ).length,
+          silent:
+            (raw.superPieces?.pieces || []).filter(
+              (p) =>
+                isFresh(p, today) &&
+                !hidden.includes(p.id) &&
+                raw.news.readers.every((r) => p.calls?.[r]) &&
+                raw.news.readers.some((r) => !SIDES.includes(p.calls[r].side)),
+            ).length +
+            raw.news.list.filter(
+              (p) =>
+                isFresh(p, today) && !hidden.includes(p.id) && p.calls?.person && !SIDES.includes(p.calls.person.side),
+            ).length,
         }
       : null,
     waiting: {

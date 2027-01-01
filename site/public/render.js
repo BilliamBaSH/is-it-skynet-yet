@@ -1,5 +1,5 @@
 // Draws the page from the results. It never works anything out: if a number is wrong here, fix it in math/.
-import { look, SPLIT, THINGS, esc, day, hours, search } from './core.js';
+import { look, SPLIT, THINGS, esc, day, hours, search, currentRelease } from './core.js';
 import { art } from './art.js';
 
 // A level with everything the page needs to show it.
@@ -9,7 +9,7 @@ export const level = (d, key) => {
   return { ...d.levels[i], ...look(key), index: i, to: d.levels[i + 1]?.from ?? 100 };
 };
 export function facts(d) {
-  const last = d.releases.filter((r) => r.date <= d.today).at(-1);
+  const last = currentRelease(d.releases, d.today);
   return {
     ms: d.meters,
     used: d.meters.filter((m) => d.used.includes(m.key)),
@@ -124,7 +124,7 @@ export function split(d) {
   const hi = r[0];
   const lo = r.at(-1);
   if (r.length < 2) return '';
-  const many = () => true;
+  const many = (m) => m.key !== 'news';
   return `${hi.name} ${many(hi) ? 'lean' : 'leans'} furthest toward yes, at ${Math.round(hi.score)} in 100. ${lo.name} ${many(lo) ? 'lean' : 'leans'} least, at ${Math.round(lo.score)}. Tap one to read what’s behind it.`;
 }
 
@@ -297,8 +297,8 @@ export function doubt(d) {
   const ours = all[0].level;
   const off = rest.filter((x) => x.level !== ours).length;
   const to = [...new Set(rest.filter((x) => x.level !== ours).map((x) => `“${look(x.level).word}”`))];
-  const say = off === 0 ? 'Pretty sure.' : off * 2 < rest.length ? 'Fairly.' : 'Not very.';
-  return `<h3>How sure is the big word? <span class="nb">${say}</span></h3>
+  const say = `${off ? `${off} of ${rest.length}` : `None of ${rest.length}`} other ways to do the math ${off === 1 ? 'changes' : 'change'} it.`;
+  return `<h3>How sure is the big word? ${say}</h3>
 <p>A script did the same math ${spell(rest.length)} other fair ways. ${off ? `${spell(off)[0].toUpperCase() + spell(off).slice(1)} of them ${off === 1 ? 'says' : 'say'} ${to.join(' or ')} instead.` : 'Every one of them gives the same word.'}</p>
 <details><summary>See all ${spell(all.length)}</summary><ol class="tracks">${all
     .map((x) =>
@@ -388,9 +388,13 @@ export function expertRule(d) {
   const e = d.experts;
   const on = d.items.filter((i) => i.sphere === 'experts' && !i.old);
   const by = (k) => on.filter((i) => i.basis === k).length;
+  const aside = [
+    e.offTopic && `${e.offTopic} ${e.offTopic === 1 ? 'wasn’t' : 'weren’t'} about AI and consciousness`,
+    e.repeats && `${e.repeats} ${e.repeats === 1 ? 'was a repeat' : 'were repeats'}`,
+  ].filter(Boolean);
   return `<details id="expertrule"><summary>Who counts as an expert</summary><ul class="dots">${e.rule.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <p>${esc(e.fields)} It’s a low bar on purpose, so nobody can say I picked my favorites.</p>
-<p>The search turned up ${e.found} pieces. ${e.passed} were by authors who passed, and ${on.length} of those say something about today’s AI and count.</p></details>
+<p>The search turned up ${e.found} pieces. ${aside.length ? `${join(aside)}. Of the rest, ` : ''}${e.passed} were by authors who passed, and ${on.length} of those say something about today’s AI and count.</p></details>
 <details><summary>The exact words the script searches for</summary>
 <p>${e.phrases.map((w) => `“${esc(w)}”`).join(', ')}, plus titles that put a word like “conscious” next to a word like “AI.” Every side gets the same search.</p></details>
 <details><summary>How they get sorted</summary>

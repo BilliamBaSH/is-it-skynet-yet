@@ -19,6 +19,7 @@ import {
   person,
   paidBy,
   jobIn,
+  waitingFor,
 } from '../experts.mjs';
 import { load, results } from '../build.mjs';
 import { checkResults } from '../../contract/check.mjs';
@@ -180,6 +181,11 @@ test('links to the free copy, and marks who’s paid by an AI company', () => {
   );
   assert.equal(words(work), 'AI isn’t conscious');
   assert.deepEqual(paidBy(['University of Metaphysics', 'Applebee College', 'Maxwell AI Lab']), []);
+  assert.deepEqual(paidBy(['Meta (United States)', 'Meta AI', 'Metallurgy (Institute)']), [
+    'Meta (United States)',
+    'Meta AI',
+  ]);
+  assert.equal(plain('a&#9999999;b &#x110000;c &#65;'), 'a b c A');
   assert.ok(onTopic('Is AI conscious?', ''));
   assert.ok(!onTopic('A race-conscious policy', 'About schools.'));
 });
@@ -249,6 +255,36 @@ test('each person counts once, with their latest piece', () => {
     ['c', 'a'],
     'a latest piece with no view in it doesn’t push out the one before',
   );
+});
+test('names in other alphabets stay apart, and so do their counts', () => {
+  const l = [piece('a', 'Р С Лукин'), piece('b', 'Анна Иванова'), piece('c', '山田 太郎')];
+  const labels = Object.fromEntries(l.map((p) => [p.id, call('no')]));
+  assert.equal(counted(l, labels, today, { ...RULE, readers: ['claude'] }).length, 3);
+  assert.equal(person({ author: 'Bjørn Olé Dahl' }), 'bjørn dahl');
+});
+test('what one reader alone would say includes the pieces the other found nothing in', () => {
+  const l = Array.from({ length: 13 }, (_, i) => piece('p' + i, `Ann Lee${String.fromCharCode(97 + i)}`));
+  const labels = Object.fromEntries(l.map((p, i) => [p.id, i === 12 ? call('none', 'yes') : call('no', 'no')]));
+  const raw = {
+    ...load(),
+    pieces: l,
+    leftOut: [
+      { date: '2026-12-20', why: 'Not about AI and consciousness.' },
+      { date: '2026-12-20', why: 'The same piece is already here.' },
+      { date: '2026-12-20', why: 'No working free link.' },
+    ],
+    rule: two,
+    labels,
+    hidden: [],
+  };
+  const o = results(raw, today).out;
+  const as = (k) => o.whatIf.find((w) => w.label.includes(k)).parts.find((p) => p.key === 'experts').score;
+  assert.deepEqual([as('first reader'), as('second reader')], [0, 100 / 13]);
+  assert.deepEqual([o.experts.found, o.experts.offTopic, o.experts.repeats], [16, 1, 1]);
+  const h = results({ ...raw, hidden: ['p12'] }, today).out;
+  assert.equal(h.experts.both, 12);
+  assert.equal(h.alone[1].yes, 0);
+  assert.deepEqual(waitingFor(l, {}, 'claude', today, ['p0']).length, 12);
 });
 test('nothing counts until every reader has read it, and the share is the average of the two', () => {
   const l = Array.from({ length: 12 }, (_, i) => piece('p' + i, `Ann Lee${String.fromCharCode(97 + i)}`));

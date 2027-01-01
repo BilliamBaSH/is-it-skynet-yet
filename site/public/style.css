@@ -2213,7 +2213,7 @@ footer {
   content: attr(data-n);
 }
 .feeds li {
-  grid-template-columns: 96px minmax(0, 1fr) auto;
+  grid-template-columns: 96px minmax(0, 1fr) 96px;
 }
 .feeds i {
   height: 12px;
@@ -2768,6 +2768,7 @@ footer :focus-visible {
 }
 .dial:focus-visible {
   outline-color: #fff;
+  outline-offset: -4px;
 }
 /* These two only get the focus so a screen reader starts reading there. There's nothing in them to press. */
 #challenge:focus,

@@ -4,7 +4,7 @@
 //   node site/crowd.mjs --test     the votes from the private test address instead
 // It needs "firebase" in site.json. Without it, it does nothing. The rules let anybody read these two things, so there's no key.
 import fs from 'node:fs';
-import { SIDES, HOME_KEYS, SHARDS } from './public/core.js';
+import { SIDES, HOME_KEYS, SHARDS, currentRelease } from './public/core.js';
 
 const plain = (f) =>
   Object.fromEntries(
@@ -74,10 +74,7 @@ if (process.argv[1]?.endsWith('crowd.mjs')) {
   if (!id) console.log('No Firebase project in site.json yet, so there are no votes to copy.');
   else {
     const r = JSON.parse(fs.readFileSync(here('../math/out/results.json'), 'utf8'));
-    const era = r.releases
-      .filter((x) => x.big && x.date <= r.today)
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .at(-1).id;
+    const era = currentRelease(r.releases, r.today).id;
     const from = (process.argv.includes('--test') ? 'test-' : '') + era;
     const c = await crowd(id, from);
     fs.writeFileSync(here('public/crowd.json'), JSON.stringify(c));

@@ -43,6 +43,9 @@ test('two pages, a page per result, and every file they point at is there', () =
   }
   assert.match(read('math.html'), /og:title" content="Check our math/);
   assert.match(read('math.html'), /rel="canonical" href="[^"]+\/math"/);
+  const v = JSON.parse(read('version.json'));
+  assert.deepEqual([v.method, v.date], [real.method.version, real.today]);
+  assert.ok('commit' in v);
   assert.match(read('404.html'), /<base href="\/">/);
   assert.match(read('404.html'), /noindex/);
   assert.match(read('r/bee/index.html'), /og:title" content="I got The Bee Defender\./);

@@ -107,6 +107,12 @@ export function kind(a) {
   if (a.ai === 'unsure') return 'porch';
   return h.bee ? 'bee' : h.frog ? 'frog' : h.cow || h.chicken ? 'farm' : h.dog ? 'dog' : h.baby ? 'human' : 'solo';
 }
+// A new vote count starts at each big release. The page and the counter both ask here, so they can't land on different ones.
+export const currentRelease = (releases, today) =>
+  releases
+    .filter((r) => r.big && r.date <= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .at(-1);
 // With fewer visitors than this, a percent is only a handful of people, so the page leaves it out.
 export const CROWD = 30;
 // The window where the fewest people agree with you.

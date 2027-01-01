@@ -1,5 +1,90 @@
 [
  {
+  "id": "W7255189067",
+  "author": "Eva Maria Arroyo-Anlló",
+  "authorId": "A5090797333",
+  "more": 2,
+  "job": "Universidad de Salamanca",
+  "title": "ADAPTATION OF THE SELF-CONSCIOUSNESS QUESTIONNAIRE FOR HUMANS TO ARTIFICIAL INTELLIGENCE Could AI exhibit some aspects of self-consciousness?",
+  "where": "A free archive",
+  "date": "2026-12-30",
+  "url": "https://doi.org/10.31234/e3mtu",
+  "basis": "abstract",
+  "standing": {
+   "papers": 14,
+   "most": "Neurobiology of Language and Bilingualism",
+   "url": "https://openalex.org/A5090797333"
+  }
+ },
+ {
+  "id": "W7255070202",
+  "author": "P. S. Aithal",
+  "authorId": "A5042518168",
+  "more": 0,
+  "job": "Poornaprajna Institute of Management",
+  "title": "Wisdom of the Sages in the Age of Silicon: Exploring AI Precursors in the Puranas and Upanishads",
+  "where": "Zenodo (CERN European Organization for Nuclear Research)",
+  "date": "2026-12-29",
+  "url": "https://doi.org/10.5281/zenodo.25739802",
+  "basis": "abstract",
+  "standing": {
+   "papers": 23,
+   "most": "Ethics and Social Impacts of AI",
+   "url": "https://openalex.org/A5042518168"
+  }
+ },
+ {
+  "id": "W7255102556",
+  "author": "Hakwan C. Lau",
+  "authorId": "A5034494545",
+  "more": 0,
+  "job": null,
+  "title": "Neo-Vitalist Intuitions About AI Consciousness",
+  "where": "arXiv",
+  "date": "2026-12-29",
+  "url": "https://arxiv.org/abs/2612.45740",
+  "basis": "abstract",
+  "standing": {
+   "papers": 171,
+   "most": "Visual perception and processing mechanisms",
+   "url": "https://openalex.org/A5034494545"
+  }
+ },
+ {
+  "id": "W7254910216",
+  "author": "Thomas Zoëga Ramsøy",
+  "authorId": "A5004014049",
+  "more": 0,
+  "job": "IULM University",
+  "title": "Is anyone home? Graded report and the study of consciousness in artificial systems",
+  "where": "A free archive",
+  "date": "2026-12-28",
+  "url": "https://doi.org/10.31234/te4rt_v2",
+  "basis": "abstract",
+  "standing": {
+   "papers": 20,
+   "most": "Neural and Behavioral Psychology Studies",
+   "url": "https://openalex.org/A5004014049"
+  }
+ },
+ {
+  "id": "W7255063940",
+  "author": "Christoph von der Malsburg",
+  "authorId": "A5113464292",
+  "more": 0,
+  "job": null,
+  "title": "Consciousness in the Light of a Theory of Brain Function",
+  "where": "arXiv",
+  "date": "2026-12-28",
+  "url": "https://arxiv.org/abs/2612.45134",
+  "basis": "abstract",
+  "standing": {
+   "papers": 57,
+   "most": "Visual perception and processing mechanisms",
+   "url": "https://openalex.org/A5113464292"
+  }
+ },
+ {
   "id": "W7254798216",
   "author": "Rubens Turci",
   "authorId": "A5029208339",

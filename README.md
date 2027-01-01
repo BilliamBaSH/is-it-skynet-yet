@@ -5,7 +5,7 @@
 <a href="https://is-it-skynet-yet.pages.dev">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/front-page-dark.png">
-  <img src="docs/front-page-light.png" width="812" alt="The front page on December 28, 2026. The big word is “Not right now.” Under it, two dials say how many people think AI is conscious, 17% of US adults and 0% of 33 expert pieces. A third says how big a job it can do, 40 hours.">
+  <img src="docs/front-page-light.png" width="812" alt="The front page on January 1, 2027. The big word is “Not right now.” Under it, two dials say how many people think AI is conscious, 17% of US adults and 0% of 29 expert pieces. A third says how big a job it can do, 40 hours.">
 </picture>
 </a>
 
@@ -13,12 +13,12 @@ The answer is what people believe, not what's true. Nobody has a test for that, 
 
 This is a student project. Claude, an AI made by Anthropic, wrote the code and most of the words, and no researcher has checked any of it. An AI helping to count who thinks AI is conscious is a little funny, and it's also a real problem, so every label it gave is in here for you to check.
 
-## What it said on December 28, 2026
+## What it said on January 1, 2027
 
 | What goes in | Yes | Not sure | No | Counts? |
 |---|---|---|---|---|
 | A poll of 1,344 US adults | 17% | 35% | 48% | Yes |
-| 33 papers and essays by experts, from the last 90 days | 0% | 48% | 52% | Yes |
+| 29 papers and essays by experts, from the last 90 days | 0% | 52% | 48% | Yes |
 | 6 papers and essays on whether superintelligence is here | 0% | 0% | 100% | Not until there are 10 |
 | ChatGPT, Claude and Gemini, asked 3 times each | | | | Shown, never counted |
 
@@ -28,7 +28,7 @@ There's another dial for what AI can do. METR, a group that tests AI, found the 
 
 ## What's weak about it
 
-- **The poll is close to the line.** It's 3 points from the next step, and it's only good to about 3 points either way. So the next poll could split the word by luck, without anybody changing their mind. The site also works the word out nine other ways, and two of them change it.
+- **The poll is close to the line.** It's 3 points from the next step, and it's only good to about 3 points either way. So the next poll could split the word by luck, without anybody changing their mind. The site also works the word out eight other ways, and two of them change it.
 - **AIs sorted the experts.** Claude and Astra, an AI made by OpenAI, each read the pieces without seeing the other's answers. They read the summary for most of them, not the whole paper. No person has checked their work.
 - **The words don't match.** The poll asks about "sentient" and most experts write about "conscious." Philosophers don't treat those as the same thing.
 - **Superintelligence is in there because of me.** I think arguing about whether it's here is arguing about consciousness. Plenty of people would say something can be smarter than us and still feel nothing.
@@ -40,7 +40,7 @@ The rest is under [Check our math](https://is-it-skynet-yet.pages.dev/math.html)
 
 [`dataset/`](dataset/README.md) lists 10,770 papers, preprints, books and chapters from 2018 to 2026 that mention AI and consciousness, with what each AI called the close matches. Many aren't really about it, and [the guide](dataset/README.md) says how many are likely to be. None of this counts toward the big word.
 
-You can also [explore them on the site](https://is-it-skynet-yet.pages.dev/explore), by date, by where they were posted and by which AI read them. 161 are left out of that page for now. They're also expert or superintelligence pieces, and a person is still reading some of those without seeing what the AIs said.
+You can also [explore them on the site](https://is-it-skynet-yet.pages.dev/explore), by date, by where they were posted and by which AI read them. 161 are left out of that page for now. They're also expert or superintelligence pieces, and those are held back so a person can read some of them without seeing what the AIs said.
 
 ## How it's put together
 
@@ -85,4 +85,4 @@ Want to change something yourself? [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 - **The pictures of sources** in `site/public/proof` belong to whoever made them.
 - **The font** is Overpass, under the [SIL Open Font License](site/public/fonts/OFL.txt).
 
-This is a copy of the code from December 28, 2026. The live site is built from a private one, so it can get ahead of this.
+This is a copy of the code from January 1, 2027, with the same data as commit `de6f38c` of the private one that the live site is built from. The site's [version file](https://is-it-skynet-yet.pages.dev/version.json) says which commit, method and date it's on, so you can tell if it's gotten ahead of this.

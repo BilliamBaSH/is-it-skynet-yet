@@ -404,6 +404,15 @@ if (preview) {
   }
   // Without this, the host answers a mistyped address with the front page, and it can't find its own files from there.
   put('404.html', draw(read('404.html'), {}));
+  // Which code and which day this site came from, so anybody can match it to the public copy. Cloudflare knows the commit, and nobody else does.
+  put(
+    'version.json',
+    JSON.stringify({
+      commit: process.env.CF_PAGES_COMMIT_SHA?.slice(0, 7) || null,
+      method: d.method.version,
+      date: d.today,
+    }) + '\n',
+  );
   put('everything.csv', table);
   fs.rmSync(new URL('public/dataset/', root), { recursive: true, force: true });
   if (d.dataset)

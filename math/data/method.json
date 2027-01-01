@@ -1,7 +1,12 @@
 {
- "version": "0.10.1",
- "date": "2026-12-27",
+ "version": "0.10.2",
+ "date": "2027-01-01",
  "changes": [
+  {
+   "version": "0.10.2",
+   "date": "2027-01-01",
+   "what": "Two AIs, Astra and Gemini, reviewed the site, and Claude checked what they said and fixed what held up. The check of what one reader alone would say only looked at pieces where both had found an answer, so it left out the ones where only one of them did. Now it uses everything each one found. An author whose job is listed as Meta now gets marked as paid by an AI company, and names in other alphabets don’t run together anymore. No rule, cutoff or search changed, and the two numbers and the word stayed the same."
+  },
   {
    "version": "0.10.1",
    "date": "2026-12-27",

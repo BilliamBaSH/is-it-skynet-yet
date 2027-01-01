@@ -34,12 +34,14 @@ const entity = {
   mdash: '-',
   hellip: '…',
 };
+// A number past the end of Unicode isn't a letter, and fromCodePoint would stop the whole search over it.
+const letter = (n) => (n <= 0x10ffff ? String.fromCodePoint(n) : ' ');
 export const plain = (s) =>
   String(s || '')
     .replace(/<(script|style|figure)[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n))
-    .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => letter(+n))
+    .replace(/&#x([\da-f]+);/gi, (_, n) => letter(parseInt(n, 16)))
     .replace(/&(\w+);/g, (m, k) => entity[k] ?? m)
     .replace(/\u200b/g, '')
     .replace(/\s+/g, ' ')
@@ -69,9 +71,14 @@ export const words = (w) =>
     .sort((a, b) => a[0] - b[0])
     .map((x) => x[1])
     .join(' ');
+// A name has to end where the word does, except one like "Meta (" that already ends in a mark.
 export const paidBy = (places, rule = RULE) => [
   ...new Set(
-    places.filter((p) => rule.companies.some((c) => new RegExp(`(^|\\W)${c.replace(/[(]/g, '\\(')}(?!\\w)`).test(p))),
+    places.filter((p) =>
+      rule.companies.some((c) =>
+        new RegExp(`(^|\\W)${c.replace(/[(]/g, '\\(')}${/\w$/.test(c) ? '(?!\\w)' : ''}`).test(p),
+      ),
+    ),
   ),
 ];
 export function paper(w, rule = RULE) {
@@ -113,6 +120,8 @@ export async function papers(from, to, opt = {}, rule = RULE) {
       );
       for (const w of r.results) got.set(w.id, w);
       if (page * 50 >= r.meta.count) break;
+      if (page === 20)
+        console.warn(`Only the first 1,000 of ${r.meta.count} came back for ${f}. The rest got left out.`);
     }
   }
   return [...got.values()];
@@ -182,6 +191,7 @@ export async function allTopics(opt) {
       for (const t of r.results) m.set(short(t.id), t);
       if (page * 100 >= r.meta.count) return;
     }
+    console.warn(`There are more topics under ${f} than this reads.`);
   };
   await get(`field.id:${RULE.fields.field.join('|')}`);
   await get(`subfield.id:${RULE.fields.subfield.join('|')}`);
@@ -204,13 +214,16 @@ export function add(pieces, labels, reader, got, { at: when, version }, rule = R
 }
 
 // Pieces turned away before jobs were checked get one more look.
+export const OFF_TOPIC = 'Not about AI and consciousness.';
+export const REPEAT = 'The same piece is already here.';
 const OLD_NO = 'We couldn’t find an earlier paper by this author in the four fields.';
 export const NO_STANDING = 'We couldn’t find an earlier paper by this author, or a job, in the four fields.';
 const SIDED = ['yes', 'no', 'unsure'];
+// Letters from any alphabet, without their accents. It goes by name and not by OpenAlex's ID, because essays don't have one, and somebody with an essay and a paper would count twice.
 const sameName = (s) =>
   s
     .normalize('NFD')
-    .replace(/[^a-z ]/gi, '')
+    .replace(/[^\p{L} ]/gu, '')
     .toLowerCase()
     .trim()
     .split(/ +/);
@@ -290,8 +303,8 @@ export function talked(pieces, labels, talk, today, rule = RULE, hidden = []) {
     })),
   };
 }
-export const waitingFor = (pieces, labels, reader, today) =>
-  pieces.filter((p) => isFresh(p, today) && !labels[p.id]?.[reader]);
+export const waitingFor = (pieces, labels, reader, today, hidden = json('hidden.json', [])) =>
+  pieces.filter((p) => !hidden.includes(p.id) && isFresh(p, today) && !labels[p.id]?.[reader]);
 
 // ---------- run it
 async function look(today) {
@@ -331,11 +344,11 @@ async function look(today) {
       (x) => x.id !== p.id && person(x) === person(p) && x.title.toLowerCase() === p.title.toLowerCase(),
     );
     if (twin) {
-      skip(keep, 'The same piece is already here.');
+      skip(keep, REPEAT);
       continue;
     }
     if (!onTopic(p.title, text)) {
-      skip(keep, 'Not about AI and consciousness.');
+      skip(keep, OFF_TOPIC);
       continue;
     }
     if (!/^https:\/\//.test(p.url)) {

@@ -166,6 +166,11 @@ test('each group has its own number, and dragging one is only a test', async () 
   assert.equal(p.txt('#word'), 'Depends who you ask.');
   assert.deepEqual(on(), ['Elevated']);
   assert.equal(p.$('#sub').hidden, true);
+  assert.equal(
+    p.$('#gauge .near').style.visibility,
+    'hidden',
+    'the line about today goes while somebody tries other numbers',
+  );
   assert.match(
     p.txt('#drill'),
     exact(`This is only a test. Today it’s ${used.map((m) => pct(m.score)).join(' and ')}.`),
@@ -674,7 +679,11 @@ test('the experts’ number opens the real pieces, and nothing comes from X or R
   await tick();
   await p.click('#facts [data-proof=experts]');
   assert.equal(p.all('#proofbox .posts a').length, fresh.length);
-  assert.doesNotMatch(p.w.document.documentElement.outerHTML, /https:\/\/(?:www\.)?(?:x|twitter|reddit)\.com\//);
+  // Our own profile links in the footer are fine, posts aren't.
+  const own = JSON.parse(fs.readFileSync(here('../site.json'))).follow.map((f) => f.url);
+  for (const u of own) assert.doesNotMatch(u, /\/status\/|\/comments\//);
+  const html = own.reduce((h, u) => h.replaceAll(`"${u}"`, '""'), p.w.document.documentElement.outerHTML);
+  assert.doesNotMatch(html, /https:\/\/(?:www\.)?(?:x|twitter|reddit)\.com\//);
   assert.deepEqual(p.errors, []);
 });
 test('the math page starts closed, and a link into a closed part opens it', async () => {
@@ -734,11 +743,7 @@ test('the math page: the shares first, then where the word comes from', async ()
   save(p, 'math');
   assert.deepEqual(
     p.all('.three .n').map((x) => x.textContent),
-    [
-      '17%',
-      expertsCount ? `${pct}%` : `${fresh.length} of ${now.rule.minItems}`,
-      news.counts ? `${Math.round(news.score)}%` : `${news.n} of ${now.rule.minItems}`,
-    ],
+    ['17%', expertsCount ? `${pct}%` : 'Not yet', news.counts ? `${Math.round(news.score)}%` : 'Not yet'],
   );
   assert.match(
     p.txt('#index'),
@@ -1125,4 +1130,19 @@ test('results the website can’t read stop the build', () => {
     (e) => /reads format 5/.test(e.stderr) && /items is missing/.test(e.stderr),
   );
   fs.rmSync(bad);
+});
+test('a small release doesn’t start a new vote count, on the page or in the counter', async () => {
+  const { currentRelease } = await import('../public/core.js');
+  const { facts } = await import('../public/render.js');
+  const big = currentRelease(now.releases, now.today);
+  const more = {
+    ...now,
+    releases: [...now.releases, { id: 'small-one', name: 'Small One', lab: 'X', date: now.today, big: false }],
+  };
+  assert.ok(big.big);
+  assert.equal(facts(more).last.id, big.id);
+  assert.match(
+    fs.readFileSync(new URL('../crowd.mjs', import.meta.url), 'utf8'),
+    /era = currentRelease\(r\.releases, r\.today\)/,
+  );
 });
